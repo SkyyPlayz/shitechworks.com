@@ -1,0 +1,10 @@
+/** Self-contained Questing design previews (Skyy gist, Dec 17 2026). */
+export const QUESTING_PREVIEW_PHASE1_PATH = "/questing/previews/phase1.html" as const;
+export const QUESTING_PREVIEW_END_GOAL_PATH = "/questing/previews/end-goal.html" as const;
+
+export const QUESTING_PREVIEW_PHASE1_IFRAME_TITLE =
+  "Questing Phase 1 app design preview (work in progress)" as const;
+export const QUESTING_PREVIEW_END_GOAL_IFRAME_TITLE =
+  "Questing end goal design preview (work in progress)" as const;
+
+export const QUESTING_PREVIEW_WIP_LABEL = "Work in progress" as const;
