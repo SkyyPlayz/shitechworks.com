@@ -4,6 +4,8 @@ import {
   MYTHOS_ABOUT_ROUTE,
   MYTHOS_ROUTE,
   QUESTING_ABOUT_ROUTE,
+  QUESTING_MISSION_LINE,
+  QUESTING_MISSION_SUBLINE,
   QUESTING_ROUTE,
 } from "@/lib/site";
 
@@ -49,7 +51,9 @@ export function CompanyAboutPage() {
               <span translate="no">Questing</span>
             </h2>
             <p className="atlas-mission" style={{ textWrap: "pretty" }}>
-              &ldquo;Wherever you are, whatever you do, find work and get paid the same day.&rdquo;
+              &ldquo;{QUESTING_MISSION_LINE}
+              <br />
+              {QUESTING_MISSION_SUBLINE}&rdquo;
             </p>
             <p>
               I want to help people work and live more independently. I also want to help local
