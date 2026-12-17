@@ -15,3 +15,11 @@ export const QUESTING_PREVIEW_END_GOAL_MAP_NOTE =
   "When you load this preview, the map loads tiles from outside map services." as const;
 
 export const QUESTING_PREVIEW_LOAD_BUTTON_LABEL = "Load preview" as const;
+
+export const QUESTING_PREVIEW_OPEN_FULL_LABEL = "Open full screen" as const;
+
+export const QUESTING_PREVIEW_OPEN_FULL_ARIA_PHASE1 =
+  "Open Questing Phase 1 design preview full screen" as const;
+
+export const QUESTING_PREVIEW_OPEN_FULL_ARIA_END_GOAL =
+  "Open Questing end goal design preview full screen" as const;
