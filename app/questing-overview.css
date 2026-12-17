@@ -210,12 +210,76 @@
   overflow: hidden;
 }
 
-.questing-preview-iframe {
-  display: block;
+.questing-preview-frame {
   width: 100%;
   max-width: 100%;
   height: 820px;
   min-height: 720px;
+}
+
+.questing-preview-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid var(--atlas-line);
+  border-radius: 12px;
+  background: var(--atlas-raised);
+  text-align: center;
+}
+
+.questing-preview-placeholder-lede {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--atlas-heading);
+  font-weight: 600;
+}
+
+.questing-preview-placeholder-note {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--atlas-ink);
+}
+
+.questing-preview-load-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  margin-top: 0.25rem;
+  padding: 0.65rem 1.35rem;
+  border: 1px solid var(--atlas-mint-deep, #3d6b5c);
+  border-radius: 999px;
+  background: var(--atlas-mint-deep, #3d6b5c);
+  color: var(--atlas-mint-ink, #e8f5ef);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.questing-preview-load-btn:hover {
+  filter: brightness(1.08);
+}
+
+.questing-preview-load-btn:focus-visible {
+  outline: 2px solid var(--atlas-mint);
+  outline-offset: 3px;
+}
+
+.questing-preview-iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
   margin: 0;
   border: 1px solid var(--atlas-line);
   border-radius: 12px;
@@ -223,7 +287,7 @@
 }
 
 @media (max-width: 480px) {
-  .questing-preview-iframe {
+  .questing-preview-frame {
     height: min(720px, 78vh);
     min-height: 560px;
   }
@@ -231,8 +295,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .questing-preview-embed,
+  .questing-preview-frame,
   .questing-preview-iframe {
     scroll-behavior: auto;
+  }
+
+  .questing-preview-load-btn {
+    transition: none;
   }
 }
 

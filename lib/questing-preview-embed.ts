@@ -8,3 +8,10 @@ export const QUESTING_PREVIEW_END_GOAL_IFRAME_TITLE =
   "Questing end goal design preview (work in progress)" as const;
 
 export const QUESTING_PREVIEW_WIP_LABEL = "Work in progress" as const;
+
+export const QUESTING_PREVIEW_PLACEHOLDER_LEDE = "Interactive design preview" as const;
+
+export const QUESTING_PREVIEW_END_GOAL_MAP_NOTE =
+  "When you load this preview, the map loads tiles from outside map services." as const;
+
+export const QUESTING_PREVIEW_LOAD_BUTTON_LABEL = "Load preview" as const;

@@ -11,9 +11,12 @@ import {
 } from "../lib/questing-overview-content";
 import {
   QUESTING_PREVIEW_END_GOAL_IFRAME_TITLE,
+  QUESTING_PREVIEW_END_GOAL_MAP_NOTE,
   QUESTING_PREVIEW_END_GOAL_PATH,
+  QUESTING_PREVIEW_LOAD_BUTTON_LABEL,
   QUESTING_PREVIEW_PHASE1_IFRAME_TITLE,
   QUESTING_PREVIEW_PHASE1_PATH,
+  QUESTING_PREVIEW_PLACEHOLDER_LEDE,
   QUESTING_PREVIEW_WIP_LABEL,
 } from "../lib/questing-preview-embed";
 
@@ -48,24 +51,62 @@ test.describe("Questing overview", () => {
     expect(main).not.toMatch(/\bPlanned\b/);
   });
 
-  test("questing design preview embeds and static HTML", async ({ page, request }) => {
+  test("questing design preview static HTML is served", async ({ request }) => {
     for (const path of [QUESTING_PREVIEW_PHASE1_PATH, QUESTING_PREVIEW_END_GOAL_PATH]) {
       const res = await request.get(path);
       expect(res.status(), path).toBe(200);
     }
-    const phase1Embed = page.locator("#app-preview");
-    await expect(phase1Embed.getByText(QUESTING_PREVIEW_WIP_LABEL, { exact: true })).toBeVisible();
-    await expect(phase1Embed.locator("iframe")).toHaveAttribute("title", QUESTING_PREVIEW_PHASE1_IFRAME_TITLE);
-    await expect(phase1Embed.getByRole("link", { name: "Open full screen" })).toHaveAttribute(
-      "href",
-      QUESTING_PREVIEW_PHASE1_PATH,
-    );
+  });
 
+  test("design previews are click-to-load and defer third-party until activation", async ({
+    page,
+  }) => {
+    const thirdPartyUrls: string[] = [];
+    const previewHtmlUrls: string[] = [];
+
+    page.on("request", (req) => {
+      const url = req.url();
+      if (url.includes("unpkg.com") || url.includes("basemaps.cartocdn.com")) {
+        thirdPartyUrls.push(url);
+      }
+      if (
+        url.includes(QUESTING_PREVIEW_PHASE1_PATH) ||
+        url.includes(QUESTING_PREVIEW_END_GOAL_PATH)
+      ) {
+        previewHtmlUrls.push(url);
+      }
+    });
+
+    const phase1Embed = page.locator("#app-preview");
     const visionEmbed = page.locator("#vision-preview");
-    await expect(visionEmbed.getByText(QUESTING_PREVIEW_WIP_LABEL, { exact: true })).toBeVisible();
+
+    await expect(phase1Embed.getByText(QUESTING_PREVIEW_WIP_LABEL, { exact: true })).toBeVisible();
+    await expect(phase1Embed.getByText(QUESTING_PREVIEW_PLACEHOLDER_LEDE)).toBeVisible();
+    await expect(phase1Embed.locator("iframe")).toHaveCount(0);
+    await expect(visionEmbed.locator("iframe")).toHaveCount(0);
+    expect(previewHtmlUrls).toEqual([]);
+    expect(thirdPartyUrls).toEqual([]);
+
+    await phase1Embed.getByRole("button", { name: QUESTING_PREVIEW_LOAD_BUTTON_LABEL }).click();
+    await expect(phase1Embed.locator("iframe")).toHaveAttribute(
+      "title",
+      QUESTING_PREVIEW_PHASE1_IFRAME_TITLE,
+    );
+    await expect(visionEmbed.locator("iframe")).toHaveCount(0);
+    expect(previewHtmlUrls.some((u) => u.includes("phase1.html"))).toBe(true);
+    expect(thirdPartyUrls).toEqual([]);
+
+    await expect(visionEmbed.getByText(QUESTING_PREVIEW_END_GOAL_MAP_NOTE)).toBeVisible();
+    expect(previewHtmlUrls.some((u) => u.includes("end-goal.html"))).toBe(false);
+    await visionEmbed.getByRole("button", { name: QUESTING_PREVIEW_LOAD_BUTTON_LABEL }).click();
     await expect(visionEmbed.locator("iframe")).toHaveAttribute(
       "title",
       QUESTING_PREVIEW_END_GOAL_IFRAME_TITLE,
+    );
+
+    await expect(phase1Embed.getByRole("link", { name: "Open full screen" })).toHaveAttribute(
+      "href",
+      QUESTING_PREVIEW_PHASE1_PATH,
     );
     await expect(visionEmbed.getByRole("link", { name: "Open full screen" })).toHaveAttribute(
       "href",

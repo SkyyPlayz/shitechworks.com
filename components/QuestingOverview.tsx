@@ -124,6 +124,7 @@ export function QuestingOverview() {
                     src={QUESTING_PREVIEW_PHASE1_PATH}
                     title={QUESTING_PREVIEW_PHASE1_IFRAME_TITLE}
                     fullscreenHref={QUESTING_PREVIEW_PHASE1_PATH}
+                    variant="phase1"
                   />
                 </article>
 
@@ -539,6 +540,7 @@ export function QuestingOverview() {
                   src={QUESTING_PREVIEW_END_GOAL_PATH}
                   title={QUESTING_PREVIEW_END_GOAL_IFRAME_TITLE}
                   fullscreenHref={QUESTING_PREVIEW_END_GOAL_PATH}
+                  variant="endGoal"
                 />
               </article>
 
