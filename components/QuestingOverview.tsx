@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { QuestingPhaseBadge } from "./QuestingPhaseBadge";
+import { QuestingPreviewEmbed } from "./QuestingPreviewEmbed";
 import { QuestingWaitlistActions } from "./QuestingWaitlistActions";
 import { WaitlistConsent } from "./WaitlistConsent";
 import {
@@ -38,6 +39,13 @@ import {
   QUESTING_PHASE2_FEATURES,
   QUESTING_PHASE3_FEATURES,
 } from "@/lib/questing-overview-phases";
+import {
+  QUESTING_PREVIEW_END_GOAL_IFRAME_TITLE,
+  QUESTING_PREVIEW_END_GOAL_PATH,
+  QUESTING_PREVIEW_PHASE1_IFRAME_TITLE,
+  QUESTING_PREVIEW_PHASE1_PATH,
+  QUESTING_PREVIEW_WIP_LABEL,
+} from "@/lib/questing-preview-embed";
 import { QuestingHeatMapConcept } from "./QuestingHeatMapConcept";
 import { QuestingWorkGraphConcept } from "./QuestingWorkGraphConcept";
 
@@ -110,11 +118,13 @@ export function QuestingOverview() {
                   <div className="questing-overview-section-label">
                     <h3 id="app-preview-heading">Interactive app preview</h3>
                     <QuestingPhaseBadge blockId="app-preview" />
+                    <span className="questing-wip-label">{QUESTING_PREVIEW_WIP_LABEL}</span>
                   </div>
-                  <div className="questing-overview-placeholder">
-                    <p>A planned interactive preview of the Questing app will go here when it is ready.</p>
-                    <p>Not a released app. No working app features are shown yet.</p>
-                  </div>
+                  <QuestingPreviewEmbed
+                    src={QUESTING_PREVIEW_PHASE1_PATH}
+                    title={QUESTING_PREVIEW_PHASE1_IFRAME_TITLE}
+                    fullscreenHref={QUESTING_PREVIEW_PHASE1_PATH}
+                  />
                 </article>
 
                 <article
@@ -523,14 +533,13 @@ export function QuestingOverview() {
                 <div className="questing-overview-section-label">
                   <h3 id="vision-preview-heading">Long-term vision preview</h3>
                   <QuestingPhaseBadge blockId="vision-preview" />
+                  <span className="questing-wip-label">{QUESTING_PREVIEW_WIP_LABEL}</span>
                 </div>
-                <div className="questing-overview-placeholder">
-                  <p>
-                    A planned preview of what Questing could grow into over time will go here when it is
-                    ready.
-                  </p>
-                  <p>Future goals, not launch features. No working preview yet.</p>
-                </div>
+                <QuestingPreviewEmbed
+                  src={QUESTING_PREVIEW_END_GOAL_PATH}
+                  title={QUESTING_PREVIEW_END_GOAL_IFRAME_TITLE}
+                  fullscreenHref={QUESTING_PREVIEW_END_GOAL_PATH}
+                />
               </article>
 
               <article

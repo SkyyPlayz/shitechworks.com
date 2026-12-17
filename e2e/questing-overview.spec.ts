@@ -9,6 +9,13 @@ import {
   QUESTING_PHASE1_PARTNERSHIPS_BULLETS,
   QUESTING_PHASE1_PARTNERSHIPS_INTRO,
 } from "../lib/questing-overview-content";
+import {
+  QUESTING_PREVIEW_END_GOAL_IFRAME_TITLE,
+  QUESTING_PREVIEW_END_GOAL_PATH,
+  QUESTING_PREVIEW_PHASE1_IFRAME_TITLE,
+  QUESTING_PREVIEW_PHASE1_PATH,
+  QUESTING_PREVIEW_WIP_LABEL,
+} from "../lib/questing-preview-embed";
 
 const FORBIDDEN = [/Thumbtack/i, /escrow/i, /Tanner/i];
 const EMPLOYMENT_WORDING_FORBIDDEN = [/\bemploy\b/i, /\bemployee\b/i, /hire as staff/i];
@@ -39,6 +46,31 @@ test.describe("Questing overview", () => {
     await expect(page.getByText("Phase 1", { exact: true }).first()).toBeVisible();
     const main = await page.locator("main").innerText();
     expect(main).not.toMatch(/\bPlanned\b/);
+  });
+
+  test("questing design preview embeds and static HTML", async ({ page, request }) => {
+    for (const path of [QUESTING_PREVIEW_PHASE1_PATH, QUESTING_PREVIEW_END_GOAL_PATH]) {
+      const res = await request.get(path);
+      expect(res.status(), path).toBe(200);
+    }
+    const phase1Embed = page.locator("#app-preview");
+    await expect(phase1Embed.getByText(QUESTING_PREVIEW_WIP_LABEL, { exact: true })).toBeVisible();
+    await expect(phase1Embed.locator("iframe")).toHaveAttribute("title", QUESTING_PREVIEW_PHASE1_IFRAME_TITLE);
+    await expect(phase1Embed.getByRole("link", { name: "Open full screen" })).toHaveAttribute(
+      "href",
+      QUESTING_PREVIEW_PHASE1_PATH,
+    );
+
+    const visionEmbed = page.locator("#vision-preview");
+    await expect(visionEmbed.getByText(QUESTING_PREVIEW_WIP_LABEL, { exact: true })).toBeVisible();
+    await expect(visionEmbed.locator("iframe")).toHaveAttribute(
+      "title",
+      QUESTING_PREVIEW_END_GOAL_IFRAME_TITLE,
+    );
+    await expect(visionEmbed.getByRole("link", { name: "Open full screen" })).toHaveAttribute(
+      "href",
+      QUESTING_PREVIEW_END_GOAL_PATH,
+    );
   });
 
   test("phase sections appear in order", async ({ page }) => {

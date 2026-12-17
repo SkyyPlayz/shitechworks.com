@@ -191,6 +191,72 @@
   margin-bottom: 0.65rem;
 }
 
+.questing-wip-label {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--atlas-line);
+  border-radius: 999px;
+  background: var(--atlas-raised);
+  color: var(--atlas-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.questing-preview-embed {
+  margin-top: 0.75rem;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.questing-preview-iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 820px;
+  min-height: 720px;
+  margin: 0;
+  border: 1px solid var(--atlas-line);
+  border-radius: 12px;
+  background: var(--atlas-cosmos, #0b0d12);
+}
+
+@media (max-width: 480px) {
+  .questing-preview-iframe {
+    height: min(720px, 78vh);
+    min-height: 560px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .questing-preview-embed,
+  .questing-preview-iframe {
+    scroll-behavior: auto;
+  }
+}
+
+.questing-preview-embed-footer {
+  margin: 0.65rem 0 0;
+  font-size: 0.875rem;
+}
+
+.questing-preview-open-full {
+  color: var(--atlas-heading);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.questing-preview-open-full:hover {
+  color: var(--atlas-mint);
+}
+
+.questing-preview-open-full:focus-visible {
+  outline: 2px solid var(--atlas-mint);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 .questing-overview-steps {
   margin: 0.75rem 0 0;
   padding: 0;
