@@ -7,6 +7,38 @@ import { gunzipSync, gzipSync } from "node:zlib";
 
 const publicRoot = new URL("../public/", import.meta.url);
 const VENDOR_PREFIX = "/questing/previews/vendor";
+const SHIM_MARK = 'id="questing-preview-sandbox-shim"';
+const SHIM_SOURCE = readFileSync(
+  new URL("./questing-preview-sandbox-shim.js", import.meta.url),
+  "utf8",
+);
+const SHIM_TAG = `<script ${SHIM_MARK}>\n${SHIM_SOURCE}\n</script>`;
+const VENDOR_INLINE_MARK = 'id="questing-preview-vendor-inline"';
+
+function readVendor(relPath) {
+  return readFileSync(new URL(relPath, publicRoot), "utf8");
+}
+
+function buildInlineVendorTag() {
+  const react = readVendor("questing/previews/vendor/react.production.min.js");
+  const reactDom = readVendor("questing/previews/vendor/react-dom.production.min.js");
+  return `<script ${VENDOR_INLINE_MARK}>
+/* First-party React runtimes (inlined for sandboxed iframe embeds). */
+${react}
+${reactDom}
+</script>`;
+}
+
+function injectHeadBootstrap(html) {
+  const headOpen = html.match(/<head[^>]*>/i);
+  if (!headOpen) throw new Error("No <head> in preview html");
+  const idx = headOpen.index + headOpen[0].length;
+  const blocks = [];
+  if (!html.includes(SHIM_MARK)) blocks.push(SHIM_TAG);
+  if (!html.includes(VENDOR_INLINE_MARK)) blocks.push(buildInlineVendorTag());
+  if (blocks.length === 0) return html;
+  return `${html.slice(0, idx)}\n${blocks.join("\n")}\n${html.slice(idx)}`;
+}
 
 const REPLACEMENTS = [
   [
@@ -21,6 +53,38 @@ const REPLACEMENTS = [
     "https://cdn.jsdelivr.net/npm/@babel/standalone@7.29.0/babel.min.js",
     `${VENDOR_PREFIX}/babel.min.js`,
   ],
+  [
+    "https://unpkg.com/react@18.3.1/umd/react.production.min.js",
+    `${VENDOR_PREFIX}/react.production.min.js`,
+  ],
+  [
+    "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js",
+    `${VENDOR_PREFIX}/react-dom.production.min.js`,
+  ],
+  [
+    "https://unpkg.com/@babel/standalone@7.29.0/babel.min.js",
+    `${VENDOR_PREFIX}/babel.min.js`,
+  ],
+  [
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    `${VENDOR_PREFIX}/leaflet/leaflet.css`,
+  ],
+  [
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    `${VENDOR_PREFIX}/leaflet/leaflet.js`,
+  ],
+  [
+    "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
+    `${VENDOR_PREFIX}/leaflet/images/marker-icon-2x.png`,
+  ],
+  [
+    "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
+    `${VENDOR_PREFIX}/leaflet/images/marker-icon.png`,
+  ],
+  [
+    "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
+    `${VENDOR_PREFIX}/leaflet/images/marker-shadow.png`,
+  ],
 ];
 
 const MANIFEST_RE = /<script type="__bundler\/manifest">\s*(\{[\s\S]*?\})\s*<\/script>/;
@@ -29,10 +93,6 @@ const EXT_RESOURCES_RE =
 
 const GOOGLE_FONT_LINK_RE =
   /<link[^>]+href=(?:\\"|")https:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]+>/g;
-
-function readVendor(relPath) {
-  return readFileSync(new URL(relPath, publicRoot), "utf8");
-}
 
 function stripGoogleFontTags(source) {
   return source.replace(GOOGLE_FONT_LINK_RE, "");
@@ -49,6 +109,7 @@ function patchJavascriptSource(source) {
 function manifestChunkNeedsPatch(js) {
   return (
     js.includes("jsdelivr") ||
+    js.includes("unpkg.com") ||
     js.includes("fonts.googleapis") ||
     js.includes("fonts.gstatic") ||
     js.includes("@license React")
@@ -98,6 +159,7 @@ function patchExtResources(entries) {
 
 function patchFile(path) {
   let html = readFileSync(path, "utf8");
+  html = injectHeadBootstrap(html);
   const manifestMatch = html.match(MANIFEST_RE);
   if (!manifestMatch) throw new Error(`No manifest in ${path}`);
   const manifest = patchManifest(JSON.parse(manifestMatch[1]));

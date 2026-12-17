@@ -5,7 +5,6 @@
  * Usage (after cloning Questing-Ops):
  *   node scripts/import-questing-dc-previews.mjs [path-to-Questing-Ops]
  */
-import { gzipSync } from "node:zlib";
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -36,9 +35,24 @@ function parseScriptJson(html, type) {
   };
 }
 
+/**
+ * Prevent the HTML parser from closing the bundler <script> on embedded `</script>`.
+ * Post-process JSON text so parsed templates still contain real `</script>` tags.
+ */
+function serializeBundlerTemplateJson(html) {
+  return JSON.stringify(html).replace(/<\/script/gi, "<" + String.raw`\u002F` + "script");
+}
+
+function serializeScriptJsonValue(type, value) {
+  if (type === "template" && typeof value === "string") {
+    return serializeBundlerTemplateJson(value);
+  }
+  return JSON.stringify(value);
+}
+
 function replaceScriptJson(html, type, value) {
   const parsed = parseScriptJson(html, type);
-  const serialized = JSON.stringify(value);
+  const serialized = serializeScriptJsonValue(type, value);
   return (
     html.slice(0, parsed.bodyStart) +
     `\n${serialized}\n  ` +
@@ -76,18 +90,6 @@ function buildEndGoalInner(oldInner, jobHtml) {
   return oldInner.slice(0, prefixEnd) + jobMiddle + "\n\n\n" + oldInner.slice(suffixStart);
 }
 
-function updateSupportBlob(phase1Html, supportSource) {
-  const parsed = parseScriptJson(phase1Html, "manifest");
-  const manifest = parsed.value;
-  const entry = manifest[PHASE1_SUPPORT_ID];
-  if (!entry) throw new Error("support entry missing from phase1 manifest");
-  entry.compressed = true;
-  entry.data = gzipSync(Buffer.from(supportSource, "utf8")).toString("base64");
-  return replaceScriptJson(phase1Html, "manifest", manifest);
-}
-
-const supportJs = readQuesting("end-goal-design/artifact/support.js");
-
 const phase1Path = `${shitechRoot}/public/questing/previews/phase1.html`;
 const endGoalPath = `${shitechRoot}/public/questing/previews/end-goal.html`;
 
@@ -98,7 +100,6 @@ phase1Html = replaceScriptJson(
   "template",
   buildPhase1Inner(phase1App),
 );
-phase1Html = updateSupportBlob(phase1Html, supportJs);
 writeFileSync(phase1Path, phase1Html);
 console.log("updated phase1.html");
 

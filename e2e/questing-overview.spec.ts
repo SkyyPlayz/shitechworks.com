@@ -74,6 +74,7 @@ test.describe("Questing overview", () => {
   }) => {
     const deferredThirdPartyUrls: string[] = [];
     const jsdelivrUrls: string[] = [];
+    const unpkgUrls: string[] = [];
     const previewHtmlUrls: string[] = [];
     const vendorReactUrls: string[] = [];
 
@@ -84,6 +85,9 @@ test.describe("Questing overview", () => {
       }
       if (url.includes("cdn.jsdelivr.net")) {
         jsdelivrUrls.push(url);
+      }
+      if (url.includes("unpkg.com")) {
+        unpkgUrls.push(url);
       }
       if (url.includes("/questing/previews/vendor/react.production.min.js")) {
         vendorReactUrls.push(url);
@@ -112,6 +116,7 @@ test.describe("Questing overview", () => {
     expect(previewHtmlUrls).toEqual([]);
     expect(deferredThirdPartyUrls).toEqual([]);
     expect(jsdelivrUrls).toEqual([]);
+    expect(unpkgUrls).toEqual([]);
 
     await phase1Embed.getByRole("button", { name: QUESTING_PREVIEW_LOAD_BUTTON_LABEL }).click();
     await expect(phase1Embed.locator("iframe")).toHaveAttribute(
@@ -127,11 +132,15 @@ test.describe("Questing overview", () => {
     await expect(visionEmbed.getByRole("link", { name: QUESTING_PREVIEW_OPEN_FULL_LABEL })).toHaveCount(
       0,
     );
-    expect(vendorReactUrls).toEqual([]);
-
     const phase1Frame = page.frameLocator("#app-preview iframe");
-    await expect(phase1Frame.getByText("Phase 1 prototype")).toBeVisible({ timeout: 90_000 });
+    await expect(phase1Frame.getByText(/Error unpacking/i)).toHaveCount(0);
+    await expect(phase1Frame.getByText("Good morning, Rowan")).toBeVisible({ timeout: 90_000 });
+    const phase1UsesReact = await phase1Frame
+      .locator("html")
+      .evaluate(() => typeof window.React === "object");
+    expect(vendorReactUrls.length > 0 || phase1UsesReact).toBe(true);
     expect(jsdelivrUrls).toEqual([]);
+    expect(unpkgUrls).toEqual([]);
 
     await expect(visionEmbed.getByText(QUESTING_PREVIEW_END_GOAL_MAP_NOTE)).toBeVisible();
     expect(previewHtmlUrls.some((u) => u.includes("end-goal.html"))).toBe(false);
@@ -144,8 +153,16 @@ test.describe("Questing overview", () => {
     await expect(
       visionEmbed.getByRole("link", { name: QUESTING_PREVIEW_OPEN_FULL_ARIA_END_GOAL }),
     ).toHaveAttribute("href", QUESTING_PREVIEW_END_GOAL_PATH);
-    await page.waitForTimeout(2000);
+
+    const endGoalFrame = page.frameLocator("#vision-preview iframe");
+    await expect(endGoalFrame.getByText(/Error unpacking/i)).toHaveCount(0);
+    await expect(endGoalFrame.getByText("Good morning, Rowan")).toBeVisible({ timeout: 90_000 });
+    const endGoalUsesReact = await endGoalFrame
+      .locator("html")
+      .evaluate(() => typeof window.React === "object");
     expect(jsdelivrUrls).toEqual([]);
+    expect(unpkgUrls).toEqual([]);
+    expect(vendorReactUrls.length > 0 || endGoalUsesReact).toBe(true);
   });
 
   test("phase sections appear in order", async ({ page }) => {
