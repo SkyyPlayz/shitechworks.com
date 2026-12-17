@@ -98,20 +98,6 @@ export function QuestingOverview() {
         </section>
 
         <section
-          className="questing-overview-section questing-overview-spotlight"
-          id="marketplace-barter"
-          aria-labelledby="marketplace-barter-heading"
-        >
-          <div className="questing-overview-spotlight-header">
-            <h2 id="marketplace-barter-heading">Marketplace and barter</h2>
-            <QuestingPlannedBadge />
-          </div>
-          {QUESTING_MARKETPLACE_BARTER_BODY.map((paragraph) => (
-            <p key={paragraph.slice(0, 28)}>{paragraph}</p>
-          ))}
-        </section>
-
-        <section
           className="questing-overview-section questing-overview-panel"
           id="problems"
           aria-labelledby="problems-heading"
@@ -375,6 +361,22 @@ export function QuestingOverview() {
         </section>
 
         <section
+          className="questing-overview-section questing-overview-panel questing-overview-planned-lead"
+          id="marketplace-barter"
+          aria-labelledby="marketplace-barter-heading"
+        >
+          <div className="questing-overview-section-label">
+            <h2 id="marketplace-barter-heading" className="questing-overview-planned-lead-title">
+              Marketplace and barter
+            </h2>
+            <QuestingPlannedBadge />
+          </div>
+          {QUESTING_MARKETPLACE_BARTER_BODY.map((paragraph) => (
+            <p key={paragraph.slice(0, 28)}>{paragraph}</p>
+          ))}
+        </section>
+
+        <section
           className="questing-overview-section questing-overview-panel"
           id="social-planned"
           aria-labelledby="social-heading"
@@ -450,9 +452,9 @@ export function QuestingOverview() {
             Later phases <QuestingPlannedBadge />
           </h3>
           <ul className="questing-overview-phase-list">
-            <li>The planned marketplace and barter section above.</li>
+            <li>Marketplace and barter (see the planned section above).</li>
             <li>Business accounts.</li>
-            <li>The planned social and discovery feed sections above.</li>
+            <li>Social and the discovery feed (see the planned sections above).</li>
             <li>In-app banking.</li>
             <li>Accounts for ages 16 and up, run by a parent. Launch is adults only.</li>
             <li>Opt-in games, once there is a good plan.</li>
