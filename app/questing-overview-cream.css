@@ -1,0 +1,480 @@
+/* ROLLBACK ONLY: not imported when QUESTING_OVERVIEW_USE_CREAM_THEME is false.
+   To restore cream, set the flag true, import this file in app/layout.tsx (instead of questing-overview.css),
+   and add questing-overview--cream on the atlas root in QuestingPage. */
+
+/* Questing overview — Clean & Professional cream theme. Scoped via QUESTING_OVERVIEW_USE_CREAM_THEME. */
+
+.atlas.questing-overview--cream {
+  --qo-bg: #f5f0e6;
+  --qo-surface: #fffdf8;
+  --qo-ink: #1e293b;
+  --qo-heading: #0f172a;
+  --qo-muted: #475569;
+  --qo-dim: #64748b;
+  --qo-border: #d6d0c4;
+  --qo-link: #1e3a5f;
+  --qo-link-hover: #0f2744;
+  --qo-btn-bg: #1e3a5f;
+  --qo-btn-hover: #152a47;
+  --qo-btn-soft-bg: #ebe6dc;
+  --qo-btn-soft-hover: #e0d9cc;
+  --qo-focus: #2563eb;
+  --qo-planned-bg: #e8e2d6;
+  --qo-planned-ink: #5c4f3a;
+  --qo-navy: #1e3a5f;
+
+  color-scheme: light;
+  background: var(--qo-bg);
+  color: var(--qo-ink);
+
+  --atlas-bg: var(--qo-bg);
+  --atlas-ink: var(--qo-ink);
+  --atlas-heading: var(--qo-heading);
+  --atlas-muted: var(--qo-muted);
+  --atlas-dim: var(--qo-dim);
+  --atlas-mint: var(--qo-focus);
+  --atlas-hover: var(--qo-link-hover);
+  --atlas-line: var(--qo-border);
+  --atlas-card-border: var(--qo-border);
+  --atlas-raised: var(--qo-surface);
+  --atlas-btn-soft-border: var(--qo-border);
+  --atlas-btn-soft-hover: var(--qo-btn-soft-hover);
+  --atlas-consent: var(--qo-muted);
+  --atlas-consent-link: var(--qo-link);
+  --atlas-glass-strong: rgba(255, 253, 248, 0.94);
+}
+
+.atlas.questing-overview--cream :focus-visible {
+  outline-color: var(--qo-focus);
+}
+
+.atlas.questing-overview--cream .atlas-nav a[aria-current="page"] {
+  color: var(--qo-navy);
+}
+
+.questing-overview-main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+}
+
+.questing-overview-section {
+  margin-top: 3rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.questing-overview-section h2 {
+  margin: 0 0 1rem;
+  color: var(--qo-heading);
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.questing-overview-section h3 {
+  margin: 1.5rem 0 0.5rem;
+  color: var(--qo-heading);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.questing-overview-section p,
+.questing-overview-section li {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.questing-overview-section p + p,
+.questing-overview-section li + li {
+  margin-top: 0.85rem;
+}
+
+.questing-overview-section ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.questing-overview-hero {
+  padding: 2rem 0 0.5rem;
+}
+
+.questing-overview-hero h1 {
+  margin: 0;
+  color: var(--qo-heading);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.questing-overview-mission {
+  margin: 1rem 0 0;
+  color: var(--qo-heading);
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.questing-overview-lede {
+  margin: 1rem 0 0;
+  color: var(--qo-muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.questing-overview-status {
+  margin: 1.25rem 0 0;
+  color: var(--qo-muted);
+  font-size: 0.98rem;
+}
+
+.questing-planned {
+  display: inline-block;
+  margin-inline-start: 0.35rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  background: var(--qo-planned-bg);
+  color: var(--qo-planned-ink);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.questing-overview-section-label {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.questing-overview-steps {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: qo-step;
+}
+
+.questing-overview-steps > li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem 1rem;
+  align-items: start;
+  margin-top: 1.25rem;
+  min-width: 0;
+}
+
+.questing-overview-step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 999px;
+  background: var(--qo-navy);
+  color: #f8fafc;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.questing-overview-steps > li strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--qo-heading);
+  font-weight: 600;
+}
+
+.questing-overview-compare {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 560px) {
+  .questing-overview-compare {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.questing-overview-compare-card {
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--qo-border);
+  border-radius: 12px;
+  background: var(--qo-surface);
+}
+
+.questing-overview-compare-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.questing-overview-placeholder {
+  margin-top: 1rem;
+  padding: 1.5rem 1.25rem;
+  border: 2px dashed var(--qo-border);
+  border-radius: 12px;
+  background: var(--qo-surface);
+  text-align: center;
+}
+
+.questing-overview-mythos {
+  margin-top: 3.5rem;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid var(--qo-border);
+  border-radius: 14px;
+  background: var(--qo-surface);
+}
+
+.questing-overview-mythos h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.questing-overview-mythos p {
+  color: var(--qo-muted);
+}
+
+.questing-overview-mythos .atlas-btn {
+  margin-top: 1rem;
+}
+
+.questing-overview-dream-label {
+  margin: 1.75rem 0 0.65rem;
+  color: var(--qo-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.questing-overview-blockquote {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--qo-navy);
+  border-radius: 0 10px 10px 0;
+  background: var(--qo-surface);
+  color: var(--qo-ink);
+}
+
+.questing-overview-blockquote p {
+  margin: 0;
+}
+
+.questing-overview-blockquote p + p {
+  margin-top: 0.85rem;
+}
+
+.questing-overview-blockquote footer {
+  margin-top: 0.85rem;
+  color: var(--qo-muted);
+  font-size: 0.9375rem;
+  font-style: normal;
+}
+
+.questing-overview-starts-local {
+  margin: 1rem 0 0;
+  color: var(--qo-heading);
+  font-weight: 500;
+}
+
+.questing-overview-consent {
+  margin: 1rem 0 0;
+  max-width: 42rem;
+  color: var(--qo-muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.questing-overview-consent a {
+  color: var(--qo-link);
+}
+
+.questing-heatmap-block {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--qo-border);
+}
+
+.questing-heatmap-block h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  color: var(--qo-heading);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.questing-heatmap-block blockquote {
+  margin: 0 0 1.25rem;
+}
+
+.questing-heatmap-figure {
+  margin: 0;
+  max-width: 100%;
+}
+
+.questing-heatmap-svg {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+}
+
+.questing-heatmap-bg {
+  fill: #ebe6dc;
+}
+
+.questing-heatmap-land {
+  fill: #e2ddd2;
+  stroke: #c9c2b4;
+  stroke-width: 1;
+}
+
+.questing-heatmap-land-secondary {
+  fill: #d9d3c8;
+}
+
+.questing-heatmap-blob-group {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.questing-heatmap-blob-warm {
+  fill: #c97d4a;
+  opacity: 0.72;
+}
+
+.questing-heatmap-blob-mid {
+  fill: #9a8b6e;
+  opacity: 0.72;
+}
+
+.questing-heatmap-blob-cool {
+  fill: #5a7a8c;
+  opacity: 0.72;
+}
+
+.questing-heatmap-blob-warm-soft {
+  fill: #d4a574;
+  opacity: 0.72;
+}
+
+.questing-heatmap-caption {
+  margin-top: 0.5rem;
+  color: var(--qo-muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .questing-heatmap-blob-group {
+    animation: questing-heatmap-pulse 8s ease-in-out 3 alternate;
+  }
+
+  .questing-heatmap-blob-group-mid {
+    animation-delay: 1.5s;
+  }
+
+  .questing-heatmap-blob-group-cool {
+    animation-delay: 3s;
+  }
+
+  .questing-heatmap-blob-group-warm-soft {
+    animation-delay: 2.2s;
+  }
+}
+
+@keyframes questing-heatmap-pulse {
+  from {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .questing-heatmap-blob-group {
+    animation: none;
+  }
+}
+
+.atlas.questing-overview--cream .atlas-btn {
+  border-color: transparent;
+  background: var(--qo-btn-bg);
+  color: #f8fafc;
+}
+
+.atlas.questing-overview--cream .atlas-btn:hover {
+  background: var(--qo-btn-hover);
+  color: #fff;
+}
+
+.atlas.questing-overview--cream .atlas-btn-soft {
+  border: 1px solid var(--qo-border);
+  background: var(--qo-btn-soft-bg);
+  color: var(--qo-link);
+}
+
+.atlas.questing-overview--cream .atlas-btn-soft:hover {
+  background: var(--qo-btn-soft-hover);
+  color: var(--qo-link-hover);
+}
+
+.atlas.questing-overview--cream a:not(.atlas-btn) {
+  color: var(--qo-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.atlas.questing-overview--cream a:not(.atlas-btn):hover {
+  color: var(--qo-link-hover);
+}
+
+.questing-overview-phase-list li {
+  list-style: disc;
+}
+
+.questing-overview-launch-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1rem;
+  min-width: 0;
+}
+
+.questing-overview-launch-path span[aria-hidden="true"] {
+  color: var(--qo-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .atlas.questing-overview--cream .atlas-btn,
+  .atlas.questing-overview--cream .atlas-btn-soft {
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+}

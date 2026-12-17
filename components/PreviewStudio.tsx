@@ -69,7 +69,7 @@ export function PreviewStudio() {
             Open interactive preview anyway
           </a>
           <Link
-            href="/#mythos"
+            href="/mythos/"
             className="rounded-pill border border-hairline bg-glass px-5 py-3 text-center text-sm font-medium text-heading"
           >
             Back to Mythos Writer

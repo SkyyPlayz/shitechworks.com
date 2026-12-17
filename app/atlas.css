@@ -549,3 +549,367 @@
     animation: none;
   }
 }
+
+/* Inner marketing pages (products, about, refreshed home). */
+.atlas-page-hero {
+  position: relative;
+  padding: 0 0 2.5rem;
+}
+
+.atlas-page-hero-compact .atlas-page-hero-media {
+  height: 280px;
+}
+
+.atlas-page-hero-media {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  background: var(--atlas-bg);
+}
+
+.atlas-page-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 42rem;
+  margin: -6rem auto 0;
+  padding: 0 1.25rem;
+}
+
+.atlas-page-hero-compact .atlas-page-hero-inner {
+  margin-top: -5rem;
+}
+
+.atlas-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--atlas-muted);
+}
+
+.atlas-kicker .atlas-soon {
+  margin: 0;
+}
+
+.atlas-kicker-sep {
+  color: var(--atlas-dim);
+}
+
+.atlas-page-title {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--atlas-heading);
+  text-shadow: var(--atlas-title-shadow);
+}
+
+.atlas-page-lede {
+  margin: 1rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--atlas-ink);
+}
+
+.atlas-price {
+  font-weight: 600;
+  color: var(--atlas-heading);
+}
+
+.atlas-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: center;
+  margin-top: 1.35rem;
+}
+
+.atlas-page-actions-start {
+  justify-content: flex-start;
+}
+
+.atlas-consent-block {
+  margin-top: 0.85rem;
+  text-align: left;
+}
+
+.atlas-section {
+  padding: 2.5rem 0 3.5rem;
+  background: var(--atlas-bg);
+}
+
+.atlas-section-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.atlas-section-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+  font-weight: 600;
+  color: var(--atlas-heading);
+}
+
+.atlas-section-note {
+  margin: 1.5rem 0 0;
+  max-width: 40rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--atlas-muted);
+}
+
+.atlas-feature-grid {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .atlas-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .atlas-feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.atlas-feature-card {
+  height: 100%;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--atlas-line);
+  border-radius: 14px;
+  background: var(--atlas-raised);
+}
+
+.atlas-feature-card h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--atlas-heading);
+}
+
+.atlas-feature-card p {
+  margin: 0.45rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--atlas-ink);
+}
+
+.atlas-grid-products {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .atlas-grid-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.atlas-dest-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.atlas-dest-meta .atlas-soon {
+  margin: 0;
+}
+
+.atlas-dest-price {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--atlas-heading);
+}
+
+.atlas-subnav-wrap {
+  padding-top: 0;
+  padding-bottom: 0.5rem;
+}
+
+.atlas-subnav {
+  margin: 0;
+}
+
+.atlas-subnav-label {
+  margin: 0 0 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--atlas-muted);
+}
+
+.atlas-subnav-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .atlas-subnav-list {
+    max-width: 28rem;
+  }
+}
+
+.atlas-subnav-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--atlas-line);
+  border-radius: 12px;
+  background: var(--atlas-raised);
+  color: var(--atlas-heading);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.atlas-subnav-card:hover {
+  border-color: var(--atlas-mint);
+  background: var(--atlas-btn-soft-hover);
+}
+
+.atlas-inline-link {
+  color: var(--atlas-heading);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.atlas-prose {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+  color: var(--atlas-ink);
+}
+
+.atlas-prose-hero {
+  padding-top: 2.5rem;
+}
+
+.atlas-prose-center {
+  text-align: center;
+}
+
+.atlas-prose h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--atlas-heading);
+}
+
+.atlas-prose h2 {
+  margin: 2rem 0 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--atlas-heading);
+}
+
+.atlas-prose p {
+  margin: 1rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.atlas-prose-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.atlas-prose-list li + li {
+  margin-top: 0.35rem;
+}
+
+.atlas-crumb {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.atlas-crumb a {
+  color: var(--atlas-tint-support);
+  text-decoration: none;
+}
+
+.atlas-crumb a:hover {
+  color: var(--atlas-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.atlas-mission {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--atlas-heading);
+}
+
+.atlas-signature {
+  margin-top: 2rem;
+  font-size: 0.9375rem;
+  color: var(--atlas-muted);
+}
+
+.atlas-creed {
+  border-top: 1px solid var(--atlas-line);
+}
+
+.atlas-creed-quote {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.atlas-creed-quote p {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  line-height: 1.55;
+  color: var(--atlas-heading);
+}
+
+.atlas-creed-label {
+  margin: 1rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--atlas-dim);
+}
+
+@media (min-width: 768px) {
+  .atlas-page-hero-inner {
+    margin-left: max(1.25rem, calc((100% - 72rem) / 2 + 1.25rem));
+    margin-right: auto;
+    max-width: 36rem;
+  }
+
+  .atlas-page-actions {
+    justify-content: flex-start;
+  }
+}
