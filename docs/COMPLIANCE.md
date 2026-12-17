@@ -7,8 +7,9 @@ It records what the site actually does today and what the owner still must fill 
 
 - No Google Analytics, gtag, pixels, or advertising cookies on the live site.
 - **Analytics:** Cloudflare Web Analytics (cookieless, aggregate page views), loaded
-  **only after Accept**. The site token comes from `NEXT_PUBLIC_CF_BEACON_TOKEN` at build
-  time; empty = nothing loads. Beacon: `https://static.cloudflareinsights.com/beacon.min.js`.
+  **only after Accept**. The site token is set in `lib/consent.ts` (public by design);
+  `NEXT_PUBLIC_CF_BEACON_TOKEN` at build time can override it. Beacon:
+  `https://static.cloudflareinsights.com/beacon.min.js`.
 - Fonts are self-hosted via `next/font` (Lora + Inter).
 - `/preview/` loads a first-party HTML mockup in an iframe on this domain. The mockup
   now self-hosts Inter, Lora, React/ReactDOM and Babel under `public/preview/` — no
@@ -92,10 +93,10 @@ This paragraph is a reminder, not legal advice.
    United States / LLC, without a state court.
 3. Before the first paid listing: confirm refund how-to steps, tax/checkout language
    on Terms, and whether storefront rules need a more specific order of precedence.
-4. Set the Cloudflare Web Analytics site token as `NEXT_PUBLIC_CF_BEACON_TOKEN` in the
-   build environment (see the TODO in `lib/consent.ts`). Until then, nothing loads even
-   after Accept. Any new analytics, ads, or third-party embeds must go behind the
-   consent banner, with a Cookies/Privacy update.
+4. Cloudflare Web Analytics is configured via the default token in `lib/consent.ts`.
+   Optional: set `NEXT_PUBLIC_CF_BEACON_TOKEN` in the build environment to override it.
+   Any new analytics, ads, or third-party embeds must go behind the consent banner, with
+   a Cookies/Privacy update.
 5. If you add a real form: unchecked opt-in, not a pre-ticked box.
 6. Add reviews only from real customers after sales exist.
 
