@@ -13,6 +13,7 @@ import {
   QUESTING_COPY_TRUST_BACKGROUND_CHECK,
   QUESTING_COPY_TRUST_ID_BADGE,
   QUESTING_MISSION_LINE,
+  QUESTING_MISSION_SUBLINE,
   QUESTING_PLATFORM_LINE,
   SUPPORT_CONTACT_ROUTE,
   formatMythosPrice,
@@ -24,6 +25,7 @@ import {
   QUESTING_HEAT_MAP_QUOTE,
   QUESTING_LONG_TERM_DREAM_LABEL,
   QUESTING_LONG_TERM_DREAM_QUOTE,
+  QUESTING_MARKETPLACE_BARTER_BODY,
   QUESTING_STARTS_LINCOLN_LINE,
 } from "@/lib/questing-overview-content";
 import { QuestingHeatMapConcept } from "./QuestingHeatMapConcept";
@@ -56,7 +58,9 @@ export function QuestingOverview() {
             <span translate="no">Questing</span>
           </h1>
           <p className="questing-overview-mission" style={{ textWrap: "balance" }}>
-            &ldquo;{QUESTING_MISSION_LINE}&rdquo;
+            &ldquo;{QUESTING_MISSION_LINE}
+            <br />
+            {QUESTING_MISSION_SUBLINE}&rdquo;
           </p>
           <p className="atlas-page-lede" style={{ textWrap: "pretty" }}>
             A local jobs app for workers, homeowners, and local businesses.
@@ -91,6 +95,20 @@ export function QuestingOverview() {
               <strong>Planned.</strong> Not a released app. No working app features are shown yet.
             </p>
           </div>
+        </section>
+
+        <section
+          className="questing-overview-section questing-overview-spotlight"
+          id="marketplace-barter"
+          aria-labelledby="marketplace-barter-heading"
+        >
+          <div className="questing-overview-spotlight-header">
+            <h2 id="marketplace-barter-heading">Marketplace and barter</h2>
+            <QuestingPlannedBadge />
+          </div>
+          {QUESTING_MARKETPLACE_BARTER_BODY.map((paragraph) => (
+            <p key={paragraph.slice(0, 28)}>{paragraph}</p>
+          ))}
         </section>
 
         <section
@@ -163,6 +181,7 @@ export function QuestingOverview() {
             ))}
             <footer>— Skyy</footer>
           </blockquote>
+          <p className="questing-overview-expansion-disclaimer">{QUESTING_HEAT_MAP_DISCLAIMER}</p>
           <p className="questing-overview-starts-local">{QUESTING_STARTS_LINCOLN_LINE}</p>
 
           <div className="questing-heatmap-block" id="jobs-heat-map" aria-labelledby="heat-map-heading">
@@ -431,7 +450,7 @@ export function QuestingOverview() {
             Later phases <QuestingPlannedBadge />
           </h3>
           <ul className="questing-overview-phase-list">
-            <li>A marketplace, including bartering.</li>
+            <li>The planned marketplace and barter section above.</li>
             <li>Business accounts.</li>
             <li>The planned social and discovery feed sections above.</li>
             <li>In-app banking.</li>

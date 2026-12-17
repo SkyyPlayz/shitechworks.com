@@ -5,6 +5,7 @@ import { Nav } from "./Nav";
 import {
   MYTHOS_ROUTE,
   QUESTING_MISSION_LINE,
+  QUESTING_MISSION_SUBLINE,
   QUESTING_ROUTE,
   QUESTING_WAITLIST_CTA_LABEL,
   QUESTING_WAITLIST_MAILTO,
@@ -37,7 +38,9 @@ export function AtlasHome() {
               <span translate="no">Questing</span>
             </h1>
             <p className="atlas-mission atlas-page-lede" style={{ textWrap: "balance" }}>
-              &ldquo;{QUESTING_MISSION_LINE}&rdquo;
+              &ldquo;{QUESTING_MISSION_LINE}
+              <br />
+              {QUESTING_MISSION_SUBLINE}&rdquo;
             </p>
             <p className="atlas-page-lede" style={{ textWrap: "pretty" }}>
               A local jobs app for workers, homeowners, and local businesses.
