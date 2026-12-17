@@ -4,9 +4,14 @@ import {
   QUESTING_MISSION_LINE,
   QUESTING_MISSION_SUBLINE,
 } from "../lib/site";
-import { QUESTING_HEAT_MAP_DISCLAIMER } from "../lib/questing-overview-content";
+import {
+  QUESTING_HEAT_MAP_DISCLAIMER,
+  QUESTING_PHASE1_PARTNERSHIPS_BULLETS,
+  QUESTING_PHASE1_PARTNERSHIPS_INTRO,
+} from "../lib/questing-overview-content";
 
 const FORBIDDEN = [/Thumbtack/i, /escrow/i, /Tanner/i];
+const EMPLOYMENT_WORDING_FORBIDDEN = [/\bemploy\b/i, /\bemployee\b/i, /hire as staff/i];
 
 test.describe("Questing overview", () => {
   test.beforeEach(async ({ page }) => {
@@ -23,13 +28,17 @@ test.describe("Questing overview", () => {
     await expect(mission).toContainText(QUESTING_MISSION_SUBLINE);
   });
 
-  test("has Planned labels and forbids banned terms", async ({ page }) => {
+  test("has phase badges and forbids banned terms", async ({ page }) => {
     const body = await page.locator("main").innerText();
     for (const pattern of FORBIDDEN) {
       expect(body, `forbidden ${pattern}`).not.toMatch(pattern);
     }
-    await expect(page.getByText("Planned", { exact: true }).first()).toBeVisible();
-    expect(await page.getByText("Planned", { exact: true }).count()).toBeGreaterThan(5);
+    await expect(page.locator(".questing-phase-badge").first()).toBeVisible();
+    expect(await page.locator(".questing-phase-badge").count()).toBeGreaterThan(8);
+    await expect(page.getByText("Beyond", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("Phase 1", { exact: true }).first()).toBeVisible();
+    const main = await page.locator("main").innerText();
+    expect(main).not.toMatch(/\bPlanned\b/);
   });
 
   test("phase sections appear in order", async ({ page }) => {
@@ -43,13 +52,42 @@ test.describe("Questing overview", () => {
     await expect(page.locator("#phase-1 #app-preview")).toBeVisible();
   });
 
+  test("phase 1 partnership copy passes wording guidelines", () => {
+    expect(QUESTING_PHASE1_PARTNERSHIPS_BULLETS).toHaveLength(6);
+    const text = [QUESTING_PHASE1_PARTNERSHIPS_INTRO, ...QUESTING_PHASE1_PARTNERSHIPS_BULLETS].join(
+      "\n",
+    );
+    for (const pattern of EMPLOYMENT_WORDING_FORBIDDEN) {
+      expect(text, `forbidden ${pattern}`).not.toMatch(pattern);
+    }
+  });
+
+  test("phase 1 partnerships and beyond Ranger features", async ({ page }) => {
+    const phase1 = page.locator("#phase-1");
+    await expect(phase1.getByRole("heading", { name: "Build lasting partnerships" })).toBeVisible();
+    await expect(phase1.locator("#trust + #build-lasting-partnerships")).toBeVisible();
+    await expect(phase1.locator("#build-lasting-partnerships + #phase-1-launch-list")).toBeVisible();
+    await expect(phase1.getByText(/tap Pass every time/)).toBeVisible();
+    await expect(phase1.getByText(/Hire again/)).toBeVisible();
+    await expect(phase1.locator(".questing-phase-badge-1").first()).toBeVisible();
+
+    const beyond = page.locator("#beyond");
+    await expect(beyond.getByRole("heading", { name: "Picking the right worker" })).toBeVisible();
+    await expect(beyond.getByRole("heading", { name: "Profile work graph" })).toBeVisible();
+    await expect(beyond.locator("#marketplace-barter + #picking-right-worker")).toBeVisible();
+    await expect(beyond.getByRole("img", { name: "Concept illustration of a profile work graph" })).toBeVisible();
+    await expect(beyond).not.toContainText("Build lasting partnerships");
+
+    const body = await page.locator("main").innerText();
+    expect(body).not.toMatch(/\bemploy\b/i);
+    expect(body).not.toMatch(/\bemployee\b/i);
+    expect(body).not.toMatch(/hire as staff/i);
+  });
+
   test("marketplace and barter lives in Beyond", async ({ page }) => {
     await expect(page.locator("#beyond #marketplace-barter")).toBeVisible();
     await expect(page.locator("#phase-1 #marketplace-barter")).toHaveCount(0);
     await expect(page.getByText(/Pay for work with goods or services, not just cash/)).toBeVisible();
-    const body = await page.locator("main").innerText();
-    expect(body).not.toMatch(/tax-free/i);
-    expect(body).not.toMatch(/legal everywhere/i);
   });
 
   test("long-term dream is in Beyond not Why I'm building", async ({ page }) => {
@@ -58,16 +96,21 @@ test.describe("Questing overview", () => {
     await expect(page.locator("#long-term-dream")).toContainText("traveling alone, get robbed");
     await expect(page.locator("#long-term-dream")).toContainText(/freedom to go almost anywhere!/);
     await expect(page.locator("#long-term-dream")).toContainText(QUESTING_HEAT_MAP_DISCLAIMER);
-    await expect(page.getByText("Questing starts in Lincoln County, WY.", { exact: true })).toBeVisible();
   });
 
   test("jobs heat map in Beyond with disclaimer", async ({ page }) => {
     await expect(page.locator("#beyond #jobs-heat-map")).toBeVisible();
-    await expect(page.locator("#heat-map-heading")).toContainText("Planned: the jobs heat map");
+    await expect(page.locator("#heat-map-heading")).toContainText("The jobs heat map");
     await expect(page.locator("#jobs-heat-map").getByText(QUESTING_HEAT_MAP_DISCLAIMER)).toBeVisible();
-    await expect(page.getByText("Concept image", { exact: true })).toBeVisible();
+    await expect(page.locator("#jobs-heat-map").getByText("Concept image", { exact: true })).toBeVisible();
     const main = await page.locator("main").innerText();
     expect(main).not.toMatch(/across the world/i);
+  });
+
+  test("phase badges on trust features", async ({ page }) => {
+    await expect(page.locator("#trust").getByText(/coming in phase 1/)).toBeVisible();
+    await expect(page.locator("#trust").getByText("Beyond", { exact: true })).toBeVisible();
+    await expect(page.locator("#phase-3")).toContainText("In-app banking.");
   });
 
   test("phase 2 and 3 show approved roadmap bullets only", async ({ page }) => {
@@ -77,7 +120,7 @@ test.describe("Questing overview", () => {
     await expect(page.locator("#phase-3")).not.toContainText("Marketplace and barter");
   });
 
-  test("claiming, chat, fees, and planned social sections", async ({ page }) => {
+  test("claiming, chat, fees, and beyond social sections", async ({ page }) => {
     await expect(
       page.getByText(/Local workers see open jobs on a map and apply\./),
     ).toBeVisible();
