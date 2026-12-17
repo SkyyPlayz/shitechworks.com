@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Reveal } from "./Reveal";
 import { ProductFrame } from "./ProductFrame";
 import { MockupShot } from "./MockupShot";
-import { PREVIEW_ROUTE } from "@/lib/site";
+import { MYTHOS_PREVIEW_ROUTE } from "@/lib/site";
 
 const CALLOUTS = [
   {
@@ -74,7 +74,7 @@ export function ProductShowcase() {
 
       <div className="mt-10 text-center">
         <Link
-          href={PREVIEW_ROUTE}
+          href={MYTHOS_PREVIEW_ROUTE}
           className="inline-flex rounded-pill border border-hairline bg-glass px-6 py-2.5 text-sm font-medium text-heading backdrop-blur-panel transition-colors duration-200 ease-enter hover:border-n1/50"
         >
           Open the interactive preview

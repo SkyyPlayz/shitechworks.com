@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
-import { PreviewStudio } from "@/components/PreviewStudio";
+import { RouteRedirect } from "@/components/RouteRedirect";
+import { MYTHOS_PREVIEW_ROUTE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Interactive Preview — Mythos Writer",
-  description:
-    "An interactive Liquid Neon design preview of Mythos Writer. Concept chrome — not the shipping desktop app. Coming soon.",
+  title: "Moved — Interactive preview",
+  robots: { index: false, follow: true },
 };
 
-export default function PreviewPage() {
+export default function PreviewRedirectPage() {
   return (
     <>
       <Nav />
       <main id="main">
-        <PreviewStudio />
+        <RouteRedirect
+          target={MYTHOS_PREVIEW_ROUTE}
+          linkLabel="Continue to Mythos Writer interactive preview"
+        />
       </main>
       <Footer />
     </>

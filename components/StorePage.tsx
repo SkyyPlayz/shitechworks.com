@@ -21,7 +21,7 @@ import {
 import { COMMERCE_ENABLED } from "@/lib/site-config";
 import {
   PLANNED_STOREFRONTS,
-  PREVIEW_ROUTE,
+  MYTHOS_PREVIEW_ROUTE,
   WAITLIST_CTA_LABEL,
   WAITLIST_MAILTO,
 } from "@/lib/site";
@@ -56,7 +56,7 @@ function CtaRow() {
         {WAITLIST_CTA_LABEL}
       </a>
       <Link
-        href={PREVIEW_ROUTE}
+        href={MYTHOS_PREVIEW_ROUTE}
         className="rounded-pill border border-hairline bg-glass px-7 py-3 text-center text-sm font-medium text-heading backdrop-blur-panel transition-colors duration-200 ease-enter hover:border-n1/50"
       >
         Try interactive preview
@@ -394,7 +394,7 @@ export function StorePage() {
             Mythos Writer
           </Link>
           {" · "}
-          <Link href={PREVIEW_ROUTE} className="text-heading underline-offset-4 hover:underline">
+          <Link href={MYTHOS_PREVIEW_ROUTE} className="text-heading underline-offset-4 hover:underline">
             Try the preview
           </Link>
           .

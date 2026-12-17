@@ -734,6 +734,67 @@
   color: var(--atlas-heading);
 }
 
+.atlas-subnav-wrap {
+  padding-top: 0;
+  padding-bottom: 0.5rem;
+}
+
+.atlas-subnav {
+  margin: 0;
+}
+
+.atlas-subnav-label {
+  margin: 0 0 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--atlas-muted);
+}
+
+.atlas-subnav-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .atlas-subnav-list {
+    max-width: 28rem;
+  }
+}
+
+.atlas-subnav-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--atlas-line);
+  border-radius: 12px;
+  background: var(--atlas-raised);
+  color: var(--atlas-heading);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.atlas-subnav-card:hover {
+  border-color: var(--atlas-mint);
+  background: var(--atlas-btn-soft-hover);
+}
+
+.atlas-inline-link {
+  color: var(--atlas-heading);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .atlas-prose {
   max-width: 42rem;
   margin: 0 auto;

@@ -13,9 +13,7 @@ import {
   LEGAL_BUSINESS_NAME,
 } from "@/lib/legal";
 import {
-  CHANGELOG_ROUTE,
   FOOTER_COLUMNS,
-  PREVIEW_ROUTE,
   QUESTING_WAITLIST_CTA_LABEL,
   QUESTING_WAITLIST_MAILTO,
   SUPPORT_ROUTE,
@@ -52,22 +50,10 @@ export function Footer() {
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
-                href={CHANGELOG_ROUTE}
-                className="text-sm text-heading underline-offset-4 hover:underline"
-              >
-                Changelog
-              </Link>
-              <Link
                 href={SUPPORT_ROUTE}
                 className="text-sm text-heading underline-offset-4 hover:underline"
               >
                 Support
-              </Link>
-              <Link
-                href={PREVIEW_ROUTE}
-                className="text-sm text-heading underline-offset-4 hover:underline"
-              >
-                Interactive preview
               </Link>
               <a
                 href={waitlistHref}

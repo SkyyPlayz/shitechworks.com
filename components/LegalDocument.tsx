@@ -188,7 +188,7 @@ function PrivacyBody() {
 
       <H2 id="preview">The interactive preview</H2>
       <P>
-        The /preview/ page loads a first-party design mockup from this same site. It is a
+        The /mythos/preview/ page loads a first-party design mockup from this same site. It is a
         concept, not the shipping app. It does not create an account.
       </P>
       <P>

@@ -1,39 +1,23 @@
 import type { Metadata } from "next";
-import { Nav } from "@/components/Nav";
-import { ChangelogPage } from "@/components/ChangelogPage";
 import { Footer } from "@/components/Footer";
-import { MOCKUP_SRC } from "@/lib/site";
-
-const description = "Release notes for Mythos Writer.";
+import { Nav } from "@/components/Nav";
+import { RouteRedirect } from "@/components/RouteRedirect";
+import { MYTHOS_CHANGELOG_ROUTE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "What's new — Mythos Writer",
-  description,
-  openGraph: {
-    title: "What's new — Mythos Writer",
-    description,
-    url: "https://shitechworks.com/changelog/",
-    images: [
-      {
-        url: MOCKUP_SRC,
-        width: 2752,
-        height: 1152,
-        alt: "Mythos Writer Liquid Neon design mockup",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [MOCKUP_SRC],
-  },
+  title: "Moved — Changelog",
+  robots: { index: false, follow: true },
 };
 
-export default function Changelog() {
+export default function ChangelogRedirectPage() {
   return (
     <>
       <Nav />
       <main id="main">
-        <ChangelogPage />
+        <RouteRedirect
+          target={MYTHOS_CHANGELOG_ROUTE}
+          linkLabel="Continue to Mythos Writer changelog"
+        />
       </main>
       <Footer />
     </>
