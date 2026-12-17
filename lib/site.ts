@@ -6,6 +6,27 @@ export const WAITLIST_CTA_LABEL = "Email me with updates";
 export const QUESTING_WAITLIST_MAILTO = `mailto:${CONTACT_EMAIL}?subject=Questing%20updates`;
 export const QUESTING_WAITLIST_CTA_LABEL = "Email me with updates";
 
+/** Flip to false to restore the dark Atlas look on `/questing/` only. */
+export const QUESTING_OVERVIEW_USE_CREAM_THEME = true;
+
+export { QUESTING_MISSION_LINE, QUESTING_PLATFORM_LINE } from "./questing-overview-content";
+
+// PENDING SKYY — payments wording (no escrow; confirm then pay)
+export const QUESTING_COPY_PAYMENTS_CONFIRM =
+  "The job poster reviews the proof and confirms the work. Pay is released when the job is confirmed.";
+
+// PENDING SKYY — trust: ID verified only at launch
+export const QUESTING_COPY_TRUST_ID_BADGE =
+  "An ID verified badge on profiles.";
+
+// PENDING SKYY — proof rule: poster sets requirements per job
+export const QUESTING_COPY_PROOF_RULE =
+  "Every finished job includes photo or video proof. The job poster sets what proof each job needs. Before-and-after photos are recommended.";
+
+// PENDING SKYY — business accounts / temp work timing
+export const QUESTING_COPY_BUSINESS_TEMP =
+  "Same-day fill-ins, such as a store that is short a worker, and longer temp jobs.";
+
 /** ISO date when launch is confirmed; null until then. */
 export const MYTHOS_LAUNCH_DATE: string | null = null;
 /** Shown when {@link MYTHOS_LAUNCH_DATE} is null. */

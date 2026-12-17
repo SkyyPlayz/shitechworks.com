@@ -3,7 +3,8 @@ import { Footer } from "@/components/Footer";
 import { QuestingPage } from "@/components/QuestingPage";
 import { QUESTING_ROUTE } from "@/lib/site";
 
-const description = "Questing — coming later from Sky High Infinite Techwork. Email for updates.";
+const description =
+  "Questing is a planned local jobs app from Sky High Infinite Techwork. Overview of goals, plans, and how it is meant to work.";
 
 export const metadata: Metadata = {
   title: "Questing",

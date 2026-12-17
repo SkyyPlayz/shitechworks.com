@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Nav } from "./Nav";
-import { QUESTING_ROUTE } from "@/lib/site";
+import { QUESTING_MISSION_LINE, QUESTING_ROUTE } from "@/lib/site";
 
 export function QuestingAboutPage() {
   return (
@@ -18,13 +18,16 @@ export function QuestingAboutPage() {
             <span translate="no">Questing</span>
           </h1>
           <p className="atlas-mission" style={{ textWrap: "pretty" }}>
-            &ldquo;Wherever you are, whatever you do, find work and get paid the same day.&rdquo;
+            &ldquo;{QUESTING_MISSION_LINE}&rdquo;
           </p>
           <p>
             I want to help people work and live more independently. I also want to help local
             businesses and homeowners find and hire the right people for the job.
           </p>
-          <p>It starts in Lincoln County, WY.</p>
+          <p>
+            For goals, plans, and how Questing is meant to work, read the{" "}
+            <Link href={QUESTING_ROUTE}>Questing overview</Link>.
+          </p>
           <p className="atlas-signature">
             — Skyy, founder, <span translate="no">Sky High Infinite Techwork</span>
           </p>
