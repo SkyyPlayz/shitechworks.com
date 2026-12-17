@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Nav } from "./Nav";
-import { QUESTING_MISSION_LINE, QUESTING_ROUTE } from "@/lib/site";
+import { QUESTING_MISSION_LINE, QUESTING_MISSION_SUBLINE, QUESTING_ROUTE } from "@/lib/site";
 
 export function QuestingAboutPage() {
   return (
@@ -18,7 +18,9 @@ export function QuestingAboutPage() {
             <span translate="no">Questing</span>
           </h1>
           <p className="atlas-mission" style={{ textWrap: "pretty" }}>
-            &ldquo;{QUESTING_MISSION_LINE}&rdquo;
+            &ldquo;{QUESTING_MISSION_LINE}
+            <br />
+            {QUESTING_MISSION_SUBLINE}&rdquo;
           </p>
           <p>
             I want to help people work and live more independently. I also want to help local

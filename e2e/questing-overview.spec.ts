@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import {
   QUESTING_COPY_FEES_EXACT,
   QUESTING_MISSION_LINE,
+  QUESTING_MISSION_SUBLINE,
 } from "../lib/site";
 import { QUESTING_HEAT_MAP_DISCLAIMER } from "../lib/questing-overview-content";
 
@@ -16,9 +17,10 @@ test.describe("Questing overview", () => {
     }
   });
 
-  test("renders mission line exactly", async ({ page }) => {
+  test("renders mission lines exactly", async ({ page }) => {
     const mission = page.locator(".questing-overview-mission");
     await expect(mission).toContainText(QUESTING_MISSION_LINE);
+    await expect(mission).toContainText(QUESTING_MISSION_SUBLINE);
   });
 
   test("has Planned labels and forbids banned terms", async ({ page }) => {
@@ -37,12 +39,27 @@ test.describe("Questing overview", () => {
     await expect(page.getByText(/No working app features are shown yet/)).toBeVisible();
   });
 
+  test("marketplace and barter spotlight section", async ({ page }) => {
+    const sections = page.locator(".questing-overview-body > section");
+    await expect(sections.nth(1)).toHaveAttribute("id", "marketplace-barter");
+    await expect(page.getByRole("heading", { name: "Marketplace and barter" })).toBeVisible();
+    await expect(page.getByText(/Pay for work with goods or services, not just cash/)).toBeVisible();
+    await expect(page.getByText(/deli meal for a job/)).toBeVisible();
+    const body = await page.locator("main").innerText();
+    expect(body).not.toMatch(/tax-free/i);
+    expect(body).not.toMatch(/legal everywhere/i);
+  });
+
   test("long-term dream section renders under Why I'm building", async ({ page }) => {
     await expect(page.getByRole("heading", { name: /Why I.*building Questing/ })).toBeVisible();
     await expect(page.getByText("The long-term dream", { exact: true })).toBeVisible();
     await expect(
       page.getByText(/traveling alone, get robbed, and have no money left/),
     ).toBeVisible();
+    await expect(
+      page.getByText(/freedom to go almost anywhere!/),
+    ).toBeVisible();
+    await expect(page.locator("#why-building")).toContainText(QUESTING_HEAT_MAP_DISCLAIMER);
     await expect(page.getByText("Questing starts in Lincoln County, WY.", { exact: true })).toBeVisible();
     const roadmap = page.locator("#roadmap");
     await expect(roadmap).not.toContainText("traveling alone");
@@ -55,7 +72,7 @@ test.describe("Questing overview", () => {
     await expect(
       page.getByText(/heat map that shows where the most jobs are/),
     ).toBeVisible();
-    await expect(page.getByText(QUESTING_HEAT_MAP_DISCLAIMER)).toBeVisible();
+    await expect(page.locator("#jobs-heat-map").getByText(QUESTING_HEAT_MAP_DISCLAIMER)).toBeVisible();
     await expect(page.getByText("Concept image", { exact: true })).toBeVisible();
     await expect(
       page.getByRole("img", { name: "Concept illustration of a local jobs heat map" }),

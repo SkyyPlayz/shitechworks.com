@@ -11,7 +11,13 @@ export const QUESTING_LONG_TERM_DREAM_LABEL = "The long-term dream" as const;
 
 export const QUESTING_LONG_TERM_DREAM_QUOTE = [
   "It started with a question. What if you\u2019re traveling alone, get robbed, and have no money left? With Questing, all you\u2019d need is your phone. Depending on your skills and the jobs nearby, it might take a little while, but you could earn enough for a ticket home.",
-  "That question turned into a bigger dream. If Questing grows big enough, you could travel almost anywhere. No steady job. No time off to ask for. No set plans. Just go where the whim takes you.",
+  "That question turned into a bigger dream. If Questing grows enough, it could allow the freedom to go almost anywhere! No need for a steady job. No more asking for time off. No need for set plans anymore. Just go where the whim takes you, and work when you need to.",
+] as const;
+
+export const QUESTING_MARKETPLACE_BARTER_BODY = [
+  "Pay for work with goods or services, not just cash.",
+  "Questing will encourage businesses to offer barter: a restaurant offers food for jobs, a store offers a deli meal for a job, a hotel offers a room in exchange for work.",
+  "Neighbors too: do a job your neighbor posted in exchange for something they\u2019re selling.",
 ] as const;
 
 export const QUESTING_STARTS_LINCOLN_LINE = "Questing starts in Lincoln County, WY." as const;

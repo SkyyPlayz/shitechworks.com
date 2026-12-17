@@ -9,13 +9,10 @@ export const QUESTING_WAITLIST_CTA_LABEL = "Email me with updates";
 /** Set when a public update log exists; until then the Update log button is hidden. */
 export const QUESTING_UPDATE_LOG_URL: string | null = null;
 
-/**
- * Skyy-approved mission line (Dec 17, 2026). Alternates Skyy may pick instead:
- * - "Work wherever you are. Get paid the same day."
- * - "Any skill. Any place. Paid the same day."
- * - "Wherever you are, there's work. Get paid today."
- */
+/** Skyy-approved mission lines (Dec 17, 2026). */
 export const QUESTING_MISSION_LINE = "Find work anywhere. Get paid the same day." as const;
+export const QUESTING_MISSION_SUBLINE =
+  "Automatically build a portfolio of proof as you work." as const;
 
 /** Flip to true and import `./questing-overview-cream.css` in `app/layout.tsx` for cream rollback. */
 export const QUESTING_OVERVIEW_USE_CREAM_THEME = false;
