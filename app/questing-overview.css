@@ -6,6 +6,50 @@
   padding: 0 1.25rem 4rem;
 }
 
+.questing-overview-phase {
+  margin-top: 2.5rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.questing-overview-phase-title {
+  margin: 0 0 1.25rem;
+  color: var(--atlas-heading);
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3.6vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.questing-overview-phase-block {
+  margin-top: 1.15rem;
+}
+
+.questing-overview-phase-block h3 {
+  margin: 0 0 1rem;
+  color: var(--atlas-heading);
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.questing-overview-phase-block h4 {
+  margin: 1.1rem 0 0.45rem;
+  color: var(--atlas-heading);
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.questing-overview-phase-block .questing-overview-section-label h3 {
+  margin: 0;
+}
+
 .questing-overview-section {
   margin-top: 2rem;
   scroll-margin-top: 1.5rem;
@@ -187,7 +231,8 @@
   background: var(--atlas-raised);
 }
 
-.questing-overview-compare-card h3 {
+.questing-overview-compare-card h3,
+.questing-overview-compare-card h4 {
   margin: 0 0 0.45rem;
   font-size: 1rem;
   color: var(--atlas-heading);
