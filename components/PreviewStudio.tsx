@@ -1,81 +1,64 @@
 "use client";
 
 import Link from "next/link";
-import { MockupShot } from "./MockupShot";
-import { PreviewDesktopStage } from "./PreviewDesktopStage";
+import { MythosPreviewEmbed } from "./MythosPreviewEmbed";
 import { WaitlistConsent } from "./WaitlistConsent";
-import { PREVIEW_MOCKUP_HREF, WAITLIST_CTA_LABEL, WAITLIST_MAILTO } from "@/lib/site";
+import {
+  MYTHOS_DESIGN_PREVIEW_PATH,
+  MYTHOS_PREVIEW_IFRAME_TITLE,
+  MYTHOS_PREVIEW_WIP_LABEL,
+} from "@/lib/mythos-preview-embed";
+import { WAITLIST_CTA_LABEL, WAITLIST_MAILTO } from "@/lib/site";
 
 export function PreviewStudio() {
   return (
-    <div className="flex h-[calc(100dvh-var(--atlas-header-block))] flex-col">
-      <div className="flex-none border-b border-hairline bg-glass/80 backdrop-blur-panel">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-3 sm:flex-row sm:items-start sm:justify-between">
-          <p className="text-sm leading-[1.6] text-body">
-            <span className="font-semibold text-heading">Interactive design preview</span>
-            {" — "}
-            a Liquid Neon concept of Mythos Writer, not the shipping desktop app. One
-            writing partner you can chat or call with — on your keys, local, or with AI off
-            so you write by hand. Demo coach-marks are a site walkthrough only and do not
-            ship in the desktop app. The stage matches your display&rsquo;s aspect ratio and scales
-            to fit.
-          </p>
-          <div className="flex flex-none flex-col items-stretch gap-2 sm:items-end">
-            <div className="flex flex-wrap gap-3">
-              <a
-                href={PREVIEW_MOCKUP_HREF}
-                className="rounded-pill border border-hairline bg-glass px-4 py-2 text-sm font-medium text-heading transition-colors duration-200 ease-enter hover:border-n1/50"
-              >
-                Open raw mockup
-              </a>
-              <a
-                href={WAITLIST_MAILTO}
-                aria-describedby="waitlist-consent-preview"
-                className="rounded-pill bg-brand px-4 py-2 text-sm font-semibold text-inverse shadow-glow-1"
-              >
-                {WAITLIST_CTA_LABEL}
-              </a>
-            </div>
-            <WaitlistConsent
-              id="waitlist-consent-preview"
-              className="max-w-sm text-left text-xs leading-[1.6] text-muted sm:text-right"
-            />
-          </div>
-        </div>
-      </div>
-
-      <PreviewDesktopStage />
-
-      <div className="mx-auto flex max-w-3xl flex-1 flex-col justify-center px-6 py-12 md:hidden">
+    <div className="mx-auto max-w-7xl px-6 py-10 lg:py-14">
+      <div className="max-w-3xl">
         <p className="text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-label">
-          Desktop-sized concept
+          {MYTHOS_PREVIEW_WIP_LABEL}
         </p>
-        <h2 className="mt-3 font-heading text-[clamp(1.6rem,6vw,2.1rem)] text-heading">
-          This preview is built for a wide desktop window
-        </h2>
-        <p className="mt-3 text-[1.02rem] leading-[1.7] text-body">
-          The mockup mirrors unreleased desktop chrome &mdash; there is no shipped mobile
-          layout. Open the screenshot below, or load the design mock anyway. It is not the
-          shipping desktop app.
+        <h1 className="mt-3 font-heading text-[clamp(1.75rem,4vw,2.5rem)] text-heading">
+          Mythos Writer design preview
+        </h1>
+        <p className="mt-4 text-[1.02rem] leading-[1.7] text-body">
+          <span className="font-semibold text-heading">Interactive design preview</span>
+          {" — "}
+          a Liquid Neon concept of Mythos Writer, not the shipping desktop app. One writing
+          partner you can chat or call with — on your keys, local, or with AI off so you write
+          by hand. Demo coach-marks are a site walkthrough only and do not ship in the desktop
+          app. The bundled preview includes its own layout and theme controls.
         </p>
-        <div className="mt-6 overflow-hidden rounded-2xl border border-hairline">
-          <MockupShot crop="full" />
-        </div>
-        <div className="mt-6 flex flex-col gap-3">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <a
-            href={PREVIEW_MOCKUP_HREF}
-            className="rounded-pill bg-brand px-5 py-3 text-center text-sm font-semibold text-inverse shadow-glow-1"
+            href={WAITLIST_MAILTO}
+            aria-describedby="waitlist-consent-preview"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-pill bg-brand px-5 py-3 text-center text-sm font-semibold text-inverse shadow-glow-1"
           >
-            Open interactive preview anyway
+            {WAITLIST_CTA_LABEL}
           </a>
           <Link
             href="/mythos/"
-            className="rounded-pill border border-hairline bg-glass px-5 py-3 text-center text-sm font-medium text-heading"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-pill border border-hairline bg-glass px-5 py-3 text-center text-sm font-medium text-heading"
           >
             Back to Mythos Writer
           </Link>
         </div>
+        <WaitlistConsent
+          id="waitlist-consent-preview"
+          className="mt-3 max-w-xl text-xs leading-[1.6] text-muted"
+        />
       </div>
+
+      <section className="mt-10" id="mythos-design-preview" aria-labelledby="mythos-design-preview-heading">
+        <h2 id="mythos-design-preview-heading" className="sr-only">
+          Embedded Mythos Writer design preview
+        </h2>
+        <MythosPreviewEmbed
+          src={MYTHOS_DESIGN_PREVIEW_PATH}
+          title={MYTHOS_PREVIEW_IFRAME_TITLE}
+          fullscreenHref={MYTHOS_DESIGN_PREVIEW_PATH}
+        />
+      </section>
     </div>
   );
 }
