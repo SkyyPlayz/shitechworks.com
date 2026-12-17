@@ -127,8 +127,10 @@ test.describe("Questing overview", () => {
     await expect(visionEmbed.getByRole("link", { name: QUESTING_PREVIEW_OPEN_FULL_LABEL })).toHaveCount(
       0,
     );
-    await page.waitForTimeout(2000);
-    expect(vendorReactUrls.length).toBeGreaterThan(0);
+    expect(vendorReactUrls).toEqual([]);
+
+    const phase1Frame = page.frameLocator("#app-preview iframe");
+    await expect(phase1Frame.getByText("Phase 1 prototype")).toBeVisible({ timeout: 90_000 });
     expect(jsdelivrUrls).toEqual([]);
 
     await expect(visionEmbed.getByText(QUESTING_PREVIEW_END_GOAL_MAP_NOTE)).toBeVisible();
