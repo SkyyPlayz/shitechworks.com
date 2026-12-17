@@ -4,13 +4,13 @@ export function QuestingHeatMapConcept() {
       <svg
         className="questing-heatmap-svg"
         role="img"
-        aria-label="Concept illustration of a jobs heat map"
+        aria-label="Concept illustration of a local jobs heat map"
         viewBox="0 0 400 220"
         width="400"
         height="220"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <title>Concept illustration of a jobs heat map</title>
+        <title>Concept illustration of a local jobs heat map</title>
         <rect className="questing-heatmap-bg" width="400" height="220" rx="12" />
         <path
           className="questing-heatmap-land"

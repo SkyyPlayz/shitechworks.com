@@ -6,18 +6,31 @@ export const WAITLIST_CTA_LABEL = "Email me with updates";
 export const QUESTING_WAITLIST_MAILTO = `mailto:${CONTACT_EMAIL}?subject=Questing%20updates`;
 export const QUESTING_WAITLIST_CTA_LABEL = "Email me with updates";
 
+/** Set when a public update log exists; until then the Update log button is hidden. */
+export const QUESTING_UPDATE_LOG_URL: string | null = null;
+
+/**
+ * Skyy-approved mission line (Dec 17, 2026). Alternates Skyy may pick instead:
+ * - "Work wherever you are. Get paid the same day."
+ * - "Any skill. Any place. Paid the same day."
+ * - "Wherever you are, there's work. Get paid today."
+ */
+export const QUESTING_MISSION_LINE = "Find work anywhere. Get paid the same day." as const;
+
 /** Flip to true and import `./questing-overview-cream.css` in `app/layout.tsx` for cream rollback. */
 export const QUESTING_OVERVIEW_USE_CREAM_THEME = false;
 
-export { QUESTING_MISSION_LINE, QUESTING_PLATFORM_LINE } from "./questing-overview-content";
+export { QUESTING_PLATFORM_LINE } from "./questing-overview-content";
 
 // PENDING SKYY — payments wording (no escrow; confirm then pay)
 export const QUESTING_COPY_PAYMENTS_CONFIRM =
   "The job poster reviews the proof and confirms the work. Pay is released when the job is confirmed.";
 
-// PENDING SKYY — trust: ID verified only at launch
-export const QUESTING_COPY_TRUST_ID_BADGE =
-  "An ID verified badge on profiles.";
+/** Planned — ID verified badge on profiles. */
+export const QUESTING_COPY_TRUST_ID_BADGE = "An ID verified badge on profiles.";
+
+/** Planned — background checks for workers. */
+export const QUESTING_COPY_TRUST_BACKGROUND_CHECK = "Background checks for workers.";
 
 // PENDING SKYY — proof rule: poster sets requirements per job
 export const QUESTING_COPY_PROOF_RULE =
@@ -26,6 +39,10 @@ export const QUESTING_COPY_PROOF_RULE =
 // PENDING SKYY — business accounts / temp work timing
 export const QUESTING_COPY_BUSINESS_TEMP =
   "Same-day fill-ins, such as a store that is short a worker, and longer temp jobs.";
+
+/** Skyy-approved fees copy (Dec 17, 2026). No other fee numbers on the overview. */
+export const QUESTING_COPY_FEES_EXACT =
+  "Questing charges 10% when a job is done. Workers pay nothing to look for work or apply. Lower rates are planned for big jobs and for workers who work consistently.";
 
 /** ISO date when launch is confirmed; null until then. */
 export const MYTHOS_LAUNCH_DATE: string | null = null;

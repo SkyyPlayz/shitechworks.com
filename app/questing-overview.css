@@ -429,3 +429,20 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.questing-overview-waitlist-actions {
+  gap: 0.65rem;
+}
+
+.questing-overview-btn-compact {
+  min-height: 2.5rem;
+  padding: 0.45rem 1rem;
+  font-size: 0.9375rem;
+}
+
+.questing-overview-heatmap-disclaimer {
+  margin-top: 0.85rem;
+  color: var(--atlas-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
