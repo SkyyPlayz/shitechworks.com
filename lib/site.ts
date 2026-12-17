@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, LEGAL_LINKS, PRIVACY_ROUTE } from "./legal";
+import { CONTACT_EMAIL, LEGAL_LINKS } from "./legal";
 
 export const WAITLIST_MAILTO = `mailto:${CONTACT_EMAIL}?subject=Mythos%20Writer%20waitlist`;
 export const WAITLIST_CTA_LABEL = "Email me with updates";
@@ -14,8 +14,18 @@ export const MYTHOS_PRICE_USD = 44.44;
 
 export const MYTHOS_ROUTE = "/mythos/";
 export const MYTHOS_ABOUT_ROUTE = "/mythos/about/";
+export const MYTHOS_CHANGELOG_ROUTE = "/mythos/changelog/";
+export const MYTHOS_PREVIEW_ROUTE = "/mythos/preview/";
 export const QUESTING_ROUTE = "/questing/";
 export const QUESTING_ABOUT_ROUTE = "/questing/about/";
+export const QUESTING_CHANGELOG_ROUTE = "/questing/changelog/";
+export const QUESTING_PREVIEW_ROUTE = "/questing/preview/";
+export const ABOUT_ROUTE = "/about/";
+
+/** @deprecated Use {@link MYTHOS_PREVIEW_ROUTE}. Kept for old links; `/preview/` redirects. */
+export const PREVIEW_ROUTE = "/preview/";
+/** @deprecated Use {@link MYTHOS_CHANGELOG_ROUTE}. Kept for old links; `/changelog/` redirects. */
+export const CHANGELOG_ROUTE = "/changelog/";
 
 const priceFormatter = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -39,10 +49,12 @@ export function formatMythosLaunch(): string {
 
 export const MOCKUP_SRC = "/screenshots/mockup/mythos-writer-liquid-neon-2752x1152.png";
 export const MOCKUP_SRC_2X = "/screenshots/mockup/mythos-writer-liquid-neon-5504x2304.png";
-export const PREVIEW_ROUTE = "/preview/";
-export const PREVIEW_MOCKUP_HREF = "/preview/mockup.html";
+export const PREVIEW_MOCKUP_HREF = "/mythos/preview/mockup.html";
 export const STORE_ROUTE = "/store/";
-export const CHANGELOG_ROUTE = "/changelog/";
+
+export function mythosPreviewDemoEnabled(): boolean {
+  return process.env.NEXT_PUBLIC_MYTHOS_PREVIEW_DEMO !== "0";
+}
 export const SUPPORT_ROUTE = "/support/";
 export const SUPPORT_CONTACT_ROUTE = "/support/contact/";
 export const SUPPORT_BILLING_ROUTE = "/support/billing/";
@@ -64,19 +76,14 @@ export type NavLink = {
   label: string;
 };
 
-/** Shared header. Store stays off this list so /store/ is not linked from the nav. */
+/** Shared header. Store, support, and legal stay out of the nav. */
 export const HOME_NAV_LINKS: NavLink[] = [
   { href: MYTHOS_ROUTE, label: "Mythos Writer" },
   { href: QUESTING_ROUTE, label: "Questing" },
-  { href: CHANGELOG_ROUTE, label: "Changelog" },
-  { href: SUPPORT_ROUTE, label: "Support" },
-  { href: PREVIEW_ROUTE, label: "Interactive preview" },
+  { href: ABOUT_ROUTE, label: "About" },
 ];
 
-export const NAV_LINKS: NavLink[] = [
-  ...HOME_NAV_LINKS,
-  { href: PRIVACY_ROUTE, label: "Legal" },
-];
+export const NAV_LINKS: NavLink[] = [...HOME_NAV_LINKS];
 
 /** Planned sales channels only — no live listing URLs exist yet. */
 export const PLANNED_STOREFRONTS = [
@@ -104,27 +111,31 @@ export const PLANNED_STOREFRONTS = [
 
 export const FOOTER_COLUMNS = [
   {
-    heading: "Product",
+    heading: "Mythos Writer",
     links: [
-      { label: "Mythos Writer", href: MYTHOS_ROUTE },
-      { label: "Mythos — About", href: MYTHOS_ABOUT_ROUTE },
-      { label: "Questing", href: QUESTING_ROUTE },
-      { label: "Questing — About", href: QUESTING_ABOUT_ROUTE },
-      { label: "Changelog", href: CHANGELOG_ROUTE },
-      { label: "Interactive preview", href: PREVIEW_ROUTE },
+      { label: "Overview", href: MYTHOS_ROUTE },
+      { label: "About", href: MYTHOS_ABOUT_ROUTE },
+      { label: "Changelog", href: MYTHOS_CHANGELOG_ROUTE },
+      { label: "Interactive preview", href: MYTHOS_PREVIEW_ROUTE },
+    ],
+  },
+  {
+    heading: "Questing",
+    links: [
+      { label: "Overview", href: QUESTING_ROUTE },
+      { label: "About", href: QUESTING_ABOUT_ROUTE },
+      { label: "Changelog", href: QUESTING_CHANGELOG_ROUTE },
+      { label: "Interactive preview", href: QUESTING_PREVIEW_ROUTE },
     ],
   },
   {
     heading: "Company",
     links: [
-      { label: "Sky High Infinite Techwork", href: "/" },
+      { label: "About", href: ABOUT_ROUTE },
       { label: "Support", href: SUPPORT_ROUTE },
-      { label: "Waitlist", href: `${MYTHOS_ROUTE}#waitlist` },
       { label: "FAQ", href: SUPPORT_FAQ_ROUTE },
+      { label: "Contact", href: SUPPORT_CONTACT_ROUTE },
+      ...LEGAL_LINKS.map((link) => ({ label: link.label, href: link.href })),
     ],
-  },
-  {
-    heading: "Legal",
-    links: LEGAL_LINKS,
   },
 ] as const;

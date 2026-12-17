@@ -8,9 +8,23 @@ import { HOME_NAV_LINKS } from "@/lib/site";
 function routeMatches(pathname: string, href: string) {
   const normalizedPath = pathname.endsWith("/") ? pathname : `${pathname}/`;
   const normalizedHref = href.endsWith("/") ? href : `${href}/`;
-  if (normalizedHref === "/support/") return normalizedPath.startsWith("/support/");
-  if (normalizedHref === "/mythos/") return normalizedPath.startsWith("/mythos/");
-  if (normalizedHref === "/questing/") return normalizedPath.startsWith("/questing/");
+  if (normalizedHref === "/about/") return normalizedPath === "/about/";
+  if (normalizedHref === "/mythos/") {
+    return (
+      normalizedPath.startsWith("/mythos/") &&
+      normalizedPath !== "/mythos/about/" &&
+      normalizedPath !== "/mythos/changelog/" &&
+      normalizedPath !== "/mythos/preview/"
+    );
+  }
+  if (normalizedHref === "/questing/") {
+    return (
+      normalizedPath.startsWith("/questing/") &&
+      normalizedPath !== "/questing/about/" &&
+      normalizedPath !== "/questing/changelog/" &&
+      normalizedPath !== "/questing/preview/"
+    );
+  }
   return normalizedPath === normalizedHref;
 }
 

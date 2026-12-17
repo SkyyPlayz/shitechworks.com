@@ -3,15 +3,29 @@ import { CF_BEACON_SRC } from "../lib/consent";
 
 const ROUTES = [
   "/",
+  "/about/",
   "/mythos/",
   "/mythos/about/",
+  "/mythos/changelog/",
+  "/mythos/preview/",
   "/questing/",
   "/questing/about/",
-  "/changelog/",
+  "/questing/changelog/",
+  "/questing/preview/",
   "/support/",
   "/privacy/",
   "/cookies/",
-  "/preview/",
+] as const;
+
+const LAYOUT_ROUTES = [
+  "/",
+  "/about/",
+  "/mythos/",
+  "/mythos/changelog/",
+  "/mythos/preview/",
+  "/questing/",
+  "/questing/changelog/",
+  "/questing/preview/",
 ] as const;
 
 const THIRD_PARTY_HOST = "static.cloudflareinsights.com";
@@ -87,6 +101,18 @@ test.describe("consent and third-party requests", () => {
   });
 });
 
+test.describe("redirects", () => {
+  test("/changelog/ redirects to Mythos changelog", async ({ page }) => {
+    await page.goto("/changelog/");
+    await expect(page).toHaveURL(/\/mythos\/changelog\/$/);
+  });
+
+  test("/preview/ redirects to Mythos preview", async ({ page }) => {
+    await page.goto("/preview/");
+    await expect(page).toHaveURL(/\/mythos\/preview\/$/);
+  });
+});
+
 async function focusOverlapsConsentBanner(page: Page): Promise<boolean> {
   return page.evaluate(() => {
     const active = document.activeElement;
@@ -103,9 +129,9 @@ async function focusOverlapsConsentBanner(page: Page): Promise<boolean> {
 }
 
 test.describe("consent banner focus", () => {
-  test("tab focus stays clear of the banner on /mythos/ at 390px", async ({ page }) => {
+  test("tab focus stays clear of the banner on /mythos/preview/ at 390px", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/mythos/");
+    await page.goto("/mythos/preview/");
     await expect(page.getByRole("dialog", { name: "Analytics choice" })).toBeVisible();
     await expect
       .poll(
@@ -144,15 +170,18 @@ test.describe("consent banner focus", () => {
 });
 
 test.describe("layout", () => {
-  for (const route of ["/", "/mythos/", "/questing/"]) {
-    test(`no horizontal scroll on ${route}`, async ({ page }) => {
-      await page.goto(route);
-      await rejectConsentIfOpen(page);
-      const overflow = await page.evaluate(() => {
-        const doc = document.documentElement;
-        return doc.scrollWidth > doc.clientWidth + 1;
+  for (const width of [390, 1280] as const) {
+    for (const route of LAYOUT_ROUTES) {
+      test(`no horizontal scroll on ${route} at ${width}px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(route);
+        await rejectConsentIfOpen(page);
+        const overflow = await page.evaluate(() => {
+          const doc = document.documentElement;
+          return doc.scrollWidth > doc.clientWidth + 1;
+        });
+        expect(overflow).toBe(false);
       });
-      expect(overflow).toBe(false);
-    });
+    }
   }
 });

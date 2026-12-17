@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Nav } from "./Nav";
 import { WaitlistConsent } from "./WaitlistConsent";
+import { AppProductSubnav } from "./AppProductSubnav";
 import {
   formatMythosLaunch,
   formatMythosPrice,
   MYTHOS_ABOUT_ROUTE,
-  PREVIEW_ROUTE,
   WAITLIST_CTA_LABEL,
   WAITLIST_MAILTO,
 } from "@/lib/site";
@@ -77,9 +77,6 @@ export function MythosProductPage() {
               >
                 {WAITLIST_CTA_LABEL}
               </a>
-              <Link href={PREVIEW_ROUTE} className="atlas-btn atlas-btn-soft">
-                Interactive preview
-              </Link>
               <Link href={MYTHOS_ABOUT_ROUTE} className="atlas-btn atlas-btn-soft">
                 About Mythos Writer
               </Link>
@@ -90,6 +87,10 @@ export function MythosProductPage() {
             />
           </div>
         </header>
+
+        <div className="atlas-section-inner atlas-subnav-wrap">
+          <AppProductSubnav product="mythos" />
+        </div>
 
         <section className="atlas-section" aria-labelledby="mythos-features-heading">
           <div className="atlas-section-inner">

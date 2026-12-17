@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AppProductSubnav } from "./AppProductSubnav";
 import { Nav } from "./Nav";
 import { WaitlistConsent } from "./WaitlistConsent";
 import {
@@ -37,6 +38,9 @@ export function QuestingPage() {
             className="atlas-consent atlas-consent-block"
           />
         </section>
+        <div className="atlas-section-inner atlas-subnav-wrap">
+          <AppProductSubnav product="questing" />
+        </div>
       </main>
     </div>
   );
