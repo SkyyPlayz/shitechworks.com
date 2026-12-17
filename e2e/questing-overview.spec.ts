@@ -14,11 +14,22 @@ import {
   QUESTING_PREVIEW_END_GOAL_MAP_NOTE,
   QUESTING_PREVIEW_END_GOAL_PATH,
   QUESTING_PREVIEW_LOAD_BUTTON_LABEL,
+  QUESTING_PREVIEW_OPEN_FULL_ARIA_END_GOAL,
+  QUESTING_PREVIEW_OPEN_FULL_ARIA_PHASE1,
+  QUESTING_PREVIEW_OPEN_FULL_LABEL,
   QUESTING_PREVIEW_PHASE1_IFRAME_TITLE,
   QUESTING_PREVIEW_PHASE1_PATH,
   QUESTING_PREVIEW_PLACEHOLDER_LEDE,
   QUESTING_PREVIEW_WIP_LABEL,
 } from "../lib/questing-preview-embed";
+
+const DEFERRED_THIRD_PARTY_HOSTS = [
+  "cdn.jsdelivr.net",
+  "unpkg.com",
+  "basemaps.cartocdn.com",
+  "images.unsplash.com",
+  "fonts.gstatic.com",
+] as const;
 
 const FORBIDDEN = [/Thumbtack/i, /escrow/i, /Tanner/i];
 const EMPLOYMENT_WORDING_FORBIDDEN = [/\bemploy\b/i, /\bemployee\b/i, /hire as staff/i];
@@ -61,13 +72,21 @@ test.describe("Questing overview", () => {
   test("design previews are click-to-load and defer third-party until activation", async ({
     page,
   }) => {
-    const thirdPartyUrls: string[] = [];
+    const deferredThirdPartyUrls: string[] = [];
+    const jsdelivrUrls: string[] = [];
     const previewHtmlUrls: string[] = [];
+    const vendorReactUrls: string[] = [];
 
     page.on("request", (req) => {
       const url = req.url();
-      if (url.includes("unpkg.com") || url.includes("basemaps.cartocdn.com")) {
-        thirdPartyUrls.push(url);
+      if (DEFERRED_THIRD_PARTY_HOSTS.some((host) => url.includes(host))) {
+        deferredThirdPartyUrls.push(url);
+      }
+      if (url.includes("cdn.jsdelivr.net")) {
+        jsdelivrUrls.push(url);
+      }
+      if (url.includes("/questing/previews/vendor/react.production.min.js")) {
+        vendorReactUrls.push(url);
       }
       if (
         url.includes(QUESTING_PREVIEW_PHASE1_PATH) ||
@@ -84,8 +103,15 @@ test.describe("Questing overview", () => {
     await expect(phase1Embed.getByText(QUESTING_PREVIEW_PLACEHOLDER_LEDE)).toBeVisible();
     await expect(phase1Embed.locator("iframe")).toHaveCount(0);
     await expect(visionEmbed.locator("iframe")).toHaveCount(0);
+    await expect(phase1Embed.getByRole("link", { name: QUESTING_PREVIEW_OPEN_FULL_LABEL })).toHaveCount(
+      0,
+    );
+    await expect(visionEmbed.getByRole("link", { name: QUESTING_PREVIEW_OPEN_FULL_LABEL })).toHaveCount(
+      0,
+    );
     expect(previewHtmlUrls).toEqual([]);
-    expect(thirdPartyUrls).toEqual([]);
+    expect(deferredThirdPartyUrls).toEqual([]);
+    expect(jsdelivrUrls).toEqual([]);
 
     await phase1Embed.getByRole("button", { name: QUESTING_PREVIEW_LOAD_BUTTON_LABEL }).click();
     await expect(phase1Embed.locator("iframe")).toHaveAttribute(
@@ -94,24 +120,30 @@ test.describe("Questing overview", () => {
     );
     await expect(visionEmbed.locator("iframe")).toHaveCount(0);
     expect(previewHtmlUrls.some((u) => u.includes("phase1.html"))).toBe(true);
-    expect(thirdPartyUrls).toEqual([]);
+    expect(deferredThirdPartyUrls).toEqual([]);
+    await expect(
+      phase1Embed.getByRole("link", { name: QUESTING_PREVIEW_OPEN_FULL_ARIA_PHASE1 }),
+    ).toHaveAttribute("href", QUESTING_PREVIEW_PHASE1_PATH);
+    await expect(visionEmbed.getByRole("link", { name: QUESTING_PREVIEW_OPEN_FULL_LABEL })).toHaveCount(
+      0,
+    );
+    await page.waitForTimeout(2000);
+    expect(vendorReactUrls.length).toBeGreaterThan(0);
+    expect(jsdelivrUrls).toEqual([]);
 
     await expect(visionEmbed.getByText(QUESTING_PREVIEW_END_GOAL_MAP_NOTE)).toBeVisible();
     expect(previewHtmlUrls.some((u) => u.includes("end-goal.html"))).toBe(false);
+    deferredThirdPartyUrls.length = 0;
     await visionEmbed.getByRole("button", { name: QUESTING_PREVIEW_LOAD_BUTTON_LABEL }).click();
     await expect(visionEmbed.locator("iframe")).toHaveAttribute(
       "title",
       QUESTING_PREVIEW_END_GOAL_IFRAME_TITLE,
     );
-
-    await expect(phase1Embed.getByRole("link", { name: "Open full screen" })).toHaveAttribute(
-      "href",
-      QUESTING_PREVIEW_PHASE1_PATH,
-    );
-    await expect(visionEmbed.getByRole("link", { name: "Open full screen" })).toHaveAttribute(
-      "href",
-      QUESTING_PREVIEW_END_GOAL_PATH,
-    );
+    await expect(
+      visionEmbed.getByRole("link", { name: QUESTING_PREVIEW_OPEN_FULL_ARIA_END_GOAL }),
+    ).toHaveAttribute("href", QUESTING_PREVIEW_END_GOAL_PATH);
+    await page.waitForTimeout(2000);
+    expect(jsdelivrUrls).toEqual([]);
   });
 
   test("phase sections appear in order", async ({ page }) => {
