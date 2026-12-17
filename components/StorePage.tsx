@@ -390,7 +390,7 @@ export function StorePage() {
         </RevealGroup>
 
         <p className="mx-auto mt-10 max-w-[40rem] text-center text-[1.02rem] leading-[1.75] text-muted">
-          <Link href="/#mythos" className="text-heading underline-offset-4 hover:underline">
+          <Link href="/mythos/" className="text-heading underline-offset-4 hover:underline">
             Mythos Writer
           </Link>
           {" · "}

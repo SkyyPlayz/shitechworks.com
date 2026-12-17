@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Lora } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { SkipLink } from "@/components/SkipLink";
@@ -15,7 +15,11 @@ const lora = Lora({
 });
 
 const description =
-  "Mythos Writer is a local-first desktop studio for fiction — Word-like writing, Obsidian-compatible vaults, and Liquid Neon glass. One writing partner you can chat or call with — on your keys, local, or with AI off so you write by hand. Coming soon.";
+  "Sky High Infinite Techwork builds Mythos Writer, a local-first Windows fiction studio, and Questing, same-day local work starting in Lincoln County, WY.";
+
+export const viewport: Viewport = {
+  themeColor: "#0b0d12",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shitechworks.com"),

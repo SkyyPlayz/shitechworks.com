@@ -3,6 +3,40 @@ import { CONTACT_EMAIL, LEGAL_LINKS, PRIVACY_ROUTE } from "./legal";
 export const WAITLIST_MAILTO = `mailto:${CONTACT_EMAIL}?subject=Mythos%20Writer%20waitlist`;
 export const WAITLIST_CTA_LABEL = "Email me with updates";
 
+export const QUESTING_WAITLIST_MAILTO = `mailto:${CONTACT_EMAIL}?subject=Questing%20updates`;
+export const QUESTING_WAITLIST_CTA_LABEL = "Email me with updates";
+
+/** ISO date when launch is confirmed; null until then. */
+export const MYTHOS_LAUNCH_DATE: string | null = null;
+/** Shown when {@link MYTHOS_LAUNCH_DATE} is null. */
+export const MYTHOS_LAUNCH_LABEL = "Coming soon";
+export const MYTHOS_PRICE_USD = 44.44;
+
+export const MYTHOS_ROUTE = "/mythos/";
+export const MYTHOS_ABOUT_ROUTE = "/mythos/about/";
+export const QUESTING_ROUTE = "/questing/";
+export const QUESTING_ABOUT_ROUTE = "/questing/about/";
+
+const priceFormatter = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+});
+
+const launchDateFormatter = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "long",
+});
+
+export function formatMythosPrice(): string {
+  return priceFormatter.format(MYTHOS_PRICE_USD);
+}
+
+export function formatMythosLaunch(): string {
+  if (MYTHOS_LAUNCH_DATE) {
+    return launchDateFormatter.format(new Date(MYTHOS_LAUNCH_DATE));
+  }
+  return MYTHOS_LAUNCH_LABEL;
+}
+
 export const MOCKUP_SRC = "/screenshots/mockup/mythos-writer-liquid-neon-2752x1152.png";
 export const MOCKUP_SRC_2X = "/screenshots/mockup/mythos-writer-liquid-neon-5504x2304.png";
 export const PREVIEW_ROUTE = "/preview/";
@@ -32,7 +66,8 @@ export type NavLink = {
 
 /** Shared header. Store stays off this list so /store/ is not linked from the nav. */
 export const HOME_NAV_LINKS: NavLink[] = [
-  { href: "/#mythos", label: "Mythos Writer" },
+  { href: MYTHOS_ROUTE, label: "Mythos Writer" },
+  { href: QUESTING_ROUTE, label: "Questing" },
   { href: CHANGELOG_ROUTE, label: "Changelog" },
   { href: SUPPORT_ROUTE, label: "Support" },
   { href: "/#creed", label: "Creed" },
@@ -72,10 +107,10 @@ export const FOOTER_COLUMNS = [
   {
     heading: "Product",
     links: [
-      { label: "Mythos Writer", href: "/#mythos" },
-      { label: "One writing partner", href: "/#partner" },
-      { label: "Talk it through", href: SUPPORT_ROUTE },
-      { label: "Your keys. Or none.", href: "/#keys" },
+      { label: "Mythos Writer", href: MYTHOS_ROUTE },
+      { label: "Mythos — About", href: MYTHOS_ABOUT_ROUTE },
+      { label: "Questing", href: QUESTING_ROUTE },
+      { label: "Questing — About", href: QUESTING_ABOUT_ROUTE },
       { label: "Changelog", href: CHANGELOG_ROUTE },
       { label: "Interactive preview", href: PREVIEW_ROUTE },
     ],
@@ -86,7 +121,7 @@ export const FOOTER_COLUMNS = [
       { label: "Sky High Infinite Techwork", href: "/" },
       { label: "Creed", href: "/#creed" },
       { label: "Support", href: SUPPORT_ROUTE },
-      { label: "Waitlist", href: "/#waitlist" },
+      { label: "Waitlist", href: `${MYTHOS_ROUTE}#waitlist` },
       { label: "FAQ", href: SUPPORT_FAQ_ROUTE },
     ],
   },
