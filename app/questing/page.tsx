@@ -13,6 +13,11 @@ export const metadata: Metadata = {
     description,
     url: `https://shitechworks.com${QUESTING_ROUTE}`,
   },
+  twitter: {
+    card: "summary",
+    title: "Questing — Sky High Infinite Techwork",
+    description,
+  },
 };
 
 export default function QuestingRoute() {

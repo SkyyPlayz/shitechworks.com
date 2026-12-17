@@ -17,7 +17,7 @@ export function QuestingPage() {
             <span translate="no">Questing</span>
           </h1>
           <p className="atlas-page-lede" style={{ textWrap: "pretty" }}>
-            Coming later — we&rsquo;re not sharing how it works yet.
+            Coming later.
           </p>
           <div className="atlas-page-actions atlas-page-actions-start" id="waitlist">
             <a

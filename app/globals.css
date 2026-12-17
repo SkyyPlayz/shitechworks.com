@@ -13,6 +13,20 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-bottom: var(--site-consent-inset, 0px);
+}
+
+#main {
+  scroll-padding-bottom: var(--site-consent-inset, 0px);
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+:where(a, button, input, textarea, select, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  scroll-margin-bottom: var(--site-consent-inset, 0px);
 }
 
 html.theme-winterlight {
@@ -24,6 +38,7 @@ body {
   color: var(--text-body);
   font-family: var(--font-ui);
   line-height: 1.7;
+  padding-bottom: var(--site-consent-inset, 0px);
 }
 
 h1,

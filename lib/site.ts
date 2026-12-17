@@ -70,7 +70,6 @@ export const HOME_NAV_LINKS: NavLink[] = [
   { href: QUESTING_ROUTE, label: "Questing" },
   { href: CHANGELOG_ROUTE, label: "Changelog" },
   { href: SUPPORT_ROUTE, label: "Support" },
-  { href: "/#creed", label: "Creed" },
   { href: PREVIEW_ROUTE, label: "Interactive preview" },
 ];
 
@@ -119,7 +118,6 @@ export const FOOTER_COLUMNS = [
     heading: "Company",
     links: [
       { label: "Sky High Infinite Techwork", href: "/" },
-      { label: "Creed", href: "/#creed" },
       { label: "Support", href: SUPPORT_ROUTE },
       { label: "Waitlist", href: `${MYTHOS_ROUTE}#waitlist` },
       { label: "FAQ", href: SUPPORT_FAQ_ROUTE },

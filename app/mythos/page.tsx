@@ -4,11 +4,17 @@ import { MythosProductPage } from "@/components/MythosProductPage";
 import { MOCKUP_SRC, MYTHOS_ROUTE } from "@/lib/site";
 
 const description =
-  "Mythos Writer is a local-first Windows fiction studio — offline where possible, optional AI, one writing partner. Coming soon.";
+  "A local-first writing app for fiction. Works offline wherever possible.";
 
 export const metadata: Metadata = {
   title: "Mythos Writer",
   description,
+  twitter: {
+    card: "summary_large_image",
+    title: "Mythos Writer — Sky High Infinite Techwork",
+    description,
+    images: [MOCKUP_SRC],
+  },
   openGraph: {
     title: "Mythos Writer — Sky High Infinite Techwork",
     description,

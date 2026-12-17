@@ -24,13 +24,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://shitechworks.com"),
   title: {
-    default: "Mythos Writer — Sky High Infinite Techwork",
+    default: "Sky High Infinite Techwork",
     template: "%s — Sky High Infinite Techwork",
   },
   description,
   openGraph: {
     type: "website",
-    title: "Mythos Writer — Sky High Infinite Techwork",
+    title: "Sky High Infinite Techwork",
     description,
     url: "https://shitechworks.com",
     images: [
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mythos Writer — Sky High Infinite Techwork",
+    title: "Sky High Infinite Techwork",
     description,
     images: ["/screenshots/mockup/mythos-writer-liquid-neon-2752x1152.png"],
   },

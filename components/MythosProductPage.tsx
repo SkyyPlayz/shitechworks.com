@@ -14,7 +14,7 @@ import {
 const FEATURES = [
   {
     title: "Local-first",
-    body: "Local-first and offline wherever possible. Your work stays on your machine.",
+    body: "Local-first and offline wherever possible.",
   },
   {
     title: "AI on your terms",
@@ -22,7 +22,7 @@ const FEATURES = [
   },
   {
     title: "One writing partner",
-    body: "One writing partner chat — text in a single thread with the partner you configure.",
+    body: "One writing partner chat.",
   },
   {
     title: "Your keys. Or none.",
@@ -66,8 +66,8 @@ export function MythosProductPage() {
               <span translate="no">Mythos Writer</span>
             </h1>
             <p className="atlas-page-lede" style={{ textWrap: "pretty" }}>
-              A fiction writing studio that stays on your computer. One-time purchase at{" "}
-              <span className="atlas-price">{price}</span> — no checkout until release.
+              A local-first writing app for fiction. Works offline wherever possible. One-time
+              purchase at <span className="atlas-price">{price}</span> — no checkout until release.
             </p>
             <div className="atlas-page-actions" id="waitlist">
               <a

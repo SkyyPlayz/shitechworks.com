@@ -21,7 +21,7 @@ export function MythosAboutPage() {
           </p>
           <p>
             Mythos Writer comes down to three things: your notes, your manuscript, and an AI
-            assistant that ties them together.
+            assistant.
           </p>
           <h2 style={{ textWrap: "balance" }}>How it&rsquo;s built</h2>
           <ul className="atlas-prose-list">

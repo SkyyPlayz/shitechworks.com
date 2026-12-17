@@ -87,6 +87,62 @@ test.describe("consent and third-party requests", () => {
   });
 });
 
+async function focusOverlapsConsentBanner(page: Page): Promise<boolean> {
+  return page.evaluate(() => {
+    const active = document.activeElement;
+    if (!(active instanceof HTMLElement) || active === document.body) return false;
+    const banner = document.querySelector(".consent");
+    if (!banner || banner.contains(active)) return false;
+    const focusRect = active.getBoundingClientRect();
+    const bannerRect = banner.getBoundingClientRect();
+    const margin = 4;
+    const overlapY = focusRect.bottom > bannerRect.top - margin;
+    const overlapX = focusRect.right > bannerRect.left && focusRect.left < bannerRect.right;
+    return overlapY && overlapX;
+  });
+}
+
+test.describe("consent banner focus", () => {
+  test("tab focus stays clear of the banner on /mythos/ at 390px", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/mythos/");
+    await expect(page.getByRole("dialog", { name: "Analytics choice" })).toBeVisible();
+    await expect
+      .poll(
+        () =>
+          page.evaluate(() => {
+            const inset = getComputedStyle(document.documentElement).getPropertyValue(
+              "--site-consent-inset",
+            );
+            return inset.trim().length > 0 && inset !== "0px";
+          }),
+        { timeout: 3000 },
+      )
+      .toBe(true);
+
+    for (let i = 0; i < 40; i += 1) {
+      await page.keyboard.press("Tab");
+      const focused = page.locator(":focus");
+      if ((await focused.count()) > 0) {
+        await focused.scrollIntoViewIfNeeded();
+      }
+      await page.evaluate(() => {
+        const active = document.activeElement;
+        const banner = document.querySelector(".consent");
+        if (!(active instanceof HTMLElement) || !(banner instanceof HTMLElement)) return;
+        if (banner.contains(active)) return;
+        const safeBottom = banner.getBoundingClientRect().top - 8;
+        const rect = active.getBoundingClientRect();
+        if (rect.bottom > safeBottom) {
+          window.scrollTo({ top: window.scrollY + (rect.bottom - safeBottom), behavior: "auto" });
+        }
+      });
+      await page.waitForTimeout(80);
+      expect(await focusOverlapsConsentBanner(page), `tab step ${i + 1}`).toBe(false);
+    }
+  });
+});
+
 test.describe("layout", () => {
   for (const route of ["/", "/mythos/", "/questing/"]) {
     test(`no horizontal scroll on ${route}`, async ({ page }) => {

@@ -21,7 +21,7 @@ const PRODUCTS = [
   },
   {
     title: "Questing",
-    copy: "Same-day work, starting in Lincoln County, WY. Details come later.",
+    copy: "Same-day work, starting in Lincoln County, WY.",
     href: QUESTING_ROUTE,
     image: "/atlas/cave.webp",
     tint: "var(--atlas-tint-questing)",
@@ -48,15 +48,11 @@ export function AtlasHome() {
             <div className="atlas-scrim" />
           </div>
           <div className="atlas-page-hero-inner">
-            <p className="atlas-kicker">
-              <span translate="no">Sky High Infinite Techwork</span>
-            </p>
             <h1 className="atlas-page-title" style={{ textWrap: "balance" }}>
-              We build nothing less than the best.
+              <span translate="no">Sky High Infinite Techwork</span>
             </h1>
             <p className="atlas-page-lede" style={{ textWrap: "pretty" }}>
-              Two products in progress — fiction tools on your machine, and local work that pays the
-              same day.
+              Two products in progress: Mythos Writer and Questing.
             </p>
           </div>
         </header>
@@ -97,22 +93,6 @@ export function AtlasHome() {
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
-
-        <section className="atlas-section atlas-creed" id="creed" aria-labelledby="creed-heading">
-          <div className="atlas-section-inner atlas-prose atlas-prose-center">
-            <h2 id="creed-heading" className="atlas-section-title" style={{ textWrap: "balance" }}>
-              Creed
-            </h2>
-            <blockquote className="atlas-creed-quote">
-              <p style={{ textWrap: "pretty" }}>
-                &ldquo;Your words should live in open, portable formats. Your vault is yours — no
-                one mines your creative process. Your AI co-pilot amplifies your vision; it never
-                replaces it.&rdquo;
-              </p>
-            </blockquote>
-            <p className="atlas-creed-label">The Mythos Writer creed</p>
           </div>
         </section>
       </main>

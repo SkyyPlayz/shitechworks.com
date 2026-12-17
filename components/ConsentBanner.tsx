@@ -53,21 +53,50 @@ export function ConsentBanner() {
     if (open && reopened) headingRef.current?.focus();
   }, [open, reopened]);
 
-  // Reserve room under the page so the fixed banner never hides the footer or focused links.
+  // Reserve room so fixed banner does not cover focused controls or footer links.
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!open || !dialog) return;
-    const body = document.body;
+    const root = document.documentElement;
+    if (!open || !dialog) {
+      root.style.removeProperty("--site-consent-inset");
+      root.removeAttribute("data-consent-banner");
+      return;
+    }
+    root.setAttribute("data-consent-banner", "open");
     const sync = () => {
-      body.style.paddingBottom = `${dialog.offsetHeight + 24}px`;
+      const bannerRect = dialog.getBoundingClientRect();
+      const inset = Math.max(0, window.innerHeight - bannerRect.top + 16);
+      root.style.setProperty("--site-consent-inset", `${inset}px`);
     };
     sync();
     const observer = new ResizeObserver(sync);
     observer.observe(dialog);
     return () => {
       observer.disconnect();
-      body.style.paddingBottom = "";
+      root.style.removeProperty("--site-consent-inset");
+      root.removeAttribute("data-consent-banner");
     };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    function onFocusIn(event: FocusEvent) {
+      const target = event.target;
+      const dialog = dialogRef.current;
+      if (!(target instanceof HTMLElement) || !dialog || dialog.contains(target)) return;
+      target.scrollIntoView({ block: "nearest", inline: "nearest" });
+      const bannerRect = dialog.getBoundingClientRect();
+      const safeBottom = bannerRect.top - 8;
+      const rect = target.getBoundingClientRect();
+      if (rect.bottom > safeBottom) {
+        window.scrollTo({
+          top: window.scrollY + (rect.bottom - safeBottom),
+          behavior: "auto",
+        });
+      }
+    }
+    document.addEventListener("focusin", onFocusIn);
+    return () => document.removeEventListener("focusin", onFocusIn);
   }, [open]);
 
   const close = useCallback(() => {
