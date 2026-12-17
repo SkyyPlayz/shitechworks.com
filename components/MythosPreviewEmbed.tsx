@@ -48,7 +48,7 @@ export function MythosPreviewEmbed({ src, title, fullscreenHref }: MythosPreview
             className="questing-preview-iframe"
             src={src}
             title={title}
-            sandbox="allow-scripts allow-same-origin"
+            sandbox="allow-scripts"
             tabIndex={0}
           />
         )}
