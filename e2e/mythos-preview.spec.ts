@@ -61,17 +61,19 @@ test.describe("Mythos interactive preview page", () => {
 
     await embed.getByRole("button", { name: MYTHOS_PREVIEW_LOAD_BUTTON_LABEL }).click();
     await expect(embed.locator("iframe")).toHaveAttribute("title", MYTHOS_PREVIEW_IFRAME_TITLE);
-    await expect(embed.locator("iframe")).toHaveAttribute(
-      "sandbox",
-      "allow-scripts allow-same-origin",
-    );
+    await expect(embed.locator("iframe")).toHaveAttribute("sandbox", "allow-scripts");
+    const frame = page.frameLocator("#mythos-design-preview iframe");
+    await expect(frame.getByText("Writing").first()).toBeVisible({ timeout: 90_000 });
     await expect(
       embed.getByRole("link", { name: MYTHOS_PREVIEW_OPEN_FULL_ARIA }),
     ).toHaveAttribute("href", MYTHOS_DESIGN_PREVIEW_PATH);
 
-    await expect
-      .poll(() => previewHtmlUrls.length, { timeout: 30_000 })
-      .toBeGreaterThan(0);
+    await expect.poll(() => previewHtmlUrls.length, { timeout: 30_000 }).toBeGreaterThan(0);
+
+    const vendorReactAfter = previewHtmlUrls.filter((u) =>
+      u.includes("/mythos/previews/vendor/react.production.min.js"),
+    );
+    expect(vendorReactAfter).toEqual([]);
 
     const beaconInMain = await page.evaluate((beacon) => {
       return performance.getEntriesByType("resource").some((e) => e.name.includes(beacon));
