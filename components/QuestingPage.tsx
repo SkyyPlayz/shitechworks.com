@@ -29,7 +29,8 @@ export function QuestingPage() {
               {QUESTING_WAITLIST_CTA_LABEL}
             </a>
             <Link href={QUESTING_ABOUT_ROUTE} className="atlas-btn atlas-btn-soft">
-              About <span translate="no">Questing</span>
+              About{" "}
+              <span translate="no">Questing</span>
             </Link>
           </div>
           <WaitlistConsent
