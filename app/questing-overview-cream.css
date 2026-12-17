@@ -1,4 +1,8 @@
-/* Questing overview — Clean & Professional cream theme. Scoped to flip in one place via QUESTING_OVERVIEW_USE_CREAM_THEME. */
+/* ROLLBACK ONLY: not imported when QUESTING_OVERVIEW_USE_CREAM_THEME is false.
+   To restore cream, set the flag true, import this file in app/layout.tsx (instead of questing-overview.css),
+   and add questing-overview--cream on the atlas root in QuestingPage. */
+
+/* Questing overview — Clean & Professional cream theme. Scoped via QUESTING_OVERVIEW_USE_CREAM_THEME. */
 
 .atlas.questing-overview--cream {
   --qo-bg: #f5f0e6;

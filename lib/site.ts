@@ -6,8 +6,8 @@ export const WAITLIST_CTA_LABEL = "Email me with updates";
 export const QUESTING_WAITLIST_MAILTO = `mailto:${CONTACT_EMAIL}?subject=Questing%20updates`;
 export const QUESTING_WAITLIST_CTA_LABEL = "Email me with updates";
 
-/** Flip to false to restore the dark Atlas look on `/questing/` only. */
-export const QUESTING_OVERVIEW_USE_CREAM_THEME = true;
+/** Flip to true and import `./questing-overview-cream.css` in `app/layout.tsx` for cream rollback. */
+export const QUESTING_OVERVIEW_USE_CREAM_THEME = false;
 
 export { QUESTING_MISSION_LINE, QUESTING_PLATFORM_LINE } from "./questing-overview-content";
 

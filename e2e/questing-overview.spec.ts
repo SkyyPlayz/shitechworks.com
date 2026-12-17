@@ -13,7 +13,7 @@ test.describe("Questing overview", () => {
   });
 
   test("renders mission line exactly", async ({ page }) => {
-    const mission = page.locator("#questing-title").locator("..").locator(".questing-overview-mission");
+    const mission = page.locator(".questing-overview-mission");
     await expect(mission).toContainText(QUESTING_MISSION_LINE);
   });
 

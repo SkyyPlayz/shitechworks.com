@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { QuestingPlannedBadge } from "./QuestingPlannedBadge";
 import { WaitlistConsent } from "./WaitlistConsent";
@@ -29,63 +30,94 @@ const LEAD_COMPARISON_LINE =
 
 export function QuestingOverview() {
   return (
-    <div className="questing-overview-main">
-      <header className="questing-overview-hero" id="top">
-        <h1 id="questing-title" style={{ textWrap: "balance" }}>
-          <span translate="no">Questing</span>
-        </h1>
-        <p className="questing-overview-mission" style={{ textWrap: "balance" }}>
-          &ldquo;{QUESTING_MISSION_LINE}&rdquo;
-        </p>
-        <p className="questing-overview-lede">
-          A local jobs app for workers, homeowners, and local businesses.
-        </p>
-        <p className="questing-overview-status">
-          Questing is in planning and design. It is not available yet.
-        </p>
-        <div className="atlas-page-actions atlas-page-actions-start" id="waitlist">
-          <a
-            className="atlas-btn"
-            href={QUESTING_WAITLIST_MAILTO}
-            aria-describedby="waitlist-consent-questing"
-          >
-            {QUESTING_WAITLIST_CTA_LABEL}
-          </a>
+    <>
+      <header className="atlas-page-hero atlas-page-hero-compact" id="top">
+        <div className="atlas-page-hero-media" aria-hidden="true">
+          <Image
+            src="/atlas/cave.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="atlas-cover"
+          />
+          <div className="atlas-scrim" />
         </div>
-        <WaitlistConsent
-          id="waitlist-consent-questing"
-          product="questing"
-          className="questing-overview-consent"
-        />
+        <div className="atlas-page-hero-inner">
+          <p className="atlas-kicker">
+            <span className="atlas-soon">In planning</span>
+          </p>
+          <h1 id="questing-title" className="atlas-page-title" style={{ textWrap: "balance" }}>
+            <span translate="no">Questing</span>
+          </h1>
+          <p className="questing-overview-mission" style={{ textWrap: "balance" }}>
+            &ldquo;{QUESTING_MISSION_LINE}&rdquo;
+          </p>
+          <p className="atlas-page-lede" style={{ textWrap: "pretty" }}>
+            A local jobs app for workers, homeowners, and local businesses.
+          </p>
+          <p className="questing-overview-status">
+            Questing is in planning and design. It is not available yet.
+          </p>
+          <div className="atlas-page-actions atlas-page-actions-start" id="waitlist">
+            <a
+              className="atlas-btn"
+              href={QUESTING_WAITLIST_MAILTO}
+              aria-describedby="waitlist-consent-questing"
+            >
+              {QUESTING_WAITLIST_CTA_LABEL}
+            </a>
+          </div>
+          <WaitlistConsent
+            id="waitlist-consent-questing"
+            product="questing"
+            className="questing-overview-consent atlas-consent-block"
+          />
+        </div>
       </header>
 
+      <div className="questing-overview-body">
       <section
-        className="questing-overview-section"
+        className="questing-overview-section questing-overview-panel"
         id="problems"
         aria-labelledby="problems-heading"
       >
         <h2 id="problems-heading">The problems I want to solve</h2>
-        <p>
-          <strong>Finding help is a gamble.</strong> If you are a homeowner or a local business and
-          you need good help, you often end up posting in Facebook groups or on Craigslist. Then you
-          hope someone shows up, hope they are safe, and hope they know what they are doing.
-        </p>
-        <p>
-          <strong>Good workers can&rsquo;t easily prove their work.</strong> Skilled people who want
-          to work and live independently don&rsquo;t have an easy way to find steady local work and
-          prove what they can do.
-        </p>
-        <p>
-          <strong>Small towns are underserved.</strong> On lead-based apps, I found one handyman in
-          Lincoln County, in Thayne, and none based in Afton or Kemmerer.
-        </p>
-        <p>
-          <strong>Paying for leads that go nowhere.</strong> On lead-based apps, pros pay for every
-          lead, even when they don&rsquo;t get the job.
-        </p>
+        <ul className="questing-overview-problem-grid">
+          <li className="questing-overview-problem-card">
+            <p>
+              <strong>Finding help is a gamble.</strong> If you are a homeowner or a local business and
+              you need good help, you often end up posting in Facebook groups or on Craigslist. Then you
+              hope someone shows up, hope they are safe, and hope they know what they are doing.
+            </p>
+          </li>
+          <li className="questing-overview-problem-card">
+            <p>
+              <strong>Good workers can&rsquo;t easily prove their work.</strong> Skilled people who want
+              to work and live independently don&rsquo;t have an easy way to find steady local work and
+              prove what they can do.
+            </p>
+          </li>
+          <li className="questing-overview-problem-card">
+            <p>
+              <strong>Small towns are underserved.</strong> On lead-based apps, I found one handyman in
+              Lincoln County, in Thayne, and none based in Afton or Kemmerer.
+            </p>
+          </li>
+          <li className="questing-overview-problem-card">
+            <p>
+              <strong>Paying for leads that go nowhere.</strong> On lead-based apps, pros pay for every
+              lead, even when they don&rsquo;t get the job.
+            </p>
+          </li>
+        </ul>
       </section>
 
-      <section className="questing-overview-section" id="why-building" aria-labelledby="why-heading">
+      <section
+        className="questing-overview-section questing-overview-panel"
+        id="why-building"
+        aria-labelledby="why-heading"
+      >
         <h2 id="why-heading">Why I&rsquo;m building Questing</h2>
         <p>Questing is the main reason I started my company.</p>
         <p>
@@ -130,7 +162,9 @@ export function QuestingOverview() {
         </p>
       </section>
 
-      <section className="questing-overview-section" id="how-it-works" aria-labelledby="how-heading">
+      <section
+        className="questing-overview-section questing-overview-panel"
+        id="how-it-works" aria-labelledby="how-heading">
         <h2 id="how-heading">How it works</h2>
         <ol className="questing-overview-steps">
           <li>
@@ -186,7 +220,9 @@ export function QuestingOverview() {
         </p>
       </section>
 
-      <section className="questing-overview-section" id="different" aria-labelledby="diff-heading">
+      <section
+        className="questing-overview-section questing-overview-panel"
+        id="different" aria-labelledby="diff-heading">
         <h2 id="diff-heading">What makes Questing different</h2>
         <h3>Two-way ratings</h3>
         <p>
@@ -226,7 +262,7 @@ export function QuestingOverview() {
         </ul>
       </section>
 
-      <section className="questing-overview-section" id="who" aria-labelledby="who-heading">
+      <section className="questing-overview-section questing-overview-panel" id="who" aria-labelledby="who-heading">
         <h2 id="who-heading">Who Questing is for</h2>
         <h3>Workers</h3>
         <p>
@@ -248,7 +284,7 @@ export function QuestingOverview() {
         </p>
       </section>
 
-      <section className="questing-overview-section" id="fees" aria-labelledby="fees-heading">
+      <section className="questing-overview-section questing-overview-panel" id="fees" aria-labelledby="fees-heading">
         <h2 id="fees-heading">Fair fees</h2>
         <p>
           Questing charges 10% when a job is done. Workers pay nothing to look for work or apply.
@@ -276,7 +312,7 @@ export function QuestingOverview() {
         </ul>
       </section>
 
-      <section className="questing-overview-section" id="trust" aria-labelledby="trust-heading">
+      <section className="questing-overview-section questing-overview-panel" id="trust" aria-labelledby="trust-heading">
         <h2 id="trust-heading">Built for trust</h2>
         <ul className="questing-overview-phase-list">
           <li>{QUESTING_COPY_TRUST_ID_BADGE}</li>
@@ -290,7 +326,9 @@ export function QuestingOverview() {
         </ul>
       </section>
 
-      <section className="questing-overview-section" id="preview-plans" aria-labelledby="preview-heading">
+      <section
+        className="questing-overview-section questing-overview-panel"
+        id="preview-plans" aria-labelledby="preview-heading">
         <div className="questing-overview-section-label">
           <h2 id="preview-heading" style={{ margin: 0 }}>
             See the plan
@@ -305,7 +343,7 @@ export function QuestingOverview() {
         </div>
       </section>
 
-      <section className="questing-overview-section" id="roadmap" aria-labelledby="roadmap-heading">
+      <section className="questing-overview-section questing-overview-panel" id="roadmap" aria-labelledby="roadmap-heading">
         <h2 id="roadmap-heading">Planned phases</h2>
         <p>
           Questing starts with the core app. The bigger parts come later, as they become possible.
@@ -349,7 +387,9 @@ export function QuestingOverview() {
         </p>
       </section>
 
-      <section className="questing-overview-section" id="launch-area" aria-labelledby="launch-heading">
+      <section
+        className="questing-overview-section questing-overview-panel"
+        id="launch-area" aria-labelledby="launch-heading">
         <h2 id="launch-heading">Starting local</h2>
         <p>Questing starts in Lincoln County, Wyoming. After that, it expands to Idaho Falls.</p>
         <div className="questing-overview-launch-path" aria-hidden="true">
@@ -359,12 +399,12 @@ export function QuestingOverview() {
         </div>
       </section>
 
-      <section className="questing-overview-section" id="today" aria-labelledby="today-heading">
+      <section className="questing-overview-section questing-overview-panel" id="today" aria-labelledby="today-heading">
         <h2 id="today-heading">Where Questing is today</h2>
         <p>Questing is a plan in the works. I am finishing the design first, then building.</p>
       </section>
 
-      <section className="questing-overview-section" id="vision" aria-labelledby="vision-heading">
+      <section className="questing-overview-section questing-overview-panel" id="vision" aria-labelledby="vision-heading">
         <div className="questing-overview-section-label">
           <h2 id="vision-heading" style={{ margin: 0 }}>
             The long-term vision
@@ -383,7 +423,7 @@ export function QuestingOverview() {
         </ul>
       </section>
 
-      <section className="questing-overview-section" id="follow" aria-labelledby="follow-heading">
+      <section className="questing-overview-section questing-overview-panel" id="follow" aria-labelledby="follow-heading">
         <h2 id="follow-heading">Follow Questing</h2>
         <p>Want updates on Questing? Join the email list.</p>
         <div className="atlas-page-actions atlas-page-actions-start">
@@ -416,7 +456,8 @@ export function QuestingOverview() {
           Mythos Writer overview
         </Link>
       </section>
-    </div>
+      </div>
+    </>
   );
 }
 
