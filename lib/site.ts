@@ -86,7 +86,8 @@ export function formatMythosLaunch(): string {
 
 export const MOCKUP_SRC = "/screenshots/mockup/mythos-writer-liquid-neon-2752x1152.png";
 export const MOCKUP_SRC_2X = "/screenshots/mockup/mythos-writer-liquid-neon-5504x2304.png";
-export const PREVIEW_MOCKUP_HREF = "/mythos/preview/mockup.html";
+/** Raw bundled Mythos Writer design preview (self-unpacking HTML). */
+export const PREVIEW_MOCKUP_HREF = "/mythos/previews/mythos-writer-design.html";
 export const STORE_ROUTE = "/store/";
 
 export function mythosPreviewDemoEnabled(): boolean {
