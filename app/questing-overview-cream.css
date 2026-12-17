@@ -253,7 +253,7 @@
 
 .questing-overview-dream-label {
   margin: 1.75rem 0 0.65rem;
-  color: var(--qo-dim);
+  color: var(--qo-muted);
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -352,24 +352,29 @@
   fill: #d9d3c8;
 }
 
-.questing-heatmap-blob {
-  opacity: 0.72;
+.questing-heatmap-blob-group {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .questing-heatmap-blob-warm {
   fill: #c97d4a;
+  opacity: 0.72;
 }
 
 .questing-heatmap-blob-mid {
   fill: #9a8b6e;
+  opacity: 0.72;
 }
 
 .questing-heatmap-blob-cool {
   fill: #5a7a8c;
+  opacity: 0.72;
 }
 
 .questing-heatmap-blob-warm-soft {
   fill: #d4a574;
+  opacity: 0.72;
 }
 
 .questing-heatmap-caption {
@@ -380,38 +385,36 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .questing-heatmap-blob {
-    animation: questing-heatmap-pulse 8s ease-in-out infinite alternate;
-    transform-origin: center;
-    transform-box: fill-box;
+  .questing-heatmap-blob-group {
+    animation: questing-heatmap-pulse 8s ease-in-out 3 alternate;
   }
 
-  .questing-heatmap-blob-mid {
+  .questing-heatmap-blob-group-mid {
     animation-delay: 1.5s;
   }
 
-  .questing-heatmap-blob-cool {
+  .questing-heatmap-blob-group-cool {
     animation-delay: 3s;
   }
 
-  .questing-heatmap-blob-warm-soft {
+  .questing-heatmap-blob-group-warm-soft {
     animation-delay: 2.2s;
   }
 }
 
 @keyframes questing-heatmap-pulse {
   from {
-    opacity: 0.55;
+    opacity: 0.75;
     transform: scale(1);
   }
   to {
-    opacity: 0.82;
+    opacity: 1;
     transform: scale(1.06);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .questing-heatmap-blob {
+  .questing-heatmap-blob-group {
     animation: none;
   }
 }
@@ -462,7 +465,7 @@
 }
 
 .questing-overview-launch-path span[aria-hidden="true"] {
-  color: var(--qo-dim);
+  color: var(--qo-muted);
 }
 
 @media (prefers-reduced-motion: no-preference) {

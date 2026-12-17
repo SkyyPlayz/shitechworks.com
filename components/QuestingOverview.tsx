@@ -106,17 +106,10 @@ export function QuestingOverview() {
           <strong>How I plan to get there:</strong> start with simple, easier jobs, then work into more
           complicated ones.
         </p>
-        <p className="atlas-signature">
-          — Skyy, founder, <span translate="no">Sky High Infinite Techwork</span>
-        </p>
         <p className="questing-overview-dream-label" id="long-term-dream">
           {QUESTING_LONG_TERM_DREAM_LABEL}
         </p>
-        <blockquote
-          className="questing-overview-blockquote"
-          cite="#long-term-dream"
-          aria-labelledby="long-term-dream"
-        >
+        <blockquote className="questing-overview-blockquote" aria-labelledby="long-term-dream">
           {QUESTING_LONG_TERM_DREAM_QUOTE.map((paragraph) => (
             <p key={paragraph.slice(0, 24)}>{paragraph}</p>
           ))}
@@ -125,16 +118,16 @@ export function QuestingOverview() {
         <p className="questing-overview-starts-local">{QUESTING_STARTS_LINCOLN_LINE}</p>
 
         <div className="questing-heatmap-block" id="jobs-heat-map" aria-labelledby="heat-map-heading">
-          <h3 id="heat-map-heading">
-            {QUESTING_HEAT_MAP_LABEL}
-            <QuestingPlannedBadge />
-          </h3>
+          <h3 id="heat-map-heading">{QUESTING_HEAT_MAP_LABEL}</h3>
           <blockquote className="questing-overview-blockquote">
             <p>{QUESTING_HEAT_MAP_QUOTE}</p>
             <footer>— Skyy</footer>
           </blockquote>
           <QuestingHeatMapConcept />
         </div>
+        <p className="atlas-signature">
+          — Skyy, founder, <span translate="no">Sky High Infinite Techwork</span>
+        </p>
       </section>
 
       <section className="questing-overview-section" id="how-it-works" aria-labelledby="how-heading">
@@ -328,7 +321,7 @@ export function QuestingOverview() {
           <li>The job poster confirms the work.</li>
           <li>Two-way ratings and one public overall score.</li>
           <li>A portfolio of finished jobs, with an export button.</li>
-          <li>ID verified badge.</li>
+          <li>{QUESTING_COPY_TRUST_ID_BADGE}</li>
           <li>Payments and simple payout.</li>
           <li>Report a problem, and SOS.</li>
         </ul>
