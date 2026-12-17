@@ -17,7 +17,8 @@ export function QuestingPreviewPlaceholder() {
           <p className="atlas-page-lede">Preview coming later.</p>
           <div className="atlas-page-actions atlas-page-actions-start">
             <Link href={QUESTING_ROUTE} className="atlas-btn atlas-btn-soft">
-              Back to <span translate="no">Questing</span>
+              Back to{" "}
+              <span translate="no">Questing</span>
             </Link>
           </div>
         </article>

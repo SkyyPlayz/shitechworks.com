@@ -36,7 +36,8 @@ export function MythosAboutPage() {
           </p>
           <div className="atlas-page-actions atlas-page-actions-start">
             <Link href={MYTHOS_ROUTE} className="atlas-btn atlas-btn-soft">
-              Back to <span translate="no">Mythos Writer</span>
+              Back to{" "}
+              <span translate="no">Mythos Writer</span>
             </Link>
           </div>
         </article>

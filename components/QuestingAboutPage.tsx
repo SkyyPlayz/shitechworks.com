@@ -14,7 +14,8 @@ export function QuestingAboutPage() {
             </Link>
           </p>
           <h1 style={{ textWrap: "balance" }}>
-            About <span translate="no">Questing</span>
+            About{" "}
+            <span translate="no">Questing</span>
           </h1>
           <p className="atlas-mission" style={{ textWrap: "pretty" }}>
             &ldquo;Wherever you are, whatever you do, find work and get paid the same day.&rdquo;
@@ -29,7 +30,8 @@ export function QuestingAboutPage() {
           </p>
           <div className="atlas-page-actions atlas-page-actions-start">
             <Link href={QUESTING_ROUTE} className="atlas-btn atlas-btn-soft">
-              Back to <span translate="no">Questing</span>
+              Back to{" "}
+              <span translate="no">Questing</span>
             </Link>
           </div>
         </article>
