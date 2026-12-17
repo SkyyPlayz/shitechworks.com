@@ -32,57 +32,49 @@ test.describe("Questing overview", () => {
     expect(await page.getByText("Planned", { exact: true }).count()).toBeGreaterThan(5);
   });
 
-  test("interactive app preview is first body section", async ({ page }) => {
-    const firstPanel = page.locator(".questing-overview-body > section").first();
-    await expect(firstPanel).toHaveAttribute("id", "app-preview");
-    await expect(page.getByRole("heading", { name: "Interactive app preview" })).toBeVisible();
-    await expect(page.getByText(/No working app features are shown yet/)).toBeVisible();
+  test("phase sections appear in order", async ({ page }) => {
+    const phases = page.locator(".questing-overview-phase");
+    await expect(phases).toHaveCount(4);
+    await expect(phases.nth(0)).toHaveAttribute("id", "phase-1");
+    await expect(phases.nth(1)).toHaveAttribute("id", "phase-2");
+    await expect(phases.nth(2)).toHaveAttribute("id", "phase-3");
+    await expect(phases.nth(3)).toHaveAttribute("id", "beyond");
+    await expect(page.getByRole("heading", { name: "Phase 1", exact: true })).toBeVisible();
+    await expect(page.locator("#phase-1 #app-preview")).toBeVisible();
   });
 
-  test("marketplace and barter planned section near other future plans", async ({ page }) => {
-    await expect(page.locator("#problems + #why-building")).toBeVisible();
-    await expect(page.locator("#trust + #marketplace-barter")).toBeVisible();
-    await expect(page.locator("#marketplace-barter + #social-planned")).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Marketplace and barter" })).toBeVisible();
+  test("marketplace and barter lives in Beyond", async ({ page }) => {
+    await expect(page.locator("#beyond #marketplace-barter")).toBeVisible();
+    await expect(page.locator("#phase-1 #marketplace-barter")).toHaveCount(0);
     await expect(page.getByText(/Pay for work with goods or services, not just cash/)).toBeVisible();
-    await expect(page.getByText(/deli meal for a job/)).toBeVisible();
     const body = await page.locator("main").innerText();
     expect(body).not.toMatch(/tax-free/i);
     expect(body).not.toMatch(/legal everywhere/i);
   });
 
-  test("long-term dream section renders under Why I'm building", async ({ page }) => {
+  test("long-term dream is in Beyond not Why I'm building", async ({ page }) => {
     await expect(page.getByRole("heading", { name: /Why I.*building Questing/ })).toBeVisible();
-    await expect(page.getByText("The long-term dream", { exact: true })).toBeVisible();
-    await expect(
-      page.getByText(/traveling alone, get robbed, and have no money left/),
-    ).toBeVisible();
-    await expect(
-      page.getByText(/freedom to go almost anywhere!/),
-    ).toBeVisible();
-    await expect(page.locator("#why-building")).toContainText(QUESTING_HEAT_MAP_DISCLAIMER);
+    await expect(page.locator("#why-building")).not.toContainText("traveling alone");
+    await expect(page.locator("#long-term-dream")).toContainText("traveling alone, get robbed");
+    await expect(page.locator("#long-term-dream")).toContainText(/freedom to go almost anywhere!/);
+    await expect(page.locator("#long-term-dream")).toContainText(QUESTING_HEAT_MAP_DISCLAIMER);
     await expect(page.getByText("Questing starts in Lincoln County, WY.", { exact: true })).toBeVisible();
-    const roadmap = page.locator("#roadmap");
-    await expect(roadmap).not.toContainText("traveling alone");
-    await expect(roadmap).not.toContainText("where the whim takes you");
   });
 
-  test("jobs heat map planned section with disclaimer and concept caption", async ({ page }) => {
-    await expect(page.locator("#jobs-heat-map")).toBeVisible();
+  test("jobs heat map in Beyond with disclaimer", async ({ page }) => {
+    await expect(page.locator("#beyond #jobs-heat-map")).toBeVisible();
     await expect(page.locator("#heat-map-heading")).toContainText("Planned: the jobs heat map");
-    await expect(
-      page.getByText(/heat map that shows where the most jobs are/),
-    ).toBeVisible();
     await expect(page.locator("#jobs-heat-map").getByText(QUESTING_HEAT_MAP_DISCLAIMER)).toBeVisible();
     await expect(page.getByText("Concept image", { exact: true })).toBeVisible();
-    await expect(
-      page.getByRole("img", { name: "Concept illustration of a local jobs heat map" }),
-    ).toBeVisible();
     const main = await page.locator("main").innerText();
     expect(main).not.toMatch(/across the world/i);
-    const roadmap = page.locator("#roadmap");
-    await expect(roadmap).not.toContainText("jobs heat map");
-    await expect(roadmap).not.toContainText("heat map that shows");
+  });
+
+  test("phase 2 and 3 show approved roadmap bullets only", async ({ page }) => {
+    await expect(page.locator("#phase-2")).toContainText("Community events and community project posts.");
+    await expect(page.locator("#phase-3")).toContainText("Business accounts.");
+    await expect(page.locator("#phase-3")).toContainText("In-app banking.");
+    await expect(page.locator("#phase-3")).not.toContainText("Marketplace and barter");
   });
 
   test("claiming, chat, fees, and planned social sections", async ({ page }) => {
@@ -96,8 +88,8 @@ test.describe("Questing overview", () => {
       page.locator("#how-it-works").getByText(/Job chats are not private from admins/),
     ).toBeVisible();
     await expect(page.getByText(QUESTING_COPY_FEES_EXACT)).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Social" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Discovery feed" })).toBeVisible();
+    await expect(page.locator("#beyond").getByRole("heading", { name: "Social" })).toBeVisible();
+    await expect(page.locator("#beyond").getByRole("heading", { name: "Discovery feed" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Long-term vision preview" })).toBeVisible();
   });
 
