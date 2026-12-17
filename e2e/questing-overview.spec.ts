@@ -39,9 +39,10 @@ test.describe("Questing overview", () => {
     await expect(page.getByText(/No working app features are shown yet/)).toBeVisible();
   });
 
-  test("marketplace and barter spotlight section", async ({ page }) => {
-    const sections = page.locator(".questing-overview-body > section");
-    await expect(sections.nth(1)).toHaveAttribute("id", "marketplace-barter");
+  test("marketplace and barter planned section near other future plans", async ({ page }) => {
+    await expect(page.locator("#problems + #why-building")).toBeVisible();
+    await expect(page.locator("#trust + #marketplace-barter")).toBeVisible();
+    await expect(page.locator("#marketplace-barter + #social-planned")).toBeVisible();
     await expect(page.getByRole("heading", { name: "Marketplace and barter" })).toBeVisible();
     await expect(page.getByText(/Pay for work with goods or services, not just cash/)).toBeVisible();
     await expect(page.getByText(/deli meal for a job/)).toBeVisible();

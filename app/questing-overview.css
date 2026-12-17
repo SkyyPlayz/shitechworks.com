@@ -452,50 +452,8 @@
   margin-top: 1rem;
 }
 
-.questing-overview-spotlight {
-  margin-top: 2rem;
-  padding: 1.65rem 1.35rem;
-  border: 1px solid var(--atlas-mint-deep);
-  border-radius: 16px;
-  background: linear-gradient(
-    165deg,
-    rgba(20, 32, 36, 0.95) 0%,
-    rgba(14, 18, 26, 0.92) 55%,
-    rgba(12, 22, 28, 0.94) 100%
-  );
-  box-shadow:
-    0 0 0 1px rgba(159, 216, 200, 0.12),
-    0 16px 48px rgba(0, 0, 0, 0.35);
-  scroll-margin-top: 1.5rem;
-}
-
-.questing-overview-spotlight-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55rem 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.questing-overview-spotlight h2 {
+.questing-overview-planned-lead-title {
   margin: 0;
-  color: var(--atlas-heading);
-  font-family: var(--font-heading);
-  font-size: clamp(1.55rem, 3.4vw, 2rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-.questing-overview-spotlight p {
-  margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.68;
-  color: var(--atlas-ink);
-  text-wrap: pretty;
-}
-
-.questing-overview-spotlight p + p {
-  margin-top: 0.9rem;
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  line-height: 1.15;
 }
