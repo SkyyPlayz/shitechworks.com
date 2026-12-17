@@ -23,11 +23,13 @@ export { QUESTING_PLATFORM_LINE } from "./questing-overview-content";
 export const QUESTING_COPY_PAYMENTS_CONFIRM =
   "The job poster reviews the proof and confirms the work. Pay is released when the job is confirmed.";
 
-/** Planned — ID verified badge on profiles. */
-export const QUESTING_COPY_TRUST_ID_BADGE = "An ID verified badge on profiles.";
+/** Phase 1 — ID verified badge on profiles (not available yet). */
+export const QUESTING_COPY_TRUST_ID_BADGE =
+  "An ID verified badge on profiles, coming in phase 1. Not available yet.";
 
-/** Planned — background checks for workers. */
-export const QUESTING_COPY_TRUST_BACKGROUND_CHECK = "Background checks for workers.";
+/** Beyond — background checks for workers (not available yet). */
+export const QUESTING_COPY_TRUST_BACKGROUND_CHECK =
+  "Background checks for workers. Not available yet.";
 
 // PENDING SKYY — proof rule: poster sets requirements per job
 export const QUESTING_COPY_PROOF_RULE =

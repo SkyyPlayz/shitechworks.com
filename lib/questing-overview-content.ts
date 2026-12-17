@@ -22,7 +22,7 @@ export const QUESTING_MARKETPLACE_BARTER_BODY = [
 
 export const QUESTING_STARTS_LINCOLN_LINE = "Questing starts in Lincoln County, WY." as const;
 
-export const QUESTING_HEAT_MAP_LABEL = "Planned: the jobs heat map" as const;
+export const QUESTING_HEAT_MAP_LABEL = "The jobs heat map" as const;
 
 export const QUESTING_HEAT_MAP_QUOTE =
   "With the map, you can check out the jobs available in the areas Questing serves. I\u2019ll build in a heat map that shows where the most jobs are. And as you use the app and build a career in specific fields, a filter will focus the heat map just for you. It can show you where the best jobs in your field are, ranked by pay and quantity, and how many others do that work type, so you can see how needed your skills are there." as const;
@@ -32,3 +32,29 @@ export const QUESTING_HEAT_MAP_DISCLAIMER =
 
 export const QUESTING_CLAIMING_PHASE1_NOTE =
   "Claiming a job first is only for first-come, first-served jobs when the worker is very close. That is part of phase 1." as const;
+
+/** Phase 1 — build lasting partnerships (Dec 17, Skyy / Ranger). */
+export const QUESTING_PHASE1_PARTNERSHIPS_INTRO =
+  "Partnerships that last past one job, or even past the app." as const;
+
+export const QUESTING_PHASE1_PARTNERSHIPS_BULLETS = [
+  "Favorite workers and posters. Get alerted when a favorite posts a job; favorite workers show at the top when they apply.",
+  "\u201cWorked with before\u201d badge, a \u201cHire again\u201d button, and a shared history card (e.g. \u201cYou\u2019ve done 8 jobs together\u201d).",
+  "Send a job to a favorite first, before it goes public.",
+  "Repeating jobs, like weekly lawn mowing.",
+  "\u201cContract\u201d workers you trust: the job goes to them, not the public. Line up backups; it only goes public if they all pass.",
+  "Workers say yes or tap Pass every time, so they stay their own boss.",
+] as const;
+
+/** Beyond — picking the right worker (Dec 17, Skyy / Ranger). */
+export const QUESTING_BEYOND_PICKING_WORKER = [
+  "Every applicant card shows a best-fit highlight from real data, for example \u201c4.6 stars on this job type, 12 jobs completed\u201d, \u201cclosest to you\u201d, or \u201chighest overall quality rating\u201d (these are examples).",
+  "Posters can sort applicants by these.",
+] as const;
+
+/** Beyond — profile work graph (Dec 17, Skyy / Ranger). */
+export const QUESTING_BEYOND_WORK_GRAPH = [
+  "Jobs are sorted into job groups and job types, and the app tracks how much of each you do.",
+  "Instead of a \u201c33 jobs completed\u201d tag, the profile shows one radial graph of every job type you\u2019ve done, and it grows as you work. Tap it to see a graph for each type.",
+  "Later: skill trees per job type, and transferable skills, where a skill proven in one job counts on every job that uses it.",
+] as const;

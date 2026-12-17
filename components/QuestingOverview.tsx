@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { QuestingPlannedBadge } from "./QuestingPlannedBadge";
+import { QuestingPhaseBadge } from "./QuestingPhaseBadge";
 import { QuestingWaitlistActions } from "./QuestingWaitlistActions";
 import { WaitlistConsent } from "./WaitlistConsent";
 import {
@@ -25,6 +25,10 @@ import {
   QUESTING_HEAT_MAP_QUOTE,
   QUESTING_LONG_TERM_DREAM_LABEL,
   QUESTING_LONG_TERM_DREAM_QUOTE,
+  QUESTING_BEYOND_PICKING_WORKER,
+  QUESTING_BEYOND_WORK_GRAPH,
+  QUESTING_PHASE1_PARTNERSHIPS_BULLETS,
+  QUESTING_PHASE1_PARTNERSHIPS_INTRO,
   QUESTING_MARKETPLACE_BARTER_BODY,
   QUESTING_STARTS_LINCOLN_LINE,
 } from "@/lib/questing-overview-content";
@@ -35,6 +39,7 @@ import {
   QUESTING_PHASE3_FEATURES,
 } from "@/lib/questing-overview-phases";
 import { QuestingHeatMapConcept } from "./QuestingHeatMapConcept";
+import { QuestingWorkGraphConcept } from "./QuestingWorkGraphConcept";
 
 const LEAD_COMPARISON_LINE =
   "On lead-based apps, pros pay for every lead, even when they don\u2019t get the job. On Questing, pros pay nothing until a job is done, then 10%.";
@@ -104,13 +109,11 @@ export function QuestingOverview() {
                 >
                   <div className="questing-overview-section-label">
                     <h3 id="app-preview-heading">Interactive app preview</h3>
-                    <QuestingPlannedBadge />
+                    <QuestingPhaseBadge blockId="app-preview" />
                   </div>
                   <div className="questing-overview-placeholder">
                     <p>A planned interactive preview of the Questing app will go here when it is ready.</p>
-                    <p>
-                      <strong>Planned.</strong> Not a released app. No working app features are shown yet.
-                    </p>
+                    <p>Not a released app. No working app features are shown yet.</p>
                   </div>
                 </article>
 
@@ -195,7 +198,7 @@ export function QuestingOverview() {
                         pays, and where it is.{" "}
                         <span>
                           When posting, choose a paid job or an unpaid help request.{" "}
-                          <QuestingPlannedBadge />
+                          <QuestingPhaseBadge featureKey="unpaid-help" />
                         </span>
                       </div>
                     </li>
@@ -267,21 +270,25 @@ export function QuestingOverview() {
                     Questing charges 10% when a job is done. Workers pay nothing to look for work or apply.
                   </p>
                   <p style={{ marginTop: "1rem" }}>
-                    <strong>Also planned for launch:</strong>
+                    <strong>Also in phase 1:</strong>
                   </p>
                   <ul className="questing-overview-phase-list">
                     <li>
                       Unpaid help requests, for people who can&rsquo;t afford to pay or want a hand with their
-                      own project. Helpers still earn ratings and proof. <QuestingPlannedBadge />
+                      own project. Helpers still earn ratings and proof.{" "}
+                      <QuestingPhaseBadge featureKey="unpaid-help" />
                     </li>
                     <li>
-                      {QUESTING_COPY_TRUST_ID_BADGE} <QuestingPlannedBadge />
+                      {QUESTING_COPY_TRUST_ID_BADGE}{" "}
+                      <QuestingPhaseBadge featureKey="trust-id-badge" />
                     </li>
                     <li>
-                      {QUESTING_COPY_TRUST_BACKGROUND_CHECK} <QuestingPlannedBadge />
+                      {QUESTING_COPY_TRUST_BACKGROUND_CHECK}{" "}
+                      <QuestingPhaseBadge featureKey="trust-background-check" />
                     </li>
                     <li>
-                      Safety basics: report a problem, and an SOS option. <QuestingPlannedBadge />
+                      Safety basics: report a problem, and an SOS option.{" "}
+                      <QuestingPhaseBadge featureKey="safety-basics" />
                     </li>
                   </ul>
                 </article>
@@ -308,7 +315,7 @@ export function QuestingOverview() {
                   </p>
                   <p>
                     {QUESTING_COPY_BUSINESS_TEMP}{" "}
-                    <QuestingPlannedBadge />
+                    <QuestingPhaseBadge featureKey="business-temp" />
                   </p>
                 </article>
 
@@ -350,10 +357,12 @@ export function QuestingOverview() {
                   <h3 id="trust-heading">Built for trust</h3>
                   <ul className="questing-overview-phase-list">
                     <li>
-                      {QUESTING_COPY_TRUST_ID_BADGE} <QuestingPlannedBadge />
+                      {QUESTING_COPY_TRUST_ID_BADGE}{" "}
+                      <QuestingPhaseBadge featureKey="trust-id-badge" />
                     </li>
                     <li>
-                      {QUESTING_COPY_TRUST_BACKGROUND_CHECK} <QuestingPlannedBadge />
+                      {QUESTING_COPY_TRUST_BACKGROUND_CHECK}{" "}
+                      <QuestingPhaseBadge featureKey="trust-background-check" />
                     </li>
                     <li>Photo or video proof of finished work.</li>
                     <li>Public scores for workers and job posters.</li>
@@ -368,11 +377,28 @@ export function QuestingOverview() {
 
                 <article
                   className="questing-overview-phase-block questing-overview-panel"
+                  id="build-lasting-partnerships"
+                  aria-labelledby="build-lasting-partnerships-heading"
+                >
+                  <div className="questing-overview-section-label">
+                    <h3 id="build-lasting-partnerships-heading">Build lasting partnerships</h3>
+                    <QuestingPhaseBadge blockId="build-lasting-partnerships" />
+                  </div>
+                  <p>{QUESTING_PHASE1_PARTNERSHIPS_INTRO}</p>
+                  <ul className="questing-overview-phase-list">
+                    {QUESTING_PHASE1_PARTNERSHIPS_BULLETS.map((item) => (
+                      <li key={item.slice(0, 32)}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+
+                <article
+                  className="questing-overview-phase-block questing-overview-panel"
                   id="phase-1-launch-list"
                   aria-labelledby="launch-scope-heading"
                 >
                   <h3 id="launch-scope-heading">
-                    Phase 1: launch <QuestingPlannedBadge />
+                    Phase 1: launch <QuestingPhaseBadge phase={1} />
                   </h3>
                   <p>
                     Questing starts with the core app. The bigger parts come later, as they become possible.
@@ -383,10 +409,12 @@ export function QuestingOverview() {
                     ))}
                     <li>{QUESTING_CLAIMING_PHASE1_NOTE}</li>
                     <li>
-                      {QUESTING_COPY_TRUST_ID_BADGE} <QuestingPlannedBadge />
+                      {QUESTING_COPY_TRUST_ID_BADGE}{" "}
+                      <QuestingPhaseBadge featureKey="trust-id-badge" />
                     </li>
                     <li>
-                      {QUESTING_COPY_TRUST_BACKGROUND_CHECK} <QuestingPlannedBadge />
+                      {QUESTING_COPY_TRUST_BACKGROUND_CHECK}{" "}
+                      <QuestingPhaseBadge featureKey="trust-background-check" />
                     </li>
                   </ul>
                   <p style={{ marginTop: "1.25rem" }}>{QUESTING_PLATFORM_LINE}</p>
@@ -435,7 +463,7 @@ export function QuestingOverview() {
                   aria-labelledby="phase-2-heading"
                 >
                   <h3 id="phase-2-heading">
-                    Next after launch <QuestingPlannedBadge />
+                    Next after launch <QuestingPhaseBadge phase={2} />
                   </h3>
                   <ul className="questing-overview-phase-list">
                     {QUESTING_PHASE2_FEATURES.map((item) => (
@@ -464,7 +492,7 @@ export function QuestingOverview() {
                   aria-labelledby="phase-3-heading"
                 >
                   <h3 id="phase-3-heading">
-                    Later phases <QuestingPlannedBadge />
+                    Later phases <QuestingPhaseBadge phase={3} />
                   </h3>
                   <ul className="questing-overview-phase-list">
                     {QUESTING_PHASE3_FEATURES.map((item) => (
@@ -494,16 +522,14 @@ export function QuestingOverview() {
               >
                 <div className="questing-overview-section-label">
                   <h3 id="vision-preview-heading">Long-term vision preview</h3>
-                  <QuestingPlannedBadge />
+                  <QuestingPhaseBadge blockId="vision-preview" />
                 </div>
                 <div className="questing-overview-placeholder">
                   <p>
                     A planned preview of what Questing could grow into over time will go here when it is
                     ready.
                   </p>
-                  <p>
-                    <strong>Planned.</strong> Future goals, not launch features. No working preview yet.
-                  </p>
+                  <p>Future goals, not launch features. No working preview yet.</p>
                 </div>
               </article>
 
@@ -516,11 +542,40 @@ export function QuestingOverview() {
                   <h3 id="marketplace-barter-heading" className="questing-overview-planned-lead-title">
                     Marketplace and barter
                   </h3>
-                  <QuestingPlannedBadge />
+                  <QuestingPhaseBadge blockId="marketplace-barter" />
                 </div>
                 {QUESTING_MARKETPLACE_BARTER_BODY.map((paragraph) => (
                   <p key={paragraph.slice(0, 28)}>{paragraph}</p>
                 ))}
+              </article>
+
+              <article
+                className="questing-overview-phase-block questing-overview-panel"
+                id="picking-right-worker"
+                aria-labelledby="picking-right-worker-heading"
+              >
+                <div className="questing-overview-section-label">
+                  <h3 id="picking-right-worker-heading">Picking the right worker</h3>
+                  <QuestingPhaseBadge blockId="picking-right-worker" />
+                </div>
+                {QUESTING_BEYOND_PICKING_WORKER.map((paragraph) => (
+                  <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+                ))}
+              </article>
+
+              <article
+                className="questing-overview-phase-block questing-overview-panel"
+                id="profile-work-graph"
+                aria-labelledby="profile-work-graph-heading"
+              >
+                <div className="questing-overview-section-label">
+                  <h3 id="profile-work-graph-heading">Profile work graph</h3>
+                  <QuestingPhaseBadge blockId="profile-work-graph" />
+                </div>
+                {QUESTING_BEYOND_WORK_GRAPH.map((paragraph) => (
+                  <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+                ))}
+                <QuestingWorkGraphConcept />
               </article>
 
               <article
@@ -530,7 +585,7 @@ export function QuestingOverview() {
               >
                 <div className="questing-overview-section-label">
                   <h3 id="social-heading">Social</h3>
-                  <QuestingPlannedBadge />
+                  <QuestingPhaseBadge blockId="social-planned" />
                 </div>
                 <p>
                   A local social side with human-made content only, no ads, and no short-form video feed
@@ -546,7 +601,7 @@ export function QuestingOverview() {
               >
                 <div className="questing-overview-section-label">
                   <h3 id="discovery-heading">Discovery feed</h3>
-                  <QuestingPlannedBadge />
+                  <QuestingPhaseBadge blockId="discovery-planned" />
                 </div>
                 <p>Two sides: &ldquo;Jobs for you&rdquo; and &ldquo;Workers for you&rdquo;.</p>
                 <p>
@@ -561,7 +616,10 @@ export function QuestingOverview() {
                 id="jobs-heat-map"
                 aria-labelledby="heat-map-heading"
               >
-                <h3 id="heat-map-heading">{QUESTING_HEAT_MAP_LABEL}</h3>
+                <div className="questing-overview-section-label">
+                  <h3 id="heat-map-heading">{QUESTING_HEAT_MAP_LABEL}</h3>
+                  <QuestingPhaseBadge blockId="jobs-heat-map" />
+                </div>
                 <blockquote className="questing-overview-blockquote">
                   <p>{QUESTING_HEAT_MAP_QUOTE}</p>
                   <footer>— Skyy</footer>
@@ -575,7 +633,10 @@ export function QuestingOverview() {
                 id="long-term-dream"
                 aria-labelledby="long-term-dream-heading"
               >
-                <h3 id="long-term-dream-heading">{QUESTING_LONG_TERM_DREAM_LABEL}</h3>
+                <div className="questing-overview-section-label">
+                  <h3 id="long-term-dream-heading">{QUESTING_LONG_TERM_DREAM_LABEL}</h3>
+                  <QuestingPhaseBadge blockId="long-term-dream" />
+                </div>
                 <blockquote className="questing-overview-blockquote" aria-labelledby="long-term-dream-heading">
                   {QUESTING_LONG_TERM_DREAM_QUOTE.map((paragraph) => (
                     <p key={paragraph.slice(0, 24)}>{paragraph}</p>
