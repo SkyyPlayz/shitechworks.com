@@ -4,8 +4,8 @@ export type ConsentChoice = "accepted" | "rejected";
 /** window CustomEvent that reopens the consent banner ("Cookie settings"). */
 export const CONSENT_OPEN_EVENT = "site-consent:open";
 
-// TODO: set NEXT_PUBLIC_CF_BEACON_TOKEN at build time (Cloudflare Web Analytics site token). Empty = no analytics.
-export const CF_BEACON_TOKEN = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN ?? "";
+export const CF_BEACON_TOKEN =
+  process.env.NEXT_PUBLIC_CF_BEACON_TOKEN || "b4195f80523748aba021c5ea280919e0";
 export const CF_BEACON_SRC = "https://static.cloudflareinsights.com/beacon.min.js";
 
 const BEACON_ID = "cf-web-analytics-beacon";

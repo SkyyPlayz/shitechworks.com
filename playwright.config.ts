@@ -1,4 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
+import { CF_BEACON_TOKEN } from "./lib/consent";
+
+if (!process.env.NEXT_PUBLIC_CF_BEACON_TOKEN && CF_BEACON_TOKEN) {
+  process.env.NEXT_PUBLIC_CF_BEACON_TOKEN = CF_BEACON_TOKEN;
+}
 
 const PORT = 4173;
 const baseURL = `http://127.0.0.1:${PORT}`;

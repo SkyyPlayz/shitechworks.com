@@ -4,31 +4,13 @@ import Link from "next/link";
 import { Nav } from "./Nav";
 import {
   MYTHOS_ROUTE,
+  QUESTING_MISSION_LINE,
   QUESTING_ROUTE,
+  QUESTING_WAITLIST_CTA_LABEL,
+  QUESTING_WAITLIST_MAILTO,
   formatMythosLaunch,
   formatMythosPrice,
 } from "@/lib/site";
-
-const PRODUCTS = [
-  {
-    title: "Mythos Writer",
-    copy: "Local-first fiction studio for Windows. One writing partner on your keys — or none.",
-    href: MYTHOS_ROUTE,
-    image: "/atlas/forest.webp",
-    tint: "var(--atlas-tint-mythos)",
-    badge: () => formatMythosLaunch(),
-    meta: () => formatMythosPrice(),
-  },
-  {
-    title: "Questing",
-    copy: "Same-day work, starting in Lincoln County, WY.",
-    href: QUESTING_ROUTE,
-    image: "/atlas/cave.webp",
-    tint: "var(--atlas-tint-questing)",
-    badge: () => "Coming later",
-    meta: () => null,
-  },
-] as const;
 
 export function AtlasHome() {
   return (
@@ -38,7 +20,7 @@ export function AtlasHome() {
         <header className="atlas-page-hero atlas-page-hero-compact">
           <div className="atlas-page-hero-media" aria-hidden="true">
             <Image
-              src="/atlas/cliff.webp"
+              src="/atlas/cave.webp"
               alt=""
               fill
               priority
@@ -48,50 +30,62 @@ export function AtlasHome() {
             <div className="atlas-scrim" />
           </div>
           <div className="atlas-page-hero-inner">
-            <h1 className="atlas-page-title" style={{ textWrap: "balance" }}>
-              <span translate="no">Sky High Infinite Techwork</span>
-            </h1>
-            <p className="atlas-page-lede" style={{ textWrap: "pretty" }}>
-              Two products in progress: Mythos Writer and Questing.
+            <p className="atlas-kicker">
+              <span className="atlas-soon">In planning</span>
             </p>
+            <h1 className="atlas-page-title" style={{ textWrap: "balance" }}>
+              <span translate="no">Questing</span>
+            </h1>
+            <p className="atlas-mission atlas-page-lede" style={{ textWrap: "balance" }}>
+              &ldquo;{QUESTING_MISSION_LINE}&rdquo;
+            </p>
+            <p className="atlas-page-lede" style={{ textWrap: "pretty" }}>
+              A local jobs app for workers, homeowners, and local businesses.
+            </p>
+            <div className="atlas-page-actions atlas-page-actions-start">
+              <Link href={QUESTING_ROUTE} className="atlas-btn">
+                Questing overview
+              </Link>
+              <a className="atlas-btn atlas-btn-soft" href={QUESTING_WAITLIST_MAILTO}>
+                {QUESTING_WAITLIST_CTA_LABEL}
+              </a>
+            </div>
           </div>
         </header>
 
-        <section className="atlas-strip" aria-labelledby="products-heading">
+        <section className="atlas-strip" aria-labelledby="mythos-spot-heading">
           <div className="atlas-section-inner">
-            <h2 id="products-heading" className="atlas-section-title" style={{ textWrap: "balance" }}>
-              Products
+            <h2 id="mythos-spot-heading" className="atlas-section-title" style={{ textWrap: "balance" }}>
+              Also in progress
             </h2>
-            <ul className="atlas-grid atlas-grid-products">
-              {PRODUCTS.map((product) => (
-                <li key={product.title}>
-                  <Link
-                    href={product.href}
-                    className="atlas-dest"
-                    style={{ "--atlas-tint": product.tint } as CSSProperties}
-                  >
-                    <span className="atlas-dest-img">
-                      <Image
-                        src={product.image}
-                        alt=""
-                        fill
-                        sizes="(min-width: 900px) 50vw, 100vw"
-                        className="atlas-cover"
-                      />
+            <ul className="atlas-grid atlas-grid-products" style={{ maxWidth: "28rem" }}>
+              <li>
+                <Link
+                  href={MYTHOS_ROUTE}
+                  className="atlas-dest"
+                  style={{ "--atlas-tint": "var(--atlas-tint-mythos)" } as CSSProperties}
+                >
+                  <span className="atlas-dest-img">
+                    <Image
+                      src="/atlas/forest.webp"
+                      alt=""
+                      fill
+                      sizes="(min-width: 900px) 28rem, 100vw"
+                      className="atlas-cover"
+                    />
+                  </span>
+                  <span className="atlas-dest-body">
+                    <span className="atlas-dest-meta">
+                      <span className="atlas-soon">{formatMythosLaunch()}</span>
+                      <span className="atlas-dest-price">{formatMythosPrice()}</span>
                     </span>
-                    <span className="atlas-dest-body">
-                      <span className="atlas-dest-meta">
-                        <span className="atlas-soon">{product.badge()}</span>
-                        {product.meta() ? (
-                          <span className="atlas-dest-price">{product.meta()}</span>
-                        ) : null}
-                      </span>
-                      <h3 translate="no">{product.title}</h3>
-                      <p>{product.copy}</p>
-                    </span>
-                  </Link>
-                </li>
-              ))}
+                    <h3 translate="no">Mythos Writer</h3>
+                    <p>
+                      Local-first fiction studio for Windows. One writing partner on your keys — or none.
+                    </p>
+                  </span>
+                </Link>
+              </li>
             </ul>
           </div>
         </section>

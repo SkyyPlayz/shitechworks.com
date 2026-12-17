@@ -5,6 +5,7 @@ import { SkipLink } from "@/components/SkipLink";
 import { ConsentBanner } from "@/components/ConsentBanner";
 import "./globals.css";
 import "./atlas.css";
+import "./questing-overview.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-ui-next", display: "swap" });
 const lora = Lora({
