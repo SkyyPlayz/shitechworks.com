@@ -134,6 +134,7 @@ test.describe("Questing overview", () => {
     );
     const phase1Frame = page.frameLocator("#app-preview iframe");
     await expect(phase1Frame.getByText(/Error unpacking/i)).toHaveCount(0);
+    await expect(phase1Frame.locator("#__bundler_err")).toHaveCount(0);
     await expect(phase1Frame.getByText("Good morning, Rowan")).toBeVisible({ timeout: 90_000 });
     const phase1UsesReact = await phase1Frame
       .locator("html")
@@ -156,6 +157,7 @@ test.describe("Questing overview", () => {
 
     const endGoalFrame = page.frameLocator("#vision-preview iframe");
     await expect(endGoalFrame.getByText(/Error unpacking/i)).toHaveCount(0);
+    await expect(endGoalFrame.locator("#__bundler_err")).toHaveCount(0);
     await expect(endGoalFrame.getByText("Good morning, Rowan")).toBeVisible({ timeout: 90_000 });
     const endGoalUsesReact = await endGoalFrame
       .locator("html")

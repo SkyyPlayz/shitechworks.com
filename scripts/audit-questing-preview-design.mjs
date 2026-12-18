@@ -12,11 +12,11 @@ const questingOps =
 const FILES = [
   {
     label: "Phase 1 (App.dc.html)",
-    path: "phase-1-design/artifact/App.dc.html",
+    path: "03-frontend/phase-1-design/artifact/App.dc.html",
   },
   {
     label: "End goal (Job Quests.dc.html)",
-    path: "end-goal-design/artifact/Job Quests.dc.html",
+    path: "03-frontend/end-goal-design/artifact/Job Quests.dc.html",
   },
 ];
 

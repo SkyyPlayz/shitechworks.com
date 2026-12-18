@@ -2,6 +2,10 @@
  * Refresh public/questing/previews/*.html template bodies from Questing-Ops .dc.html sources.
  * Preserves each file's existing bundler shell (manifest, unpack script, support uuid).
  *
+ * Sources (Questing-Ops main, post PR #139):
+ *   03-frontend/phase-1-design/artifact/App.dc.html
+ *   03-frontend/end-goal-design/artifact/Job Quests.dc.html
+ *
  * Usage (after cloning Questing-Ops):
  *   node scripts/import-questing-dc-previews.mjs [path-to-Questing-Ops]
  */
@@ -11,6 +15,9 @@ import { fileURLToPath } from "node:url";
 const shitechRoot = fileURLToPath(new URL("../", import.meta.url));
 const defaultQuestingOps = fileURLToPath(new URL("../../Questing-Ops/", import.meta.url));
 const questingOps = process.argv[2] ?? defaultQuestingOps;
+
+const PHASE1_DC = "03-frontend/phase-1-design/artifact/App.dc.html";
+const END_GOAL_DC = "03-frontend/end-goal-design/artifact/Job Quests.dc.html";
 
 const PHASE1_SUPPORT_ID = "e2d3c369-b702-4c08-924b-3343786febc3";
 const HZ_META =
@@ -73,7 +80,19 @@ function buildPhase1Inner(appHtml) {
     );
   }
   out = out.replace(/<html lang="en">\s*\n<head>/i, '<html lang="en"><head>');
+  out = neutralizePremountDomEventHandlers(out);
   return out;
+}
+
+/**
+ * Bundler previews DOMParser-insert the template before dc-runtime compiles x-dc.
+ * A data: URI <img onLoad="{{ mapReady }}"> fires a native onload with mustache
+ * stripped to a bare identifier, causing ReferenceError. The design also calls
+ * mapInit via mapFind() timers; drop the attribute so React never needs premount.
+ * (dc-runtime maps onload→onLoad when the attribute is present at compile time.)
+ */
+function neutralizePremountDomEventHandlers(html) {
+  return html.replace(/\s+onLoad="\{\{\s*mapReady\s*\}\}"/gi, "");
 }
 
 function buildEndGoalInner(oldInner, jobHtml) {
@@ -94,7 +113,7 @@ const phase1Path = `${shitechRoot}/public/questing/previews/phase1.html`;
 const endGoalPath = `${shitechRoot}/public/questing/previews/end-goal.html`;
 
 let phase1Html = readFileSync(phase1Path, "utf8");
-const phase1App = readQuesting("phase-1-design/artifact/App.dc.html");
+const phase1App = readQuesting(PHASE1_DC);
 phase1Html = replaceScriptJson(
   phase1Html,
   "template",
@@ -104,7 +123,7 @@ writeFileSync(phase1Path, phase1Html);
 console.log("updated phase1.html");
 
 let endGoalHtml = readFileSync(endGoalPath, "utf8");
-const jobHtml = readQuesting("end-goal-design/artifact/Job Quests.dc.html");
+const jobHtml = readQuesting(END_GOAL_DC);
 const oldTemplate = parseScriptJson(endGoalHtml, "template").value;
 endGoalHtml = replaceScriptJson(
   endGoalHtml,
