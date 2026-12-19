@@ -4,7 +4,6 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { gunzipSync, gzipSync } from "node:zlib";
-import { patchPhase1MapPinchZoom } from "./questing-phase1-preview-patches.mjs";
 
 const publicRoot = new URL("../public/", import.meta.url);
 const VENDOR_PREFIX = "/questing/previews/vendor";
@@ -91,32 +90,6 @@ const REPLACEMENTS = [
 const MANIFEST_RE = /<script type="__bundler\/manifest">\s*(\{[\s\S]*?\})\s*<\/script>/;
 const EXT_RESOURCES_RE =
   /<script type="__bundler\/ext_resources">\s*(\[[\s\S]*?\])\s*<\/script>/;
-function parseBundlerScriptJson(html, type) {
-  const open = `<script type="__bundler/${type}">`;
-  const start = html.indexOf(open);
-  if (start < 0) throw new Error(`Missing __bundler/${type} in preview html`);
-  const bodyStart = start + open.length;
-  const end = html.indexOf("</script>", bodyStart);
-  return {
-    html,
-    bodyStart,
-    end,
-    value: JSON.parse(html.slice(bodyStart, end).trim()),
-  };
-}
-
-function serializeBundlerTemplateJson(html) {
-  return JSON.stringify(html).replace(/<\/script/gi, "<" + String.raw`\u002F` + "script");
-}
-
-function replaceBundlerScriptJson(html, type, value) {
-  const parsed = parseBundlerScriptJson(html, type);
-  const serialized =
-    type === "template" && typeof value === "string"
-      ? serializeBundlerTemplateJson(value)
-      : JSON.stringify(value);
-  return html.slice(0, parsed.bodyStart) + `\n${serialized}\n  ` + html.slice(parsed.end);
-}
 
 const GOOGLE_FONT_LINK_RE =
   /<link[^>]+href=(?:\\"|")https:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]+>/g;
@@ -184,19 +157,8 @@ function patchExtResources(entries) {
   });
 }
 
-function patchPhase1TemplateInHtml(html) {
-  const parsed = parseBundlerScriptJson(html, "template");
-  if (typeof parsed.value !== "string" || !parsed.value.includes("data-qmap")) return html;
-  const patched = patchPhase1MapPinchZoom(parsed.value);
-  if (patched === parsed.value) return html;
-  return replaceBundlerScriptJson(html, "template", patched);
-}
-
-function patchFile(path, { patchPhase1Template = false } = {}) {
+function patchFile(path) {
   let html = readFileSync(path, "utf8");
-  if (patchPhase1Template) {
-    html = patchPhase1TemplateInHtml(html);
-  }
   html = injectHeadBootstrap(html);
   const manifestMatch = html.match(MANIFEST_RE);
   if (!manifestMatch) throw new Error(`No manifest in ${path}`);
@@ -220,8 +182,6 @@ function patchFile(path, { patchPhase1Template = false } = {}) {
 }
 
 for (const name of ["phase1.html", "end-goal.html"]) {
-  patchFile(new URL(`../public/questing/previews/${name}`, import.meta.url), {
-    patchPhase1Template: name === "phase1.html",
-  });
+  patchFile(new URL(`../public/questing/previews/${name}`, import.meta.url));
   console.log("patched", name);
 }

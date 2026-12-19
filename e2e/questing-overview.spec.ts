@@ -303,21 +303,8 @@ test.describe("Questing overview", () => {
     expect(chrome.notchDisplay).toBe("none");
   });
 
-  test("phase 1 bundled preview includes map pinch handlers", async ({ request }) => {
-    const res = await request.get(QUESTING_PREVIEW_PHASE1_PATH);
-    expect(res.ok()).toBe(true);
-    const html = await res.text();
-    const templateMatch = html.match(/<script type="__bundler\/template">\s*([\s\S]*?)\s*<\/script>/);
-    expect(templateMatch).not.toBeNull();
-    const template = JSON.parse(templateMatch![1]) as string;
-    expect(template).toMatch(/mapTouchStart = \(e\)/);
-    expect(template).toMatch(/mapTouchMove = \(e\)/);
-    expect(template).toMatch(/onTouchStart="\{\{\s*mapTouchStart\s*\}\}"/);
-  });
-
-  test("phase 1 map pinch steps discrete zoom in embed", async ({ page, browserName }, testInfo) => {
+  test("phase 1 map one-finger pan works in embed", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "mobile", "touch emulation");
-    test.skip(browserName !== "chromium", "CDP pinch simulation");
 
     await page.locator("#app-preview").getByRole("button", { name: QUESTING_PREVIEW_LOAD_BUTTON_LABEL }).click();
     const frame = page.frameLocator("#app-preview iframe");
@@ -331,33 +318,33 @@ test.describe("Questing overview", () => {
     const map = frame.locator('[data-qmap="1"]');
     await expect(map).toBeVisible({ timeout: 30_000 });
 
-    const innerSvg = map.locator("svg").first();
-    const beforeW = await innerSvg.evaluate((svg) => svg.getBoundingClientRect().width);
+    const scrollBefore = await map.evaluate((el) => ({
+      left: el.scrollLeft,
+      top: el.scrollTop,
+    }));
 
     const box = await map.boundingBox();
     expect(box).not.toBeNull();
-    const cx = box!.x + box!.width / 2;
-    const cy = box!.y + box!.height / 2;
-    const cdp = await page.context().newCDPSession(page);
-    const touchPair = (spread: number) => [
-      { x: cx - spread, y: cy },
-      { x: cx + spread, y: cy },
-    ];
-    await cdp.send("Input.dispatchTouchEvent", {
-      type: "touchStart",
-      touchPoints: touchPair(48),
-    });
-    await cdp.send("Input.dispatchTouchEvent", {
-      type: "touchMove",
-      touchPoints: touchPair(140),
-    });
-    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    const startX = box!.x + box!.width * 0.55;
+    const startY = box!.y + box!.height * 0.45;
+    const endX = startX - 140;
+    const endY = startY - 60;
+    await page.mouse.move(startX, startY);
+    await page.mouse.down();
+    await page.mouse.move(endX, endY, { steps: 12 });
+    await page.mouse.up();
 
     await expect
-      .poll(async () => innerSvg.evaluate((svg) => svg.getBoundingClientRect().width), {
-        timeout: 8_000,
-      })
-      .toBeGreaterThan(beforeW + 8);
+      .poll(
+        async () =>
+          map.evaluate((el, before) => {
+            const dx = Math.abs(el.scrollLeft - before.left);
+            const dy = Math.abs(el.scrollTop - before.top);
+            return dx + dy;
+          }, scrollBefore),
+        { timeout: 5_000 },
+      )
+      .toBeGreaterThan(8);
   });
 
   test("consent banner unchanged", async ({ page, context }) => {
