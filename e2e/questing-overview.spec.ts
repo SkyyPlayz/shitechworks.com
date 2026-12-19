@@ -266,7 +266,7 @@ test.describe("Questing overview", () => {
     await expect(page.getByRole("link", { name: "Update log" })).toHaveCount(0);
   });
 
-  test("questing preview phone frame on desktop only", async ({ page }, testInfo) => {
+  test("questing preview phone frame is visible inline on desktop", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop", "desktop viewport");
 
     const shell = page.locator("#app-preview .questing-preview-device");
@@ -285,22 +285,37 @@ test.describe("Questing overview", () => {
     expect(chrome.notchContent).not.toBe("none");
   });
 
-  test("questing preview stays full-width on narrow viewports", async ({ page }, testInfo) => {
+  test("questing preview phone frame is visible inline on phone viewport", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "mobile", "mobile viewport");
 
-    const shell = page.locator("#app-preview .questing-preview-device");
-    await expect(shell).toBeVisible();
-    const chrome = await shell.evaluate((el) => {
-      const style = getComputedStyle(el);
-      const before = getComputedStyle(el, "::before");
-      return {
-        paddingLeft: style.paddingLeft,
-        backgroundColor: style.backgroundColor,
-        notchDisplay: before.display,
-      };
-    });
-    expect(chrome.paddingLeft).toBe("0px");
-    expect(chrome.notchDisplay).toBe("none");
+    for (const id of ["#app-preview", "#vision-preview"]) {
+      const shell = page.locator(`${id} .questing-preview-device`);
+      await expect(shell).toBeVisible();
+      const chrome = await shell.evaluate((el) => {
+        const style = getComputedStyle(el);
+        const before = getComputedStyle(el, "::before");
+        return {
+          borderRadius: style.borderRadius,
+          backgroundImage: style.backgroundImage,
+          notchContent: before.content,
+          width: parseFloat(style.width),
+          paddingLeft: parseFloat(style.paddingLeft),
+        };
+      });
+      expect(chrome.borderRadius).not.toBe("0px");
+      expect(chrome.backgroundImage).not.toBe("none");
+      expect(chrome.notchContent).not.toBe("none");
+      expect(chrome.paddingLeft).toBeGreaterThan(0);
+      const viewport = page.viewportSize();
+      expect(viewport).not.toBeNull();
+      expect(chrome.width).toBeLessThanOrEqual(viewport!.width + 1);
+    }
+  });
+
+  test("questing full screen preview has no site phone frame", async ({ page }) => {
+    await page.goto(QUESTING_PREVIEW_PHASE1_PATH);
+    await expect(page.locator(".questing-preview-device")).toHaveCount(0);
+    await expect(page.locator(".questing-overview-body")).toHaveCount(0);
   });
 
   test("phase 1 map one-finger pan works in embed", async ({ page }, testInfo) => {
