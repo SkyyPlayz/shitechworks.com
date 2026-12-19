@@ -42,7 +42,8 @@ export function QuestingPreviewEmbed({
 
   return (
     <div className="questing-preview-embed">
-      <div className="questing-preview-frame">
+      <div className="questing-preview-device">
+        <div className="questing-preview-frame">
         {!loaded ? (
           <div
             className="questing-preview-placeholder"
@@ -69,6 +70,7 @@ export function QuestingPreviewEmbed({
             tabIndex={0}
           />
         )}
+        </div>
       </div>
       {loaded ? (
         <p className="questing-preview-embed-footer">

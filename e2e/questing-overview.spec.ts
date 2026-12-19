@@ -266,6 +266,102 @@ test.describe("Questing overview", () => {
     await expect(page.getByRole("link", { name: "Update log" })).toHaveCount(0);
   });
 
+  test("questing preview phone frame is visible inline on desktop", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "desktop viewport");
+
+    const shell = page.locator("#app-preview .questing-preview-device");
+    await expect(shell).toBeVisible();
+    const chrome = await shell.evaluate((el) => {
+      const style = getComputedStyle(el);
+      const before = getComputedStyle(el, "::before");
+      return {
+        borderRadius: style.borderRadius,
+        backgroundImage: style.backgroundImage,
+        notchContent: before.content,
+      };
+    });
+    expect(parseFloat(chrome.borderRadius)).toBeGreaterThan(20);
+    expect(chrome.backgroundImage).not.toBe("none");
+    expect(chrome.notchContent).not.toBe("none");
+  });
+
+  test("questing preview phone frame is visible inline on phone viewport", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "mobile", "mobile viewport");
+
+    for (const id of ["#app-preview", "#vision-preview"]) {
+      const shell = page.locator(`${id} .questing-preview-device`);
+      await expect(shell).toBeVisible();
+      const chrome = await shell.evaluate((el) => {
+        const style = getComputedStyle(el);
+        const before = getComputedStyle(el, "::before");
+        return {
+          borderRadius: style.borderRadius,
+          backgroundImage: style.backgroundImage,
+          notchContent: before.content,
+          width: parseFloat(style.width),
+          paddingLeft: parseFloat(style.paddingLeft),
+        };
+      });
+      expect(chrome.borderRadius).not.toBe("0px");
+      expect(chrome.backgroundImage).not.toBe("none");
+      expect(chrome.notchContent).not.toBe("none");
+      expect(chrome.paddingLeft).toBeGreaterThan(0);
+      const viewport = page.viewportSize();
+      expect(viewport).not.toBeNull();
+      expect(chrome.width).toBeLessThanOrEqual(viewport!.width + 1);
+    }
+  });
+
+  test("questing full screen preview has no site phone frame", async ({ page }) => {
+    await page.goto(QUESTING_PREVIEW_PHASE1_PATH);
+    await expect(page.locator(".questing-preview-device")).toHaveCount(0);
+    await expect(page.locator(".questing-overview-body")).toHaveCount(0);
+  });
+
+  test("phase 1 map one-finger pan works in embed", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "mobile", "touch emulation");
+
+    await page.locator("#app-preview").getByRole("button", { name: QUESTING_PREVIEW_LOAD_BUTTON_LABEL }).click();
+    const frame = page.frameLocator("#app-preview iframe");
+    await expect(frame.getByText("Good morning, Rowan")).toBeVisible({ timeout: 90_000 });
+
+    const mapTab = frame.getByRole("button", { name: /^Map$/ });
+    if (await mapTab.isVisible().catch(() => false)) {
+      await mapTab.click();
+    }
+
+    const map = frame.locator('[data-qmap="1"]');
+    await expect(map).toBeVisible({ timeout: 30_000 });
+
+    const scrollBefore = await map.evaluate((el) => ({
+      left: el.scrollLeft,
+      top: el.scrollTop,
+    }));
+
+    const box = await map.boundingBox();
+    expect(box).not.toBeNull();
+    const startX = box!.x + box!.width * 0.55;
+    const startY = box!.y + box!.height * 0.45;
+    const endX = startX - 140;
+    const endY = startY - 60;
+    await page.mouse.move(startX, startY);
+    await page.mouse.down();
+    await page.mouse.move(endX, endY, { steps: 12 });
+    await page.mouse.up();
+
+    await expect
+      .poll(
+        async () =>
+          map.evaluate((el, before) => {
+            const dx = Math.abs(el.scrollLeft - before.left);
+            const dy = Math.abs(el.scrollTop - before.top);
+            return dx + dy;
+          }, scrollBefore),
+        { timeout: 5_000 },
+      )
+      .toBeGreaterThan(8);
+  });
+
   test("consent banner unchanged", async ({ page, context }) => {
     await context.clearCookies();
     await page.goto("/questing/");
