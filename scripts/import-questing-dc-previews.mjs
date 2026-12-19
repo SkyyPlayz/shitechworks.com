@@ -11,6 +11,10 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import {
+  neutralizePremountDomEventHandlers,
+  patchPhase1MapPinchZoom,
+} from "./questing-phase1-preview-patches.mjs";
 
 const shitechRoot = fileURLToPath(new URL("../", import.meta.url));
 const defaultQuestingOps = fileURLToPath(new URL("../../Questing-Ops/", import.meta.url));
@@ -81,18 +85,8 @@ function buildPhase1Inner(appHtml) {
   }
   out = out.replace(/<html lang="en">\s*\n<head>/i, '<html lang="en"><head>');
   out = neutralizePremountDomEventHandlers(out);
+  out = patchPhase1MapPinchZoom(out);
   return out;
-}
-
-/**
- * Bundler previews DOMParser-insert the template before dc-runtime compiles x-dc.
- * A data: URI <img onLoad="{{ mapReady }}"> fires a native onload with mustache
- * stripped to a bare identifier, causing ReferenceError. The design also calls
- * mapInit via mapFind() timers; drop the attribute so React never needs premount.
- * (dc-runtime maps onload→onLoad when the attribute is present at compile time.)
- */
-function neutralizePremountDomEventHandlers(html) {
-  return html.replace(/\s+onLoad="\{\{\s*mapReady\s*\}\}"/gi, "");
 }
 
 function buildEndGoalInner(oldInner, jobHtml) {

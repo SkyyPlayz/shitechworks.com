@@ -266,6 +266,100 @@ test.describe("Questing overview", () => {
     await expect(page.getByRole("link", { name: "Update log" })).toHaveCount(0);
   });
 
+  test("questing preview phone frame on desktop only", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "desktop viewport");
+
+    const shell = page.locator("#app-preview .questing-preview-device");
+    await expect(shell).toBeVisible();
+    const chrome = await shell.evaluate((el) => {
+      const style = getComputedStyle(el);
+      const before = getComputedStyle(el, "::before");
+      return {
+        borderRadius: style.borderRadius,
+        backgroundImage: style.backgroundImage,
+        notchContent: before.content,
+      };
+    });
+    expect(parseFloat(chrome.borderRadius)).toBeGreaterThan(20);
+    expect(chrome.backgroundImage).not.toBe("none");
+    expect(chrome.notchContent).not.toBe("none");
+  });
+
+  test("questing preview stays full-width on narrow viewports", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "mobile", "mobile viewport");
+
+    const shell = page.locator("#app-preview .questing-preview-device");
+    await expect(shell).toBeVisible();
+    const chrome = await shell.evaluate((el) => {
+      const style = getComputedStyle(el);
+      const before = getComputedStyle(el, "::before");
+      return {
+        paddingLeft: style.paddingLeft,
+        backgroundColor: style.backgroundColor,
+        notchDisplay: before.display,
+      };
+    });
+    expect(chrome.paddingLeft).toBe("0px");
+    expect(chrome.notchDisplay).toBe("none");
+  });
+
+  test("phase 1 bundled preview includes map pinch handlers", async ({ request }) => {
+    const res = await request.get(QUESTING_PREVIEW_PHASE1_PATH);
+    expect(res.ok()).toBe(true);
+    const html = await res.text();
+    const templateMatch = html.match(/<script type="__bundler\/template">\s*([\s\S]*?)\s*<\/script>/);
+    expect(templateMatch).not.toBeNull();
+    const template = JSON.parse(templateMatch![1]) as string;
+    expect(template).toMatch(/mapTouchStart = \(e\)/);
+    expect(template).toMatch(/mapTouchMove = \(e\)/);
+    expect(template).toMatch(/onTouchStart="\{\{\s*mapTouchStart\s*\}\}"/);
+  });
+
+  test("phase 1 map pinch steps discrete zoom in embed", async ({ page, browserName }, testInfo) => {
+    test.skip(testInfo.project.name !== "mobile", "touch emulation");
+    test.skip(browserName !== "chromium", "CDP pinch simulation");
+
+    await page.locator("#app-preview").getByRole("button", { name: QUESTING_PREVIEW_LOAD_BUTTON_LABEL }).click();
+    const frame = page.frameLocator("#app-preview iframe");
+    await expect(frame.getByText("Good morning, Rowan")).toBeVisible({ timeout: 90_000 });
+
+    const mapTab = frame.getByRole("button", { name: /^Map$/ });
+    if (await mapTab.isVisible().catch(() => false)) {
+      await mapTab.click();
+    }
+
+    const map = frame.locator('[data-qmap="1"]');
+    await expect(map).toBeVisible({ timeout: 30_000 });
+
+    const innerSvg = map.locator("svg").first();
+    const beforeW = await innerSvg.evaluate((svg) => svg.getBoundingClientRect().width);
+
+    const box = await map.boundingBox();
+    expect(box).not.toBeNull();
+    const cx = box!.x + box!.width / 2;
+    const cy = box!.y + box!.height / 2;
+    const cdp = await page.context().newCDPSession(page);
+    const touchPair = (spread: number) => [
+      { x: cx - spread, y: cy },
+      { x: cx + spread, y: cy },
+    ];
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: touchPair(48),
+    });
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchMove",
+      touchPoints: touchPair(140),
+    });
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+
+    await expect
+      .poll(async () => innerSvg.evaluate((svg) => svg.getBoundingClientRect().width), {
+        timeout: 8_000,
+      })
+      .toBeGreaterThan(beforeW + 8);
+  });
+
   test("consent banner unchanged", async ({ page, context }) => {
     await context.clearCookies();
     await page.goto("/questing/");
