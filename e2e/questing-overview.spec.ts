@@ -318,6 +318,83 @@ test.describe("Questing overview", () => {
     await expect(page.locator(".questing-overview-body")).toHaveCount(0);
   });
 
+  test("phase 1 map pinch zoom steps mapZ in embed", async ({ page, browserName }, testInfo) => {
+    test.skip(testInfo.project.name !== "mobile", "touch emulation");
+    test.skip(browserName !== "chromium", "CDP pinch simulation");
+
+    await page.locator("#app-preview").getByRole("button", { name: QUESTING_PREVIEW_LOAD_BUTTON_LABEL }).click();
+    const frame = page.frameLocator("#app-preview iframe");
+    await expect(frame.getByText("Good morning, Rowan")).toBeVisible({ timeout: 90_000 });
+
+    const mapTab = frame.getByRole("button", { name: /^Map$/ });
+    if (await mapTab.isVisible().catch(() => false)) {
+      await mapTab.click();
+    }
+
+    const map = frame.locator('[data-qmap="1"]');
+    await expect(map).toBeVisible({ timeout: 30_000 });
+
+    const innerSvg = map.locator("svg").first();
+    const beforeW = await innerSvg.evaluate((svg) => svg.getBoundingClientRect().width);
+
+    const box = await map.boundingBox();
+    expect(box).not.toBeNull();
+    const cx = box!.x + box!.width / 2;
+    const cy = box!.y + box!.height / 2;
+    const cdp = await page.context().newCDPSession(page);
+    const touchPair = (spread: number) => [
+      { x: cx - spread, y: cy },
+      { x: cx + spread, y: cy },
+    ];
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: touchPair(48),
+    });
+    await cdp.send("Input.dispatchTouchEvent", {
+      type: "touchMove",
+      touchPoints: touchPair(140),
+    });
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+
+    await expect
+      .poll(async () => innerSvg.evaluate((svg) => svg.getBoundingClientRect().width), {
+        timeout: 8_000,
+      })
+      .toBeGreaterThan(beforeW + 8);
+  });
+
+  test("phase 1 filters offline maps download in embed", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "mobile", "phone viewport");
+
+    await page.locator("#app-preview").getByRole("button", { name: QUESTING_PREVIEW_LOAD_BUTTON_LABEL }).click();
+    const frame = page.frameLocator("#app-preview iframe");
+    await expect(frame.getByText("Good morning, Rowan")).toBeVisible({ timeout: 90_000 });
+
+    const mapTab = frame.getByRole("button", { name: /^Map$/ });
+    if (await mapTab.isVisible().catch(() => false)) {
+      await mapTab.click();
+    }
+
+    await frame.getByRole("button", { name: /^Filters/ }).click();
+    await expect(frame.getByRole("dialog", { name: "Filters" })).toBeVisible();
+    await expect(frame.getByText("Offline maps", { exact: true })).toBeVisible();
+    await frame
+      .getByRole("button", { name: "Download this area for offline use" })
+      .click();
+    await expect(frame.getByRole("dialog", { name: "Download this area" })).toBeVisible();
+  });
+
+  test("phase 1 preview loads on wide desktop viewport", async ({ page, browserName }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "desktop");
+    test.skip(browserName !== "chromium");
+    await page.setViewportSize({ width: 1440, height: 900 });
+
+    await page.locator("#app-preview").getByRole("button", { name: QUESTING_PREVIEW_LOAD_BUTTON_LABEL }).click();
+    const frame = page.frameLocator("#app-preview iframe");
+    await expect(frame.getByText("Good morning, Rowan")).toBeVisible({ timeout: 90_000 });
+    await expect(page.locator("#app-preview .questing-preview-device")).toBeVisible();
+  });
+
   test("phase 1 map one-finger pan works in embed", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "mobile", "touch emulation");
 
