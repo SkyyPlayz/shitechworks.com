@@ -2,7 +2,7 @@
  * Refresh public/questing/previews/*.html template bodies from Questing-Ops .dc.html sources.
  * Preserves each file's existing bundler shell (manifest, unpack script, support uuid).
  *
- * Sources (Questing-Ops main @ 3e9cbe1, artifact versions 1798053953-ce77 / 1798055068-211d):
+ * Sources (Questing-Ops main @ 6353be4 incl. #182, artifact versions per SYNC.json):
  *   03-frontend/phase-1-design/artifact/App.dc.html + images/
  *   03-frontend/end-goal-design/artifact/Job Quests.dc.html + images/
  *
