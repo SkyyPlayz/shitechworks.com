@@ -85,6 +85,8 @@ const REPLACEMENTS = [
     "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
     `${VENDOR_PREFIX}/leaflet/images/marker-shadow.png`,
   ],
+  [`./leaflet.css`, `${VENDOR_PREFIX}/leaflet/leaflet.css`],
+  [`./leaflet.js`, `${VENDOR_PREFIX}/leaflet/leaflet.js`],
 ];
 
 const MANIFEST_RE = /<script type="__bundler\/manifest">\s*(\{[\s\S]*?\})\s*<\/script>/;
@@ -93,9 +95,16 @@ const EXT_RESOURCES_RE =
 
 const GOOGLE_FONT_LINK_RE =
   /<link[^>]+href=(?:\\"|")https:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]+>/g;
+const GOOGLE_FONT_PRECONNECT_RE =
+  /<link[^>]+rel=(?:\\"|")preconnect(?:\\"|")[^>]+href=(?:\\"|")https:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]*>/gi;
+const GOOGLE_FONT_PRECONNECT_HREF_FIRST_RE =
+  /<link[^>]+href=(?:\\"|")https:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]+rel=(?:\\"|")preconnect(?:\\"|")[^>]*>/gi;
 
 function stripGoogleFontTags(source) {
-  return source.replace(GOOGLE_FONT_LINK_RE, "");
+  return source
+    .replace(GOOGLE_FONT_LINK_RE, "")
+    .replace(GOOGLE_FONT_PRECONNECT_RE, "")
+    .replace(GOOGLE_FONT_PRECONNECT_HREF_FIRST_RE, "");
 }
 
 function patchJavascriptSource(source) {
