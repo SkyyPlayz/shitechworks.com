@@ -23,6 +23,9 @@ import {
   QUESTING_PREVIEW_WIP_LABEL,
 } from "../lib/questing-preview-embed";
 
+/** Phase 1 / end-goal home headers use local time for morning / afternoon / evening. */
+const QUESTING_PREVIEW_ROWAN_GREETING = /Good (morning|afternoon|evening), Rowan/;
+
 const DEFERRED_THIRD_PARTY_HOSTS = [
   "cdn.jsdelivr.net",
   "unpkg.com",
@@ -135,7 +138,9 @@ test.describe("Questing overview", () => {
     const phase1Frame = page.frameLocator("#app-preview iframe");
     await expect(phase1Frame.getByText(/Error unpacking/i)).toHaveCount(0);
     await expect(phase1Frame.locator("#__bundler_err")).toHaveCount(0);
-    await expect(phase1Frame.getByText("Good morning, Rowan")).toBeVisible({ timeout: 90_000 });
+    await expect(phase1Frame.getByText(QUESTING_PREVIEW_ROWAN_GREETING)).toBeVisible({
+      timeout: 90_000,
+    });
     const phase1UsesReact = await phase1Frame
       .locator("html")
       .evaluate(() => typeof window.React === "object");
@@ -158,7 +163,9 @@ test.describe("Questing overview", () => {
     const endGoalFrame = page.frameLocator("#vision-preview iframe");
     await expect(endGoalFrame.getByText(/Error unpacking/i)).toHaveCount(0);
     await expect(endGoalFrame.locator("#__bundler_err")).toHaveCount(0);
-    await expect(endGoalFrame.getByText("Good morning, Rowan")).toBeVisible({ timeout: 90_000 });
+    await expect(endGoalFrame.getByText(QUESTING_PREVIEW_ROWAN_GREETING)).toBeVisible({
+      timeout: 90_000,
+    });
     const endGoalUsesReact = await endGoalFrame
       .locator("html")
       .evaluate(() => typeof window.React === "object");
@@ -324,7 +331,7 @@ test.describe("Questing overview", () => {
 
     await page.locator("#app-preview").getByRole("button", { name: QUESTING_PREVIEW_LOAD_BUTTON_LABEL }).click();
     const frame = page.frameLocator("#app-preview iframe");
-    await expect(frame.getByText("Good morning, Rowan")).toBeVisible({ timeout: 90_000 });
+    await expect(frame.getByText(QUESTING_PREVIEW_ROWAN_GREETING)).toBeVisible({ timeout: 90_000 });
 
     const mapTab = frame.getByRole("button", { name: /^Map$/ });
     if (await mapTab.isVisible().catch(() => false)) {
@@ -368,7 +375,7 @@ test.describe("Questing overview", () => {
 
     await page.locator("#app-preview").getByRole("button", { name: QUESTING_PREVIEW_LOAD_BUTTON_LABEL }).click();
     const frame = page.frameLocator("#app-preview iframe");
-    await expect(frame.getByText("Good morning, Rowan")).toBeVisible({ timeout: 90_000 });
+    await expect(frame.getByText(QUESTING_PREVIEW_ROWAN_GREETING)).toBeVisible({ timeout: 90_000 });
 
     const mapTab = frame.getByRole("button", { name: /^Map$/ });
     if (await mapTab.isVisible().catch(() => false)) {
@@ -391,7 +398,7 @@ test.describe("Questing overview", () => {
 
     await page.locator("#app-preview").getByRole("button", { name: QUESTING_PREVIEW_LOAD_BUTTON_LABEL }).click();
     const frame = page.frameLocator("#app-preview iframe");
-    await expect(frame.getByText("Good morning, Rowan")).toBeVisible({ timeout: 90_000 });
+    await expect(frame.getByText(QUESTING_PREVIEW_ROWAN_GREETING)).toBeVisible({ timeout: 90_000 });
     await expect(page.locator("#app-preview .questing-preview-device")).toBeVisible();
   });
 
@@ -400,7 +407,7 @@ test.describe("Questing overview", () => {
 
     await page.locator("#app-preview").getByRole("button", { name: QUESTING_PREVIEW_LOAD_BUTTON_LABEL }).click();
     const frame = page.frameLocator("#app-preview iframe");
-    await expect(frame.getByText("Good morning, Rowan")).toBeVisible({ timeout: 90_000 });
+    await expect(frame.getByText(QUESTING_PREVIEW_ROWAN_GREETING)).toBeVisible({ timeout: 90_000 });
 
     const mapTab = frame.getByRole("button", { name: /^Map$/ });
     if (await mapTab.isVisible().catch(() => false)) {

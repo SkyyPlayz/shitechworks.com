@@ -2,22 +2,27 @@
  * Refresh public/questing/previews/*.html template bodies from Questing-Ops .dc.html sources.
  * Preserves each file's existing bundler shell (manifest, unpack script, support uuid).
  *
- * Sources (Questing-Ops main, post PR #139):
- *   03-frontend/phase-1-design/artifact/App.dc.html
- *   03-frontend/end-goal-design/artifact/Job Quests.dc.html
+ * Sources (Questing-Ops main @ 6353be4 incl. #182, artifact versions per SYNC.json):
+ *   03-frontend/phase-1-design/artifact/App.dc.html + images/
+ *   03-frontend/end-goal-design/artifact/Job Quests.dc.html + images/
  *
  * Usage (after cloning Questing-Ops):
  *   node scripts/import-questing-dc-previews.mjs [path-to-Questing-Ops]
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const shitechRoot = fileURLToPath(new URL("../", import.meta.url));
 const defaultQuestingOps = fileURLToPath(new URL("../../Questing-Ops/", import.meta.url));
 const questingOps = process.argv[2] ?? defaultQuestingOps;
 
-const PHASE1_DC = "03-frontend/phase-1-design/artifact/App.dc.html";
-const END_GOAL_DC = "03-frontend/end-goal-design/artifact/Job Quests.dc.html";
+const PHASE1_ARTIFACT = "03-frontend/phase-1-design/artifact";
+const END_GOAL_ARTIFACT = "03-frontend/end-goal-design/artifact";
+const PHASE1_DC = `${PHASE1_ARTIFACT}/App.dc.html`;
+const END_GOAL_DC = `${END_GOAL_ARTIFACT}/Job Quests.dc.html`;
+
+const PHASE1_IMAGES_PUBLIC = "/questing/previews/phase1/images";
+const END_GOAL_IMAGES_PUBLIC = "/questing/previews/end-goal/images";
 
 const PHASE1_SUPPORT_ID = "e2d3c369-b702-4c08-924b-3343786febc3";
 const HZ_META =
@@ -25,6 +30,26 @@ const HZ_META =
 
 function readQuesting(rel) {
   return readFileSync(`${questingOps}/${rel}`, "utf8");
+}
+
+function readSyncJson(artifactDir) {
+  return JSON.parse(readFileSync(`${questingOps}/${artifactDir}/SYNC.json`, "utf8"));
+}
+
+function syncPreviewImages(artifactDir, destDir) {
+  const src = `${questingOps}/${artifactDir}/images`;
+  mkdirSync(destDir, { recursive: true });
+  cpSync(src, destDir, { recursive: true });
+}
+
+/** Map design `/_blob/<id>` URLs to first-party preview image paths (see SYNC.json). */
+function rewriteBlobImageUrls(html, syncImages, publicBase) {
+  let out = html;
+  for (const [filename, blobPath] of Object.entries(syncImages)) {
+    const siteUrl = `${publicBase}/${filename}`;
+    out = out.split(blobPath).join(siteUrl);
+  }
+  return out;
 }
 
 function parseScriptJson(html, type) {
@@ -67,8 +92,9 @@ function replaceScriptJson(html, type, value) {
   );
 }
 
-function buildPhase1Inner(appHtml) {
-  let out = appHtml.replace(/^<!doctype html>/i, "<!DOCTYPE html>");
+function buildPhase1Inner(appHtml, syncImages) {
+  let out = rewriteBlobImageUrls(appHtml, syncImages, PHASE1_IMAGES_PUBLIC);
+  out = out.replace(/^<!doctype html>/i, "<!DOCTYPE html>");
   out = out.replace(
     "<script src=\"./support.js\"></script>",
     `<script src="${PHASE1_SUPPORT_ID}"></script>`,
@@ -112,18 +138,32 @@ function buildEndGoalInner(oldInner, jobHtml) {
 const phase1Path = `${shitechRoot}/public/questing/previews/phase1.html`;
 const endGoalPath = `${shitechRoot}/public/questing/previews/end-goal.html`;
 
+syncPreviewImages(
+  PHASE1_ARTIFACT,
+  `${shitechRoot}/public/questing/previews/phase1/images`,
+);
+syncPreviewImages(
+  END_GOAL_ARTIFACT,
+  `${shitechRoot}/public/questing/previews/end-goal/images`,
+);
+console.log("synced preview images");
+
+const phase1Sync = readSyncJson(PHASE1_ARTIFACT);
+const endGoalSync = readSyncJson(END_GOAL_ARTIFACT);
+
 let phase1Html = readFileSync(phase1Path, "utf8");
 const phase1App = readQuesting(PHASE1_DC);
 phase1Html = replaceScriptJson(
   phase1Html,
   "template",
-  buildPhase1Inner(phase1App),
+  buildPhase1Inner(phase1App, phase1Sync.images),
 );
 writeFileSync(phase1Path, phase1Html);
 console.log("updated phase1.html");
 
 let endGoalHtml = readFileSync(endGoalPath, "utf8");
-const jobHtml = readQuesting(END_GOAL_DC);
+let jobHtml = readQuesting(END_GOAL_DC);
+jobHtml = rewriteBlobImageUrls(jobHtml, endGoalSync.images, END_GOAL_IMAGES_PUBLIC);
 const oldTemplate = parseScriptJson(endGoalHtml, "template").value;
 endGoalHtml = replaceScriptJson(
   endGoalHtml,
