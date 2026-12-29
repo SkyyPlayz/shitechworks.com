@@ -4,9 +4,6 @@ export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
 /** Owner-confirmed legal person. Brand name remains Sky High Infinite Techwork. */
 export const LEGAL_BUSINESS_NAME = "SKY HIGH INFINITE TECHWORK LLC";
 
-/** Postal address is private for now. Do not invent a street address. */
-export const LEGAL_ADDRESS_PLACEHOLDER = "[ADDRESS — private]";
-
 export const LEGAL_MARKET = "United States";
 
 export const LEGAL_UPDATED = "18 September 2026";

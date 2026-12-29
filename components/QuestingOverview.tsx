@@ -184,8 +184,8 @@ export function QuestingOverview() {
                   </p>
                   <p>
                     <strong>The goal:</strong> work for just about every job type, so wherever you are and
-                    whatever you do, you can find a job and get paid the same day. In-person jobs come
-                    first, and digital jobs later.
+                    whatever you do, you can find a job. In-person jobs come first, and digital jobs
+                    later.
                   </p>
                   <p>
                     <strong>How we get there:</strong> start with the jobs that are simplest to set up, both
