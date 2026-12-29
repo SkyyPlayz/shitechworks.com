@@ -579,29 +579,6 @@
   margin-top: -5rem;
 }
 
-.atlas-page-hero-questing-promo .atlas-page-hero-media {
-  height: min(42vw, 340px);
-}
-
-.atlas-page-hero-questing-promo .atlas-page-hero-inner {
-  margin-top: -5.5rem;
-  padding-bottom: 0.75rem;
-}
-
-.atlas-page-hero-questing-promo .atlas-page-title {
-  font-size: clamp(2rem, 5.2vw, 3.05rem);
-}
-
-.atlas-page-hero-questing-promo .atlas-page-lede,
-.atlas-page-hero-questing-promo .atlas-mission {
-  font-size: 1.125rem;
-  line-height: 1.65;
-}
-
-.atlas-page-hero-questing-promo .atlas-page-actions {
-  margin-top: 1.55rem;
-}
-
 .atlas-showcase-progress {
   margin-top: 1.65rem;
   max-width: 36rem;
@@ -1082,4 +1059,39 @@
   .atlas-page-actions {
     justify-content: flex-start;
   }
+}
+
+/* Home Questing hero — must follow base .atlas-page-title / .atlas-mission rules above. */
+.atlas-page-hero.atlas-page-hero-compact.atlas-page-hero-questing-promo .atlas-page-hero-media {
+  height: 300px;
+}
+
+@media (min-width: 900px) {
+  .atlas-page-hero.atlas-page-hero-compact.atlas-page-hero-questing-promo .atlas-page-hero-media {
+    height: 340px;
+  }
+}
+
+.atlas-page-hero.atlas-page-hero-compact.atlas-page-hero-questing-promo .atlas-page-hero-inner {
+  margin-top: -5.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.atlas-page-hero.atlas-page-hero-compact.atlas-page-hero-questing-promo .atlas-page-title {
+  font-size: clamp(2.75rem, 5.35vw, 4.75rem);
+}
+
+.atlas-page-hero.atlas-page-hero-compact.atlas-page-hero-questing-promo .atlas-mission {
+  font-size: 1.3125rem;
+  line-height: 1.55;
+}
+
+.atlas-page-hero.atlas-page-hero-compact.atlas-page-hero-questing-promo
+  .atlas-page-lede:not(.atlas-mission) {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.atlas-page-hero.atlas-page-hero-compact.atlas-page-hero-questing-promo .atlas-page-actions {
+  margin-top: 1.55rem;
 }

@@ -86,7 +86,7 @@ export function QuestingOverview() {
           </p>
           <p className="questing-overview-status">
             Questing is being built now. It is not available yet.{" "}
-            <Link href="/questing/progress/">Questing so far</Link>
+            <a href="/questing/progress/">Questing so far</a>
           </p>
           <QuestingWaitlistActions consentId={WAITLIST_CONSENT_ID} />
           <WaitlistConsent

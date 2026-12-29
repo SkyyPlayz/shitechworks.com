@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import Link from "next/link";
 import { loadShowcaseProgressFromHtml } from "@/lib/load-showcase-progress";
 
 export type ShowcaseProgressSummaryProps = {
@@ -58,9 +57,9 @@ export function ShowcaseProgressSummary({
         ))}
       </ul>
       <p className="atlas-showcase-progress-link-wrap">
-        <Link href={overviewHref} className="atlas-showcase-progress-link">
+        <a href={overviewHref} className="atlas-showcase-progress-link">
           {linkLabel}
-        </Link>
+        </a>
       </p>
     </div>
   );
