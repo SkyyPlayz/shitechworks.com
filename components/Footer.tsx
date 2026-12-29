@@ -9,7 +9,6 @@ import {
   CONTACT_EMAIL,
   CONTACT_MAILTO,
   COOKIES_ROUTE,
-  LEGAL_ADDRESS_PLACEHOLDER,
   LEGAL_BUSINESS_NAME,
 } from "@/lib/legal";
 import {
@@ -39,9 +38,6 @@ export function Footer() {
             </div>
             <p className="mt-4 max-w-xs text-xs leading-[1.65] text-muted">
               Legal entity: <span className="text-heading">{LEGAL_BUSINESS_NAME}</span>
-              <br />
-              Address:{" "}
-              <code className="font-mono text-heading">{LEGAL_ADDRESS_PLACEHOLDER}</code>
               <br />
               Contact:{" "}
               <a href={CONTACT_MAILTO} className="text-heading underline-offset-4 hover:underline">

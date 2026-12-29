@@ -10,7 +10,7 @@ export const QUESTING_WAITLIST_CTA_LABEL = "Email me with updates";
 export const QUESTING_UPDATE_LOG_URL: string | null = null;
 
 /** Skyy-approved mission lines (Dec 17, 2026). */
-export const QUESTING_MISSION_LINE = "Find work anywhere. Get paid the same day." as const;
+export const QUESTING_MISSION_LINE = "Find work anywhere." as const;
 export const QUESTING_MISSION_SUBLINE =
   "Automatically build a portfolio of proof as you work." as const;
 

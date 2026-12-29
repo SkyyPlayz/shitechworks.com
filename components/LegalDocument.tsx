@@ -9,7 +9,6 @@ import {
   CONTACT_MAILTO,
   COOKIES_ROUTE,
   GITHUB_PRIVACY_URL,
-  LEGAL_ADDRESS_PLACEHOLDER,
   LEGAL_BUSINESS_NAME,
   LEGAL_DRAFT_LABEL,
   LEGAL_DRAFT_SLUGS,
@@ -123,8 +122,7 @@ function PrivacyBody() {
         Legal name: <span className="text-heading">{LEGAL_BUSINESS_NAME}</span>
       </P>
       <P>
-        Postal address: <Placeholder>{LEGAL_ADDRESS_PLACEHOLDER}</Placeholder>. A street
-        address is not published in this repository. Write to{" "}
+        Write to{" "}
         <a href={CONTACT_MAILTO} className="text-heading underline-offset-4 hover:underline">
           {CONTACT_EMAIL}
         </a>
@@ -255,9 +253,8 @@ function PrivacyBody() {
 
       <H2 id="changes">Changes</H2>
       <P>
-        We will update this page when a postal address is published, when we change
-        analytics or service providers, or when we start collecting more than the email
-        you send us and the data described above.
+        We will update this page when we change analytics or service providers, or when we
+        start collecting more than the email you send us and the data described above.
       </P>
     </>
   );
@@ -270,10 +267,6 @@ function TermsBody() {
       <P>
         These terms cover shitechworks.com. The public brand is Sky High Infinite Techwork.
         The legal person is {LEGAL_BUSINESS_NAME}.
-      </P>
-      <P>
-        Address: <Placeholder>{LEGAL_ADDRESS_PLACEHOLDER}</Placeholder>. A street address
-        is not published here.
       </P>
       <P>
         Contact:{" "}
@@ -463,8 +456,7 @@ function RefundsBody() {
         <a href={CONTACT_MAILTO} className="text-heading underline-offset-4 hover:underline">
           {CONTACT_EMAIL}
         </a>
-        . Legal entity: {LEGAL_BUSINESS_NAME}. Address:{" "}
-        <Placeholder>{LEGAL_ADDRESS_PLACEHOLDER}</Placeholder>.
+        . Legal entity: {LEGAL_BUSINESS_NAME}.
       </P>
     </>
   );
@@ -502,9 +494,7 @@ export function LegalDocument({ slug }: { slug: LegalSlug }) {
             <P>
               Last updated {LEGAL_UPDATED_BY_SLUG[slug]}. This is a coming-soon draft for{" "}
               {LEGAL_BUSINESS_NAME}.
-              {slug === "cookies"
-                ? " Analytics is cookieless and runs only after you accept."
-                : " The postal line stays marked [ADDRESS — private] on purpose. It is not a street address."}
+              {slug === "cookies" ? " Analytics is cookieless and runs only after you accept." : null}
             </P>
             <LegalNav current={slug} />
             <Body />
