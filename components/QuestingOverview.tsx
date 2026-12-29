@@ -71,7 +71,7 @@ export function QuestingOverview() {
         </div>
         <div className="atlas-page-hero-inner">
           <p className="atlas-kicker">
-            <span className="atlas-soon">In planning</span>
+            <span className="atlas-soon">Being built</span>
           </p>
           <h1 id="questing-title" className="atlas-page-title" style={{ textWrap: "balance" }}>
             <span translate="no">Questing</span>
@@ -85,7 +85,8 @@ export function QuestingOverview() {
             A local jobs app for workers, homeowners, and local businesses.
           </p>
           <p className="questing-overview-status">
-            Questing is in planning and design. It is not available yet.
+            Questing is being built now. It is not available yet.{" "}
+            <a href="/questing/progress/">Questing so far</a>
           </p>
           <QuestingWaitlistActions consentId={WAITLIST_CONSENT_ID} />
           <WaitlistConsent
@@ -451,7 +452,9 @@ export function QuestingOverview() {
                   aria-labelledby="today-heading"
                 >
                   <h3 id="today-heading">Where Questing is today</h3>
-                  <p>Questing is a plan in the works. I am finishing the design first, then building.</p>
+                  <p>
+                    I&apos;m building Questing now, one piece at a time. Here is how far it has come.
+                  </p>
                 </article>
               </section>
             );
