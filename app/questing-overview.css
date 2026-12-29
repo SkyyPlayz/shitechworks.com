@@ -145,6 +145,12 @@
   font-size: 0.98rem;
 }
 
+.questing-overview-status a {
+  color: var(--atlas-heading);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .questing-phase-badge {
   display: inline-block;
   margin-inline-start: 0.35rem;

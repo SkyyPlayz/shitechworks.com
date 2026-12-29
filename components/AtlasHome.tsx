@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Nav } from "./Nav";
+import { ShowcaseProgressSummary } from "./ShowcaseProgressSummary";
 import {
   MYTHOS_ROUTE,
   QUESTING_MISSION_LINE,
@@ -18,7 +19,7 @@ export function AtlasHome() {
     <div className="atlas">
       <Nav />
       <main id="main">
-        <header className="atlas-page-hero atlas-page-hero-compact">
+        <header className="atlas-page-hero atlas-page-hero-compact atlas-page-hero-questing-promo">
           <div className="atlas-page-hero-media" aria-hidden="true">
             <Image
               src="/atlas/cave.webp"
@@ -32,7 +33,7 @@ export function AtlasHome() {
           </div>
           <div className="atlas-page-hero-inner">
             <p className="atlas-kicker">
-              <span className="atlas-soon">In planning</span>
+              <span className="atlas-soon">Being built</span>
             </p>
             <h1 className="atlas-page-title" style={{ textWrap: "balance" }}>
               <span translate="no">Questing</span>
@@ -53,6 +54,11 @@ export function AtlasHome() {
                 {QUESTING_WAITLIST_CTA_LABEL}
               </a>
             </div>
+            <ShowcaseProgressSummary
+              sourcePagePath="public/questing/progress/index.html"
+              overviewHref="/questing/progress/"
+              linkLabel="Questing so far"
+            />
           </div>
         </header>
 
