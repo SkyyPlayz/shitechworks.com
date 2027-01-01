@@ -1,15 +1,24 @@
 /**
- * Refresh public/questing/previews/*.html template bodies from Questing-Ops .dc.html sources.
+ * Refresh public/questing/previews/*.html template bodies from Questing-Ops.
  * Preserves each file's existing bundler shell (manifest, unpack script, support uuid).
  *
- * Sources (Questing-Ops main, artifact versions per SYNC.json):
- *   03-frontend/phase-1-design/artifact/App.dc.html + images/
+ * Phase 1 (public copy only — never ship artifact/App.dc.html):
+ *   1. python3 .github/scripts/build-public-preview.py --out FILE  (FILE outside artifact/)
+ *   2. python3 .github/scripts/build-public-preview.py --check FILE  (must be 0 problems)
+ *   3. FILE + artifact/images/ (SYNC.json blob map) → phase1.html inner template
+ *
+ * End goal (artifact source unchanged from earlier ports):
  *   03-frontend/end-goal-design/artifact/Job Quests.dc.html + images/
  *
- * Usage (after cloning Questing-Ops):
+ * Then run: node scripts/patch-questing-preview-vendor-urls.mjs
+ *
+ * Usage:
  *   node scripts/import-questing-dc-previews.mjs [path-to-Questing-Ops]
  */
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const shitechRoot = fileURLToPath(new URL("../", import.meta.url));
@@ -18,8 +27,8 @@ const questingOps = process.argv[2] ?? defaultQuestingOps;
 
 const PHASE1_ARTIFACT = "03-frontend/phase-1-design/artifact";
 const END_GOAL_ARTIFACT = "03-frontend/end-goal-design/artifact";
-const PHASE1_DC = `${PHASE1_ARTIFACT}/App.dc.html`;
 const END_GOAL_DC = `${END_GOAL_ARTIFACT}/Job Quests.dc.html`;
+const BUILD_PUBLIC_PREVIEW = ".github/scripts/build-public-preview.py";
 
 const PHASE1_IMAGES_PUBLIC = "/questing/previews/phase1/images";
 const END_GOAL_IMAGES_PUBLIC = "/questing/previews/end-goal/images";
@@ -40,6 +49,40 @@ function syncPreviewImages(artifactDir, destDir) {
   const src = `${questingOps}/${artifactDir}/images`;
   mkdirSync(destDir, { recursive: true });
   cpSync(src, destDir, { recursive: true });
+}
+
+/** Build Phase 1 public HTML from Questing-Ops; returns { html, checkStdout, opsSha }. */
+function buildPhase1PublicCopy() {
+  const py = join(questingOps, BUILD_PUBLIC_PREVIEW);
+  const tmpDir = mkdtempSync(join(tmpdir(), "questing-phase1-public-"));
+  const outFile = join(tmpDir, "phase1-public-preview.html");
+  try {
+    const build = spawnSync("python3", [py, "--out", outFile], {
+      cwd: questingOps,
+      encoding: "utf8",
+    });
+    if (build.status !== 0) {
+      console.error(build.stdout);
+      console.error(build.stderr);
+      throw new Error(`build-public-preview.py --out failed (exit ${build.status})`);
+    }
+    const check = spawnSync("python3", [py, "--check", outFile], {
+      cwd: questingOps,
+      encoding: "utf8",
+    });
+    const checkStdout = `${check.stdout}${check.stderr}`.trim();
+    console.log(checkStdout);
+    if (check.status !== 0) {
+      throw new Error(`build-public-preview.py --check reported problems (exit ${check.status})`);
+    }
+    const opsSha = spawnSync("git", ["rev-parse", "HEAD"], {
+      cwd: questingOps,
+      encoding: "utf8",
+    }).stdout.trim();
+    return { html: readFileSync(outFile, "utf8"), checkStdout, opsSha };
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true });
+  }
 }
 
 /** Map design `/_blob/<id>` URLs to first-party preview image paths (see SYNC.json). */
@@ -115,7 +158,6 @@ function buildPhase1Inner(appHtml, syncImages) {
  * A data: URI <img onLoad="{{ mapReady }}"> fires a native onload with mustache
  * stripped to a bare identifier, causing ReferenceError. The design also calls
  * mapInit via mapFind() timers; drop the attribute so React never needs premount.
- * (dc-runtime maps onload→onLoad when the attribute is present at compile time.)
  */
 function neutralizePremountDomEventHandlers(html) {
   return html.replace(/\s+onLoad="\{\{\s*mapReady\s*\}\}"/gi, "");
@@ -142,33 +184,43 @@ syncPreviewImages(
   PHASE1_ARTIFACT,
   `${shitechRoot}/public/questing/previews/phase1/images`,
 );
-syncPreviewImages(
-  END_GOAL_ARTIFACT,
-  `${shitechRoot}/public/questing/previews/end-goal/images`,
-);
-console.log("synced preview images");
+console.log("synced phase1 images");
 
 const phase1Sync = readSyncJson(PHASE1_ARTIFACT);
-const endGoalSync = readSyncJson(END_GOAL_ARTIFACT);
+const { html: phase1Public, checkStdout, opsSha } = buildPhase1PublicCopy();
+console.log(`Questing-Ops HEAD for public build: ${opsSha}`);
+console.log(`public-preview --check: ${checkStdout.split("\n").pop()}`);
 
 let phase1Html = readFileSync(phase1Path, "utf8");
-const phase1App = readQuesting(PHASE1_DC);
 phase1Html = replaceScriptJson(
   phase1Html,
   "template",
-  buildPhase1Inner(phase1App, phase1Sync.images),
+  buildPhase1Inner(phase1Public, phase1Sync.images),
 );
 writeFileSync(phase1Path, phase1Html);
-console.log("updated phase1.html");
+console.log("updated phase1.html from generated public copy");
+
+const endGoalSync = readSyncJson(END_GOAL_ARTIFACT);
+const endGoalSource = readQuesting(END_GOAL_DC);
+const endGoalSourceMd5 = spawnSync("md5sum", [join(questingOps, END_GOAL_DC)], {
+  encoding: "utf8",
+}).stdout.split(/\s+/)[0];
 
 let endGoalHtml = readFileSync(endGoalPath, "utf8");
-let jobHtml = readQuesting(END_GOAL_DC);
-jobHtml = rewriteBlobImageUrls(jobHtml, endGoalSync.images, END_GOAL_IMAGES_PUBLIC);
-const oldTemplate = parseScriptJson(endGoalHtml, "template").value;
-endGoalHtml = replaceScriptJson(
-  endGoalHtml,
-  "template",
-  buildEndGoalInner(oldTemplate, jobHtml),
+const priorEndInner = parseScriptJson(endGoalHtml, "template").value;
+const rebuiltEndInner = buildEndGoalInner(
+  priorEndInner,
+  rewriteBlobImageUrls(endGoalSource, endGoalSync.images, END_GOAL_IMAGES_PUBLIC),
 );
-writeFileSync(endGoalPath, endGoalHtml);
-console.log("updated end-goal.html");
+
+if (rebuiltEndInner === priorEndInner) {
+  console.log(`end-goal: no template change (Job Quests.dc.html md5 ${endGoalSourceMd5}); skipped write`);
+} else {
+  syncPreviewImages(
+    END_GOAL_ARTIFACT,
+    `${shitechRoot}/public/questing/previews/end-goal/images`,
+  );
+  endGoalHtml = replaceScriptJson(endGoalHtml, "template", rebuiltEndInner);
+  writeFileSync(endGoalPath, endGoalHtml);
+  console.log("updated end-goal.html");
+}
